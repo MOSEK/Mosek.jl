@@ -316,6 +316,11 @@ include("msk_functions.jl")
 include("msk_function_ext.jl")
 include("msk_callback.jl")
 
+
+(::Type{Int})(x::Dinfitem)  = Int(x.value)
+(::Type{Int})(x::Iinfitem)  = Int(x.value)
+(::Type{Int})(x::Liinfitem) = Int(x.value)
+
 ## General Convex optimizer has been discontinued
 #include("msk_geco.jl")
 

@@ -1,5 +1,5 @@
 # Contents of this file is generated. Do not edit by hand
-# Target: Mosek 11.2.3
+# Target: Mosek 11.2.9
 export
   analyzeproblem,
   analyzenames,
@@ -11959,7 +11959,7 @@ end
 
 
 function bktostr(task::MSKtask,bk::Boundkey)
-  str_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  str_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_bktostr(task.task,bk.value,str_)
   str_len = findfirst(_c->_c==0,str_)
   str = if str_len === nothing
@@ -12000,7 +12000,7 @@ end
 
 
 function conetypetostr(task::MSKtask,ct::Conetype)
-  str_ = Array{UInt8}(undef,1024)
+  str_ = Array{UInt8}(undef,(1024,))
   @MSK_conetypetostr(task.task,ct.value,str_)
   str_len = findfirst(_c->_c==0,str_)
   str = if str_len === nothing
@@ -12439,7 +12439,7 @@ end
 
 
 function getinfname(task::MSKtask,inftype::Inftype,whichinf::Int32)
-  infname_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  infname_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_getinfname(task.task,inftype.value,whichinf,infname_)
   infname_len = findfirst(_c->_c==0,infname_)
   infname = if infname_len === nothing
@@ -12555,7 +12555,7 @@ function getbarvarname(task::MSKtask,i::Int32)
   @MSK_getbarvarnamelen(task.task,i-Int32(1),__tmp_97)
   __tmp_96 = __tmp_97[]
   sizename = Int32((1 + __tmp_96))
-  name_ = Array{UInt8}(undef,sizename)
+  name_ = Array{UInt8}(undef,(sizename,))
   @MSK_getbarvarname(task.task,i-Int32(1),sizename,name_)
   name_len = findfirst(_c->_c==0,name_)
   name = if name_len === nothing
@@ -12717,7 +12717,7 @@ function getvarname(task::MSKtask,j::Int32)
   @MSK_getvarnamelen(task.task,j-Int32(1),__tmp_109)
   __tmp_108 = __tmp_109[]
   sizename = Int32((1 + __tmp_108))
-  name_ = Array{UInt8}(undef,sizename)
+  name_ = Array{UInt8}(undef,(sizename,))
   @MSK_getvarname(task.task,j-Int32(1),sizename,name_)
   name_len = findfirst(_c->_c==0,name_)
   name = if name_len === nothing
@@ -12751,7 +12751,7 @@ function getconname(task::MSKtask,i::Int32)
   @MSK_getconnamelen(task.task,i-Int32(1),__tmp_113)
   __tmp_112 = __tmp_113[]
   sizename = Int32((1 + __tmp_112))
-  name_ = Array{UInt8}(undef,sizename)
+  name_ = Array{UInt8}(undef,(sizename,))
   @MSK_getconname(task.task,i-Int32(1),sizename,name_)
   name_len = findfirst(_c->_c==0,name_)
   name = if name_len === nothing
@@ -12803,7 +12803,7 @@ function getconename(task::MSKtask,i::Int32)
   @MSK_getconenamelen(task.task,i-Int32(1),__tmp_119)
   __tmp_118 = __tmp_119[]
   sizename = Int32((1 + __tmp_118))
-  name_ = Array{UInt8}(undef,sizename)
+  name_ = Array{UInt8}(undef,(sizename,))
   @MSK_getconename(task.task,i-Int32(1),sizename,name_)
   name_len = findfirst(_c->_c==0,name_)
   name = if name_len === nothing
@@ -12846,7 +12846,7 @@ function getdomainname(task::MSKtask,domidx::Int64)
   @MSK_getdomainnamelen(task.task,domidx-Int64(1),__tmp_124)
   __tmp_123 = __tmp_124[]
   sizename = Int32((1 + __tmp_123))
-  name_ = Array{UInt8}(undef,sizename)
+  name_ = Array{UInt8}(undef,(sizename,))
   @MSK_getdomainname(task.task,domidx-Int64(1),sizename,name_)
   name_len = findfirst(_c->_c==0,name_)
   name = if name_len === nothing
@@ -12880,7 +12880,7 @@ function getdjcname(task::MSKtask,djcidx::Int64)
   @MSK_getdjcnamelen(task.task,djcidx-Int64(1),__tmp_128)
   __tmp_127 = __tmp_128[]
   sizename = Int32((1 + __tmp_127))
-  name_ = Array{UInt8}(undef,sizename)
+  name_ = Array{UInt8}(undef,(sizename,))
   @MSK_getdjcname(task.task,djcidx-Int64(1),sizename,name_)
   name_len = findfirst(_c->_c==0,name_)
   name = if name_len === nothing
@@ -12914,7 +12914,7 @@ function getaccname(task::MSKtask,accidx::Int64)
   @MSK_getaccnamelen(task.task,accidx-Int64(1),__tmp_132)
   __tmp_131 = __tmp_132[]
   sizename = Int32((1 + __tmp_131))
-  name_ = Array{UInt8}(undef,sizename)
+  name_ = Array{UInt8}(undef,(sizename,))
   @MSK_getaccname(task.task,accidx-Int64(1),sizename,name_)
   name_len = findfirst(_c->_c==0,name_)
   name = if name_len === nothing
@@ -12934,7 +12934,7 @@ end
 function getnastrparam(task::MSKtask,paramname::AbstractString,sizeparamname::Int32)
   paramname_ = Vector{UInt8}(paramname); push!(paramname_,UInt8(0))
   len_ = Ref{Int32}()
-  parvalue_ = Array{UInt8}(undef,sizeparamname)
+  parvalue_ = Array{UInt8}(undef,(sizeparamname,))
   @MSK_getnastrparam(task.task,paramname_,sizeparamname,len_,parvalue_)
   parvalue_len = findfirst(_c->_c==0,parvalue_)
   parvalue = if parvalue_len === nothing
@@ -13068,7 +13068,7 @@ function getobjname(task::MSKtask)
   @MSK_getobjnamelen(task.task,__tmp_149)
   __tmp_148 = __tmp_149[]
   sizeobjname = Int32((1 + __tmp_148))
-  objname_ = Array{UInt8}(undef,sizeobjname)
+  objname_ = Array{UInt8}(undef,(sizeobjname,))
   @MSK_getobjname(task.task,sizeobjname,objname_)
   objname_len = findfirst(_c->_c==0,objname_)
   objname = if objname_len === nothing
@@ -13088,7 +13088,7 @@ end
 
 
 function getparamname(task::MSKtask,partype::Parametertype,param::Int32)
-  parname_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  parname_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_getparamname(task.task,partype.value,param,parname_)
   parname_len = findfirst(_c->_c==0,parname_)
   parname = if parname_len === nothing
@@ -14436,7 +14436,7 @@ function getstrparam(task::MSKtask,param::Sparam)
   __tmp_351 = __tmp_352[]
   maxlen = Int32((1 + __tmp_351))
   len_ = Ref{Int32}()
-  parvalue_ = Array{UInt8}(undef,maxlen)
+  parvalue_ = Array{UInt8}(undef,(maxlen,))
   @MSK_getstrparam(task.task,param.value,maxlen,len_,parvalue_)
   parvalue_len = findfirst(_c->_c==0,parvalue_)
   parvalue = if parvalue_len === nothing
@@ -14467,7 +14467,7 @@ function gettaskname(task::MSKtask)
   @MSK_gettasknamelen(task.task,__tmp_357)
   __tmp_356 = __tmp_357[]
   sizetaskname = Int32((1 + __tmp_356))
-  taskname_ = Array{UInt8}(undef,sizetaskname)
+  taskname_ = Array{UInt8}(undef,(sizetaskname,))
   @MSK_gettaskname(task.task,sizetaskname,taskname_)
   taskname_len = findfirst(_c->_c==0,taskname_)
   taskname = if taskname_len === nothing
@@ -14655,7 +14655,7 @@ end
 
 
 function probtypetostr(task::MSKtask,probtype::Problemtype)
-  str_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  str_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_probtypetostr(task.task,probtype.value,str_)
   str_len = findfirst(_c->_c==0,str_)
   str = if str_len === nothing
@@ -14668,7 +14668,7 @@ end
 
 
 function prostatostr(task::MSKtask,problemsta::Prosta)
-  str_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  str_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_prostatostr(task.task,problemsta.value,str_)
   str_len = findfirst(_c->_c==0,str_)
   str = if str_len === nothing
@@ -17710,7 +17710,7 @@ function getlasterror(task::MSKtask)
   __tmp_670 = __tmp_671[]
   sizelastmsg = Int64((__tmp_670 + Int64(1)))
   lastmsglen_ = Ref{Int64}()
-  lastmsg_ = Array{UInt8}(undef,sizelastmsg)
+  lastmsg_ = Array{UInt8}(undef,(sizelastmsg,))
   @MSK_getlasterror64(task.task,lastrescode_,sizelastmsg,lastmsglen_,lastmsg_)
   lastrescode = Rescode(lastrescode_[])
   lastmsg_len = findfirst(_c->_c==0,lastmsg_)
@@ -17736,7 +17736,7 @@ end
 function asyncoptimize(task::MSKtask,address::AbstractString,accesstoken::AbstractString)
   address_ = Vector{UInt8}(address); push!(address_,UInt8(0))
   accesstoken_ = Vector{UInt8}(accesstoken); push!(accesstoken_,UInt8(0))
-  token_ = Array{UInt8}(undef,65)
+  token_ = Array{UInt8}(undef,(65,))
   @MSK_asyncoptimize(task.task,address_,accesstoken_,token_)
   token_len = findfirst(_c->_c==0,token_)
   token = if token_len === nothing
@@ -17855,7 +17855,7 @@ end
 
 
 function callbackcodetostr(code::Callbackcode)
-  callbackcodestr_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  callbackcodestr_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_callbackcodetostr(code.value,callbackcodestr_)
   callbackcodestr_len = findfirst(_c->_c==0,callbackcodestr_)
   callbackcodestr = if callbackcodestr_len === nothing
@@ -17950,8 +17950,8 @@ end
 
 
 function getcodedesc(code::Rescode)
-  symname_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
-  str_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  symname_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
+  str_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_getcodedesc(code.value,symname_,str_)
   symname_len = findfirst(_c->_c==0,symname_)
   symname = if symname_len === nothing
@@ -17970,7 +17970,7 @@ end
 
 
 function rescodetostr(res::Rescode)
-  str_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  str_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_rescodetostr(res.value,str_)
   str_len = findfirst(_c->_c==0,str_)
   str = if str_len === nothing
@@ -17983,7 +17983,7 @@ end
 
 
 function iinfitemtostr(item::Iinfitem)
-  str_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  str_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_iinfitemtostr(item.value,str_)
   str_len = findfirst(_c->_c==0,str_)
   str = if str_len === nothing
@@ -17996,7 +17996,7 @@ end
 
 
 function dinfitemtostr(item::Dinfitem)
-  str_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  str_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_dinfitemtostr(item.value,str_)
   str_len = findfirst(_c->_c==0,str_)
   str = if str_len === nothing
@@ -18009,7 +18009,7 @@ end
 
 
 function liinfitemtostr(item::Liinfitem)
-  str_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  str_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_liinfitemtostr(item.value,str_)
   str_len = findfirst(_c->_c==0,str_)
   str = if str_len === nothing

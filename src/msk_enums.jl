@@ -1,5 +1,5 @@
 # Contents of this file is generated. Do not edit by hand
-# Target: Mosek 11.2.3
+# Target: Mosek 11.2.9
 export
   Basindtype,
   MSK_BI_NEVER,
