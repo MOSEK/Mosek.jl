@@ -1,5 +1,5 @@
 # Contents of this file is generated. Do not edit by hand
-# Target: Mosek 12.0.0
+# Target: Mosek 12.0.1
 export
   Basindtype,
   MSK_BI_NEVER,
@@ -90,7 +90,7 @@ export
   MSK_CALLBACK_BEGIN_UNDUALIZE_BI,
   MSK_CALLBACK_BEGIN_UNDUALIZE_BI_DUAL,
   MSK_CALLBACK_BEGIN_UNDUALIZE_BI_INITIALIZE,
-  MSK_CALLBACK_BEGIN_UNDUALIZE_BI_OPTIMIZE,
+  MSK_CALLBACK_BEGIN_UNDUALIZE_BI_OPTIMIZER,
   MSK_CALLBACK_BEGIN_UNDUALIZE_BI_OPTIMIZER_PRIMAL_DUAL_SIMPLEX,
   MSK_CALLBACK_BEGIN_UNDUALIZE_BI_PRIMAL,
   MSK_CALLBACK_BEGIN_UNDUALIZING,
@@ -149,8 +149,7 @@ export
   MSK_CALLBACK_END_UNDUALIZE_BI_DUAL,
   MSK_CALLBACK_END_UNDUALIZE_BI_INITIALIZE,
   MSK_CALLBACK_END_UNDUALIZE_BI_OPIMIZER_PRIMAL_DUAL_SIMPLEX,
-  MSK_CALLBACK_END_UNDUALIZE_BI_OPTIMIZE,
-  MSK_CALLBACK_END_UNDUALIZE_BI_OPTIMIZE_128BIT,
+  MSK_CALLBACK_END_UNDUALIZE_BI_OPTIMIZER,
   MSK_CALLBACK_END_UNDUALIZE_BI_PRIMAL,
   MSK_CALLBACK_END_UNDUALIZING,
   MSK_CALLBACK_END_UNFOLD_BI,
@@ -256,8 +255,9 @@ export
   MSK_DINF_ANA_PRO_SCALARIZED_CONSTRAINT_MATRIX_DENSITY,
   MSK_DINF_BI_CLEAN_TIME,
   MSK_DINF_BI_DUAL_TIME,
-  MSK_DINF_BI_OPTIMIZE_128BIT_TIME,
-  MSK_DINF_BI_OPTIMIZE_TIME,
+  MSK_DINF_BI_OPTIMIZER_128BIT_TIME,
+  MSK_DINF_BI_OPTIMIZER_64BIT_TIME,
+  MSK_DINF_BI_OPTIMIZER_TIME,
   MSK_DINF_BI_PRIMAL_TIME,
   MSK_DINF_BI_TIME,
   MSK_DINF_CONCURRENT_TIME,
@@ -316,9 +316,11 @@ export
   MSK_DINF_QCQO_REFORMULATE_WORST_CHOLESKY_DIAG_SCALING,
   MSK_DINF_READ_DATA_TIME,
   MSK_DINF_REMOTE_TIME,
+  MSK_DINF_SIM_DUAL_FEAS,
+  MSK_DINF_SIM_DUAL_OBJ,
   MSK_DINF_SIM_DUAL_TIME,
-  MSK_DINF_SIM_FEAS,
-  MSK_DINF_SIM_OBJ,
+  MSK_DINF_SIM_PRIMAL_FEAS,
+  MSK_DINF_SIM_PRIMAL_OBJ,
   MSK_DINF_SIM_PRIMAL_TIME,
   MSK_DINF_SIM_TIME,
   MSK_DINF_SOL_BAS_DUAL_OBJ,
@@ -371,14 +373,16 @@ export
   MSK_DINF_TO_CONIC_TIME,
   MSK_DINF_UNDUALIZE_BI_DUAL_TIME,
   MSK_DINF_UNDUALIZE_BI_INITIALIZE_TIME,
-  MSK_DINF_UNDUALIZE_BI_OPTIMIZE_128BIT_TIME,
-  MSK_DINF_UNDUALIZE_BI_OPTIMIZE_TIME,
+  MSK_DINF_UNDUALIZE_BI_OPTIMIZER_128BIT_TIME,
+  MSK_DINF_UNDUALIZE_BI_OPTIMIZER_64BIT_TIME,
+  MSK_DINF_UNDUALIZE_BI_OPTIMIZER_TIME,
   MSK_DINF_UNDUALIZE_BI_PRIMAL_TIME,
   MSK_DINF_UNDUALIZE_BI_TIME,
   MSK_DINF_UNFOLD_BI_DUAL_TIME,
   MSK_DINF_UNFOLD_BI_INITIALIZE_TIME,
-  MSK_DINF_UNFOLD_BI_OPTIMIZE_128BIT_TIME,
-  MSK_DINF_UNFOLD_BI_OPTIMIZE_TIME,
+  MSK_DINF_UNFOLD_BI_OPTIMIZER_128BIT_TIME,
+  MSK_DINF_UNFOLD_BI_OPTIMIZER_64BIT_TIME,
+  MSK_DINF_UNFOLD_BI_OPTIMIZER_TIME,
   MSK_DINF_UNFOLD_BI_PRIMAL_TIME,
   MSK_DINF_UNFOLD_BI_TIME,
   MSK_DINF_WRITE_DATA_TIME,
@@ -475,12 +479,12 @@ export
   MSK_LIINF_RD_NUMQNZ,
   MSK_LIINF_SIMPLEX_ITER,
   MSK_LIINF_UNDUALIZE_BI_DUAL_ITER,
-  MSK_LIINF_UNDUALIZE_BI_OPTIMIZE_ITER,
-  MSK_LIINF_UNDUALIZE_BI_OPTIMIZE_ITER_128BIT,
+  MSK_LIINF_UNDUALIZE_BI_OPTIMIZE_64BIT_ITER,
+  MSK_LIINF_UNDUALIZE_BI_OPTIMIZER_128BIT_ITER,
   MSK_LIINF_UNDUALIZE_BI_PRIMAL_ITER,
   MSK_LIINF_UNFOLD_BI_DUAL_ITER,
-  MSK_LIINF_UNFOLD_BI_OPTIMIZE_128BIT_ITER,
-  MSK_LIINF_UNFOLD_BI_OPTIMIZE_ITER,
+  MSK_LIINF_UNFOLD_BI_OPTIMIZER_128BIT_ITER,
+  MSK_LIINF_UNFOLD_BI_OPTIMIZER_64BIT_ITER,
   MSK_LIINF_UNFOLD_BI_OPTIMIZER_ITER,
   MSK_LIINF_UNFOLD_BI_PRIMAL_ITER,
   Iinfitem,
@@ -639,7 +643,6 @@ export
   MSK_IPAR_BI_IGNORE_MAX_ITER,
   MSK_IPAR_BI_IGNORE_NUM_ERROR,
   MSK_IPAR_BI_MAX_ITERATIONS,
-  MSK_IPAR_BI_OPTIMIZER,
   MSK_IPAR_CACHE_LICENSE,
   MSK_IPAR_COMPRESS_STATFILE,
   MSK_IPAR_CONCURRENT_DETERMINISTIC,
@@ -2022,7 +2025,7 @@ Progress callback codes
 * `MSK_CALLBACK_BEGIN_UNDUALIZE_BI`. Basis identification after undualizing is started.
 * `MSK_CALLBACK_BEGIN_UNDUALIZE_BI_DUAL`. Basis identification dual phase after undualizing is started.
 * `MSK_CALLBACK_BEGIN_UNDUALIZE_BI_INITIALIZE`. Basis identification initialization after undualizing is started.
-* `MSK_CALLBACK_BEGIN_UNDUALIZE_BI_OPTIMIZE`. Basis identification optimizer after undualizing is started.
+* `MSK_CALLBACK_BEGIN_UNDUALIZE_BI_OPTIMIZER`. Basis identification optimizer after undualizing is started.
 * `MSK_CALLBACK_BEGIN_UNDUALIZE_BI_OPTIMIZER_PRIMAL_DUAL_SIMPLEX`. Basis identification primal-dual simplex after undualizing is started.
 * `MSK_CALLBACK_BEGIN_UNDUALIZE_BI_PRIMAL`. Basis identification primal phase after undualizing is started.
 * `MSK_CALLBACK_BEGIN_UNDUALIZING`. The callback function is called when undualizing is started.
@@ -2081,8 +2084,7 @@ Progress callback codes
 * `MSK_CALLBACK_END_UNDUALIZE_BI_DUAL`. Basis identification primal phase after undualizing is terminated.
 * `MSK_CALLBACK_END_UNDUALIZE_BI_INITIALIZE`. Basis identification initialization after undualizing is terminated.
 * `MSK_CALLBACK_END_UNDUALIZE_BI_OPIMIZER_PRIMAL_DUAL_SIMPLEX`. Basis identification primal-dual simplex after undualizing is terminated
-* `MSK_CALLBACK_END_UNDUALIZE_BI_OPTIMIZE`. Basis identification optimizer after undualizing is terminated.
-* `MSK_CALLBACK_END_UNDUALIZE_BI_OPTIMIZE_128BIT`. Basis identification optimizer after undualizing is terminated.
+* `MSK_CALLBACK_END_UNDUALIZE_BI_OPTIMIZER`. Basis identification optimizer after undualizing is terminated.
 * `MSK_CALLBACK_END_UNDUALIZE_BI_PRIMAL`. Basis identification primal phase after undualizing is terminated.
 * `MSK_CALLBACK_END_UNDUALIZING`. The callback function is called when undualizing is terminated.
 * `MSK_CALLBACK_END_UNFOLD_BI`. Basis identification after unfolding is terminated.
@@ -2265,7 +2267,7 @@ const MSK_CALLBACK_BEGIN_UNDUALIZE_BI_DUAL = Callbackcode(39)
 const MSK_CALLBACK_BEGIN_UNDUALIZE_BI_INITIALIZE = Callbackcode(40)
 
 "Basis identification optimizer after undualizing is started."
-const MSK_CALLBACK_BEGIN_UNDUALIZE_BI_OPTIMIZE = Callbackcode(41)
+const MSK_CALLBACK_BEGIN_UNDUALIZE_BI_OPTIMIZER = Callbackcode(41)
 
 "Basis identification primal-dual simplex after undualizing is started."
 const MSK_CALLBACK_BEGIN_UNDUALIZE_BI_OPTIMIZER_PRIMAL_DUAL_SIMPLEX = Callbackcode(42)
@@ -2442,169 +2444,166 @@ const MSK_CALLBACK_END_UNDUALIZE_BI_INITIALIZE = Callbackcode(98)
 const MSK_CALLBACK_END_UNDUALIZE_BI_OPIMIZER_PRIMAL_DUAL_SIMPLEX = Callbackcode(99)
 
 "Basis identification optimizer after undualizing is terminated."
-const MSK_CALLBACK_END_UNDUALIZE_BI_OPTIMIZE = Callbackcode(100)
-
-"Basis identification optimizer after undualizing is terminated."
-const MSK_CALLBACK_END_UNDUALIZE_BI_OPTIMIZE_128BIT = Callbackcode(101)
+const MSK_CALLBACK_END_UNDUALIZE_BI_OPTIMIZER = Callbackcode(100)
 
 "Basis identification primal phase after undualizing is terminated."
-const MSK_CALLBACK_END_UNDUALIZE_BI_PRIMAL = Callbackcode(102)
+const MSK_CALLBACK_END_UNDUALIZE_BI_PRIMAL = Callbackcode(101)
 
 "The callback function is called when undualizing is terminated."
-const MSK_CALLBACK_END_UNDUALIZING = Callbackcode(103)
+const MSK_CALLBACK_END_UNDUALIZING = Callbackcode(102)
 
 "Basis identification after unfolding is terminated."
-const MSK_CALLBACK_END_UNFOLD_BI = Callbackcode(104)
+const MSK_CALLBACK_END_UNFOLD_BI = Callbackcode(103)
 
 "Basis identification dual phase after unfolding is started."
-const MSK_CALLBACK_END_UNFOLD_BI_DUAL = Callbackcode(105)
+const MSK_CALLBACK_END_UNFOLD_BI_DUAL = Callbackcode(104)
 
 "Basis identification initialization after unfolding is terminated."
-const MSK_CALLBACK_END_UNFOLD_BI_INITIALIZE = Callbackcode(106)
+const MSK_CALLBACK_END_UNFOLD_BI_INITIALIZE = Callbackcode(105)
 
 "Basis identification optimizer phase after unfolding is terminated."
-const MSK_CALLBACK_END_UNFOLD_BI_OPTIMIZER = Callbackcode(107)
+const MSK_CALLBACK_END_UNFOLD_BI_OPTIMIZER = Callbackcode(106)
 
 "Basis identification primal-dual simplex phase after unfolding is terminated."
-const MSK_CALLBACK_END_UNFOLD_BI_OPTIMIZER_PRIMAL_DUAL_SIMPLEX = Callbackcode(108)
+const MSK_CALLBACK_END_UNFOLD_BI_OPTIMIZER_PRIMAL_DUAL_SIMPLEX = Callbackcode(107)
 
 "Basis identification primal phase after unfolding is terminated."
-const MSK_CALLBACK_END_UNFOLD_BI_PRIMAL = Callbackcode(109)
+const MSK_CALLBACK_END_UNFOLD_BI_PRIMAL = Callbackcode(108)
 
 "The calback function is called at the end of unfolding."
-const MSK_CALLBACK_END_UNFOLDING = Callbackcode(110)
+const MSK_CALLBACK_END_UNFOLDING = Callbackcode(109)
 
 "MOSEK has finished writing a problem file."
-const MSK_CALLBACK_END_WRITE = Callbackcode(111)
+const MSK_CALLBACK_END_WRITE = Callbackcode(110)
 
 "The callback function is called from within the matrix ordering procedure at an intermediate point."
-const MSK_CALLBACK_GP_ORDER = Callbackcode(112)
+const MSK_CALLBACK_GP_ORDER = Callbackcode(111)
 
 "A heartbeat callback."
-const MSK_CALLBACK_HEARTBEAT = Callbackcode(113)
+const MSK_CALLBACK_HEARTBEAT = Callbackcode(112)
 
 "The callback function is called at an intermediate stage of the dual sensitivity analysis."
-const MSK_CALLBACK_IM_DUAL_SENSIVITY = Callbackcode(114)
+const MSK_CALLBACK_IM_DUAL_SENSIVITY = Callbackcode(113)
 
 "The callback function is called at an intermediate point in the dual simplex optimizer."
-const MSK_CALLBACK_IM_DUAL_SIMPLEX = Callbackcode(115)
+const MSK_CALLBACK_IM_DUAL_SIMPLEX = Callbackcode(114)
 
 "MOSEK is waiting for a license."
-const MSK_CALLBACK_IM_LICENSE_WAIT = Callbackcode(116)
+const MSK_CALLBACK_IM_LICENSE_WAIT = Callbackcode(115)
 
 "The callback function is called from within the LU factorization procedure at an intermediate point."
-const MSK_CALLBACK_IM_LU = Callbackcode(117)
+const MSK_CALLBACK_IM_LU = Callbackcode(116)
 
 "The callback function is called at an intermediate point in the mixed-integer optimizer."
-const MSK_CALLBACK_IM_MIO = Callbackcode(118)
+const MSK_CALLBACK_IM_MIO = Callbackcode(117)
 
 "The callback function is called at an intermediate point in the mixed-integer optimizer while running the dual simplex optimizer."
-const MSK_CALLBACK_IM_MIO_DUAL_SIMPLEX = Callbackcode(119)
+const MSK_CALLBACK_IM_MIO_DUAL_SIMPLEX = Callbackcode(118)
 
 "The callback function is called at an intermediate point in the mixed-integer optimizer while running the interior-point optimizer."
-const MSK_CALLBACK_IM_MIO_INTPNT = Callbackcode(120)
+const MSK_CALLBACK_IM_MIO_INTPNT = Callbackcode(119)
 
 "The callback function is called at an intermediate point in the mixed-integer optimizer while running the primal simplex optimizer."
-const MSK_CALLBACK_IM_MIO_PRIMAL_SIMPLEX = Callbackcode(121)
+const MSK_CALLBACK_IM_MIO_PRIMAL_SIMPLEX = Callbackcode(120)
 
 "The callback function is called at an intermediate stage of the primal sensitivity analysis."
-const MSK_CALLBACK_IM_PRIMAL_SENSIVITY = Callbackcode(122)
+const MSK_CALLBACK_IM_PRIMAL_SENSIVITY = Callbackcode(121)
 
 "The callback function is called at an intermediate point in the primal simplex optimizer."
-const MSK_CALLBACK_IM_PRIMAL_SIMPLEX = Callbackcode(123)
+const MSK_CALLBACK_IM_PRIMAL_SIMPLEX = Callbackcode(122)
 
 "Intermediate stage in reading."
-const MSK_CALLBACK_IM_READ = Callbackcode(124)
+const MSK_CALLBACK_IM_READ = Callbackcode(123)
 
 "The callback is called from within root cut generation at an intermediate stage."
-const MSK_CALLBACK_IM_ROOT_CUTGEN = Callbackcode(125)
+const MSK_CALLBACK_IM_ROOT_CUTGEN = Callbackcode(124)
 
 "The callback function is called from within the simplex optimizer at an intermediate point."
-const MSK_CALLBACK_IM_SIMPLEX = Callbackcode(126)
+const MSK_CALLBACK_IM_SIMPLEX = Callbackcode(125)
 
 "The callback function is called from within the interior-point optimizer after the information database has been updated."
-const MSK_CALLBACK_INTPNT = Callbackcode(127)
+const MSK_CALLBACK_INTPNT = Callbackcode(126)
 
 "TBD"
-const MSK_CALLBACK_ITERATING_SIMPLEX = Callbackcode(128)
+const MSK_CALLBACK_ITERATING_SIMPLEX = Callbackcode(127)
 
 "The callback function is called from within the matrix ordering procedure at an intermediate point."
-const MSK_CALLBACK_LOCAL_ORDER = Callbackcode(129)
+const MSK_CALLBACK_LOCAL_ORDER = Callbackcode(128)
 
 "The callback function is called after a new integer solution has been located by the mixed-integer optimizer."
-const MSK_CALLBACK_NEW_INT_MIO = Callbackcode(130)
+const MSK_CALLBACK_NEW_INT_MIO = Callbackcode(129)
 
 "The callback function is called from within the matrix ordering procedure at an intermediate point."
-const MSK_CALLBACK_ORDER = Callbackcode(131)
+const MSK_CALLBACK_ORDER = Callbackcode(130)
 
 "The simplex optimizer has changed floating precision."
-const MSK_CALLBACK_PRECISION_SIMPLEX = Callbackcode(132)
+const MSK_CALLBACK_PRECISION_SIMPLEX = Callbackcode(131)
 
 "The callback function is called in the primal-dual simplex optimizer."
-const MSK_CALLBACK_PRIMAL_DUAL_SIMPLEX = Callbackcode(133)
+const MSK_CALLBACK_PRIMAL_DUAL_SIMPLEX = Callbackcode(132)
 
 "The callback function is called from within the primal simplex optimizer."
-const MSK_CALLBACK_PRIMAL_SIMPLEX = Callbackcode(134)
+const MSK_CALLBACK_PRIMAL_SIMPLEX = Callbackcode(133)
 
 "The callback function is called at an intermediate stage of the conic quadratic reformulation."
-const MSK_CALLBACK_QO_REFORMULATE = Callbackcode(135)
+const MSK_CALLBACK_QO_REFORMULATE = Callbackcode(134)
 
 "The callback function is called from the OPF reader."
-const MSK_CALLBACK_READ_OPF = Callbackcode(136)
+const MSK_CALLBACK_READ_OPF = Callbackcode(135)
 
 "A chunk of Q non-zeros has been read from a problem file."
-const MSK_CALLBACK_READ_OPF_SECTION = Callbackcode(137)
+const MSK_CALLBACK_READ_OPF_SECTION = Callbackcode(136)
 
 "The callback function is called when the mixed-integer optimizer is restarted."
-const MSK_CALLBACK_RESTART_MIO = Callbackcode(138)
+const MSK_CALLBACK_RESTART_MIO = Callbackcode(137)
 
 "The callback function is called from simplex optimizer."
-const MSK_CALLBACK_SIMPLEX = Callbackcode(139)
+const MSK_CALLBACK_SIMPLEX = Callbackcode(138)
 
 "The callback function is called while the task is being solved on a remote server."
-const MSK_CALLBACK_SOLVING_REMOTE = Callbackcode(140)
+const MSK_CALLBACK_SOLVING_REMOTE = Callbackcode(139)
 
 "Basis identification primal phase after undualizing."
-const MSK_CALLBACK_UNDUALIZE_BI_DUAL = Callbackcode(141)
+const MSK_CALLBACK_UNDUALIZE_BI_DUAL = Callbackcode(140)
 
 "Basis identification primal-dual simplex after undualizing."
-const MSK_CALLBACK_UNDUALIZE_BI_OPTIMIZER_PRIMAL_DUAL_SIMPLEX = Callbackcode(142)
+const MSK_CALLBACK_UNDUALIZE_BI_OPTIMIZER_PRIMAL_DUAL_SIMPLEX = Callbackcode(141)
 
 "Basis identification primal phase after undualizing."
-const MSK_CALLBACK_UNDUALIZE_BI_PRIMAL = Callbackcode(143)
+const MSK_CALLBACK_UNDUALIZE_BI_PRIMAL = Callbackcode(142)
 
 "Basis identification dual phase after unfolding."
-const MSK_CALLBACK_UNFOLD_BI_DUAL = Callbackcode(144)
+const MSK_CALLBACK_UNFOLD_BI_DUAL = Callbackcode(143)
 
 "Reoptimizing the basic solution."
-const MSK_CALLBACK_UNFOLD_BI_OPTIMIZER_PRIMAL_DUAL_SIMPLEX = Callbackcode(145)
+const MSK_CALLBACK_UNFOLD_BI_OPTIMIZER_PRIMAL_DUAL_SIMPLEX = Callbackcode(144)
 
 "Basis identification primal phase after unfolding."
-const MSK_CALLBACK_UNFOLD_BI_PRIMAL = Callbackcode(146)
+const MSK_CALLBACK_UNFOLD_BI_PRIMAL = Callbackcode(145)
 
 "The callback function is called from within the basis identification procedure at an intermediate point in the dual phase."
-const MSK_CALLBACK_UPDATE_BI_DUAL = Callbackcode(147)
+const MSK_CALLBACK_UPDATE_BI_DUAL = Callbackcode(146)
 
 "The callback function is called from within the basis identification procedure at an intermediate point in the primal phase."
-const MSK_CALLBACK_UPDATE_BI_PRIMAL = Callbackcode(148)
+const MSK_CALLBACK_UPDATE_BI_PRIMAL = Callbackcode(147)
 
 "The callback function is called from within the basis identification procedure at an intermediate point in the primal simplex clean-up phase."
-const MSK_CALLBACK_UPDATE_BI_PRIMAL_SIMPLEX = Callbackcode(149)
+const MSK_CALLBACK_UPDATE_BI_PRIMAL_SIMPLEX = Callbackcode(148)
 
 "The callback function is called in the dual simplex optimizer."
-const MSK_CALLBACK_UPDATE_DUAL_SIMPLEX = Callbackcode(150)
+const MSK_CALLBACK_UPDATE_DUAL_SIMPLEX = Callbackcode(149)
 
 "The callback function is called from within the basis identification procedure at an intermediate point in the dual simplex clean-up phase."
-const MSK_CALLBACK_UPDATE_DUAL_SIMPLEX_BI = Callbackcode(151)
+const MSK_CALLBACK_UPDATE_DUAL_SIMPLEX_BI = Callbackcode(150)
 
 "The callback function is called from within the presolve procedure."
-const MSK_CALLBACK_UPDATE_PRESOLVE = Callbackcode(152)
+const MSK_CALLBACK_UPDATE_PRESOLVE = Callbackcode(151)
 
 "The callback function is called  in the primal simplex optimizer."
-const MSK_CALLBACK_UPDATE_PRIMAL_SIMPLEX = Callbackcode(153)
+const MSK_CALLBACK_UPDATE_PRIMAL_SIMPLEX = Callbackcode(152)
 
 "The callback function is called from the OPF writer."
-const MSK_CALLBACK_WRITE_OPF = Callbackcode(154)
+const MSK_CALLBACK_WRITE_OPF = Callbackcode(153)
 tostr(v::Callbackcode) = if v.value == 0 "Mosek.MSK_CALLBACK_BEGIN_BI"
   elseif v.value == 1 "Mosek.MSK_CALLBACK_BEGIN_BI_DUAL"
   elseif v.value == 2 "Mosek.MSK_CALLBACK_BEGIN_BI_INITIALIZE"
@@ -2646,7 +2645,7 @@ tostr(v::Callbackcode) = if v.value == 0 "Mosek.MSK_CALLBACK_BEGIN_BI"
   elseif v.value == 38 "Mosek.MSK_CALLBACK_BEGIN_UNDUALIZE_BI"
   elseif v.value == 39 "Mosek.MSK_CALLBACK_BEGIN_UNDUALIZE_BI_DUAL"
   elseif v.value == 40 "Mosek.MSK_CALLBACK_BEGIN_UNDUALIZE_BI_INITIALIZE"
-  elseif v.value == 41 "Mosek.MSK_CALLBACK_BEGIN_UNDUALIZE_BI_OPTIMIZE"
+  elseif v.value == 41 "Mosek.MSK_CALLBACK_BEGIN_UNDUALIZE_BI_OPTIMIZER"
   elseif v.value == 42 "Mosek.MSK_CALLBACK_BEGIN_UNDUALIZE_BI_OPTIMIZER_PRIMAL_DUAL_SIMPLEX"
   elseif v.value == 43 "Mosek.MSK_CALLBACK_BEGIN_UNDUALIZE_BI_PRIMAL"
   elseif v.value == 44 "Mosek.MSK_CALLBACK_BEGIN_UNDUALIZING"
@@ -2705,61 +2704,60 @@ tostr(v::Callbackcode) = if v.value == 0 "Mosek.MSK_CALLBACK_BEGIN_BI"
   elseif v.value == 97 "Mosek.MSK_CALLBACK_END_UNDUALIZE_BI_DUAL"
   elseif v.value == 98 "Mosek.MSK_CALLBACK_END_UNDUALIZE_BI_INITIALIZE"
   elseif v.value == 99 "Mosek.MSK_CALLBACK_END_UNDUALIZE_BI_OPIMIZER_PRIMAL_DUAL_SIMPLEX"
-  elseif v.value == 100 "Mosek.MSK_CALLBACK_END_UNDUALIZE_BI_OPTIMIZE"
-  elseif v.value == 101 "Mosek.MSK_CALLBACK_END_UNDUALIZE_BI_OPTIMIZE_128BIT"
-  elseif v.value == 102 "Mosek.MSK_CALLBACK_END_UNDUALIZE_BI_PRIMAL"
-  elseif v.value == 103 "Mosek.MSK_CALLBACK_END_UNDUALIZING"
-  elseif v.value == 104 "Mosek.MSK_CALLBACK_END_UNFOLD_BI"
-  elseif v.value == 105 "Mosek.MSK_CALLBACK_END_UNFOLD_BI_DUAL"
-  elseif v.value == 106 "Mosek.MSK_CALLBACK_END_UNFOLD_BI_INITIALIZE"
-  elseif v.value == 107 "Mosek.MSK_CALLBACK_END_UNFOLD_BI_OPTIMIZER"
-  elseif v.value == 108 "Mosek.MSK_CALLBACK_END_UNFOLD_BI_OPTIMIZER_PRIMAL_DUAL_SIMPLEX"
-  elseif v.value == 109 "Mosek.MSK_CALLBACK_END_UNFOLD_BI_PRIMAL"
-  elseif v.value == 110 "Mosek.MSK_CALLBACK_END_UNFOLDING"
-  elseif v.value == 111 "Mosek.MSK_CALLBACK_END_WRITE"
-  elseif v.value == 112 "Mosek.MSK_CALLBACK_GP_ORDER"
-  elseif v.value == 113 "Mosek.MSK_CALLBACK_HEARTBEAT"
-  elseif v.value == 114 "Mosek.MSK_CALLBACK_IM_DUAL_SENSIVITY"
-  elseif v.value == 115 "Mosek.MSK_CALLBACK_IM_DUAL_SIMPLEX"
-  elseif v.value == 116 "Mosek.MSK_CALLBACK_IM_LICENSE_WAIT"
-  elseif v.value == 117 "Mosek.MSK_CALLBACK_IM_LU"
-  elseif v.value == 118 "Mosek.MSK_CALLBACK_IM_MIO"
-  elseif v.value == 119 "Mosek.MSK_CALLBACK_IM_MIO_DUAL_SIMPLEX"
-  elseif v.value == 120 "Mosek.MSK_CALLBACK_IM_MIO_INTPNT"
-  elseif v.value == 121 "Mosek.MSK_CALLBACK_IM_MIO_PRIMAL_SIMPLEX"
-  elseif v.value == 122 "Mosek.MSK_CALLBACK_IM_PRIMAL_SENSIVITY"
-  elseif v.value == 123 "Mosek.MSK_CALLBACK_IM_PRIMAL_SIMPLEX"
-  elseif v.value == 124 "Mosek.MSK_CALLBACK_IM_READ"
-  elseif v.value == 125 "Mosek.MSK_CALLBACK_IM_ROOT_CUTGEN"
-  elseif v.value == 126 "Mosek.MSK_CALLBACK_IM_SIMPLEX"
-  elseif v.value == 127 "Mosek.MSK_CALLBACK_INTPNT"
-  elseif v.value == 128 "Mosek.MSK_CALLBACK_ITERATING_SIMPLEX"
-  elseif v.value == 129 "Mosek.MSK_CALLBACK_LOCAL_ORDER"
-  elseif v.value == 130 "Mosek.MSK_CALLBACK_NEW_INT_MIO"
-  elseif v.value == 131 "Mosek.MSK_CALLBACK_ORDER"
-  elseif v.value == 132 "Mosek.MSK_CALLBACK_PRECISION_SIMPLEX"
-  elseif v.value == 133 "Mosek.MSK_CALLBACK_PRIMAL_DUAL_SIMPLEX"
-  elseif v.value == 134 "Mosek.MSK_CALLBACK_PRIMAL_SIMPLEX"
-  elseif v.value == 135 "Mosek.MSK_CALLBACK_QO_REFORMULATE"
-  elseif v.value == 136 "Mosek.MSK_CALLBACK_READ_OPF"
-  elseif v.value == 137 "Mosek.MSK_CALLBACK_READ_OPF_SECTION"
-  elseif v.value == 138 "Mosek.MSK_CALLBACK_RESTART_MIO"
-  elseif v.value == 139 "Mosek.MSK_CALLBACK_SIMPLEX"
-  elseif v.value == 140 "Mosek.MSK_CALLBACK_SOLVING_REMOTE"
-  elseif v.value == 141 "Mosek.MSK_CALLBACK_UNDUALIZE_BI_DUAL"
-  elseif v.value == 142 "Mosek.MSK_CALLBACK_UNDUALIZE_BI_OPTIMIZER_PRIMAL_DUAL_SIMPLEX"
-  elseif v.value == 143 "Mosek.MSK_CALLBACK_UNDUALIZE_BI_PRIMAL"
-  elseif v.value == 144 "Mosek.MSK_CALLBACK_UNFOLD_BI_DUAL"
-  elseif v.value == 145 "Mosek.MSK_CALLBACK_UNFOLD_BI_OPTIMIZER_PRIMAL_DUAL_SIMPLEX"
-  elseif v.value == 146 "Mosek.MSK_CALLBACK_UNFOLD_BI_PRIMAL"
-  elseif v.value == 147 "Mosek.MSK_CALLBACK_UPDATE_BI_DUAL"
-  elseif v.value == 148 "Mosek.MSK_CALLBACK_UPDATE_BI_PRIMAL"
-  elseif v.value == 149 "Mosek.MSK_CALLBACK_UPDATE_BI_PRIMAL_SIMPLEX"
-  elseif v.value == 150 "Mosek.MSK_CALLBACK_UPDATE_DUAL_SIMPLEX"
-  elseif v.value == 151 "Mosek.MSK_CALLBACK_UPDATE_DUAL_SIMPLEX_BI"
-  elseif v.value == 152 "Mosek.MSK_CALLBACK_UPDATE_PRESOLVE"
-  elseif v.value == 153 "Mosek.MSK_CALLBACK_UPDATE_PRIMAL_SIMPLEX"
-  elseif v.value == 154 "Mosek.MSK_CALLBACK_WRITE_OPF"
+  elseif v.value == 100 "Mosek.MSK_CALLBACK_END_UNDUALIZE_BI_OPTIMIZER"
+  elseif v.value == 101 "Mosek.MSK_CALLBACK_END_UNDUALIZE_BI_PRIMAL"
+  elseif v.value == 102 "Mosek.MSK_CALLBACK_END_UNDUALIZING"
+  elseif v.value == 103 "Mosek.MSK_CALLBACK_END_UNFOLD_BI"
+  elseif v.value == 104 "Mosek.MSK_CALLBACK_END_UNFOLD_BI_DUAL"
+  elseif v.value == 105 "Mosek.MSK_CALLBACK_END_UNFOLD_BI_INITIALIZE"
+  elseif v.value == 106 "Mosek.MSK_CALLBACK_END_UNFOLD_BI_OPTIMIZER"
+  elseif v.value == 107 "Mosek.MSK_CALLBACK_END_UNFOLD_BI_OPTIMIZER_PRIMAL_DUAL_SIMPLEX"
+  elseif v.value == 108 "Mosek.MSK_CALLBACK_END_UNFOLD_BI_PRIMAL"
+  elseif v.value == 109 "Mosek.MSK_CALLBACK_END_UNFOLDING"
+  elseif v.value == 110 "Mosek.MSK_CALLBACK_END_WRITE"
+  elseif v.value == 111 "Mosek.MSK_CALLBACK_GP_ORDER"
+  elseif v.value == 112 "Mosek.MSK_CALLBACK_HEARTBEAT"
+  elseif v.value == 113 "Mosek.MSK_CALLBACK_IM_DUAL_SENSIVITY"
+  elseif v.value == 114 "Mosek.MSK_CALLBACK_IM_DUAL_SIMPLEX"
+  elseif v.value == 115 "Mosek.MSK_CALLBACK_IM_LICENSE_WAIT"
+  elseif v.value == 116 "Mosek.MSK_CALLBACK_IM_LU"
+  elseif v.value == 117 "Mosek.MSK_CALLBACK_IM_MIO"
+  elseif v.value == 118 "Mosek.MSK_CALLBACK_IM_MIO_DUAL_SIMPLEX"
+  elseif v.value == 119 "Mosek.MSK_CALLBACK_IM_MIO_INTPNT"
+  elseif v.value == 120 "Mosek.MSK_CALLBACK_IM_MIO_PRIMAL_SIMPLEX"
+  elseif v.value == 121 "Mosek.MSK_CALLBACK_IM_PRIMAL_SENSIVITY"
+  elseif v.value == 122 "Mosek.MSK_CALLBACK_IM_PRIMAL_SIMPLEX"
+  elseif v.value == 123 "Mosek.MSK_CALLBACK_IM_READ"
+  elseif v.value == 124 "Mosek.MSK_CALLBACK_IM_ROOT_CUTGEN"
+  elseif v.value == 125 "Mosek.MSK_CALLBACK_IM_SIMPLEX"
+  elseif v.value == 126 "Mosek.MSK_CALLBACK_INTPNT"
+  elseif v.value == 127 "Mosek.MSK_CALLBACK_ITERATING_SIMPLEX"
+  elseif v.value == 128 "Mosek.MSK_CALLBACK_LOCAL_ORDER"
+  elseif v.value == 129 "Mosek.MSK_CALLBACK_NEW_INT_MIO"
+  elseif v.value == 130 "Mosek.MSK_CALLBACK_ORDER"
+  elseif v.value == 131 "Mosek.MSK_CALLBACK_PRECISION_SIMPLEX"
+  elseif v.value == 132 "Mosek.MSK_CALLBACK_PRIMAL_DUAL_SIMPLEX"
+  elseif v.value == 133 "Mosek.MSK_CALLBACK_PRIMAL_SIMPLEX"
+  elseif v.value == 134 "Mosek.MSK_CALLBACK_QO_REFORMULATE"
+  elseif v.value == 135 "Mosek.MSK_CALLBACK_READ_OPF"
+  elseif v.value == 136 "Mosek.MSK_CALLBACK_READ_OPF_SECTION"
+  elseif v.value == 137 "Mosek.MSK_CALLBACK_RESTART_MIO"
+  elseif v.value == 138 "Mosek.MSK_CALLBACK_SIMPLEX"
+  elseif v.value == 139 "Mosek.MSK_CALLBACK_SOLVING_REMOTE"
+  elseif v.value == 140 "Mosek.MSK_CALLBACK_UNDUALIZE_BI_DUAL"
+  elseif v.value == 141 "Mosek.MSK_CALLBACK_UNDUALIZE_BI_OPTIMIZER_PRIMAL_DUAL_SIMPLEX"
+  elseif v.value == 142 "Mosek.MSK_CALLBACK_UNDUALIZE_BI_PRIMAL"
+  elseif v.value == 143 "Mosek.MSK_CALLBACK_UNFOLD_BI_DUAL"
+  elseif v.value == 144 "Mosek.MSK_CALLBACK_UNFOLD_BI_OPTIMIZER_PRIMAL_DUAL_SIMPLEX"
+  elseif v.value == 145 "Mosek.MSK_CALLBACK_UNFOLD_BI_PRIMAL"
+  elseif v.value == 146 "Mosek.MSK_CALLBACK_UPDATE_BI_DUAL"
+  elseif v.value == 147 "Mosek.MSK_CALLBACK_UPDATE_BI_PRIMAL"
+  elseif v.value == 148 "Mosek.MSK_CALLBACK_UPDATE_BI_PRIMAL_SIMPLEX"
+  elseif v.value == 149 "Mosek.MSK_CALLBACK_UPDATE_DUAL_SIMPLEX"
+  elseif v.value == 150 "Mosek.MSK_CALLBACK_UPDATE_DUAL_SIMPLEX_BI"
+  elseif v.value == 151 "Mosek.MSK_CALLBACK_UPDATE_PRESOLVE"
+  elseif v.value == 152 "Mosek.MSK_CALLBACK_UPDATE_PRIMAL_SIMPLEX"
+  elseif v.value == 153 "Mosek.MSK_CALLBACK_WRITE_OPF"
   else "Mosek.Callbackcode(?)"
   end
 const Callbackcode_members = Callbackcode[
@@ -2804,7 +2802,7 @@ const Callbackcode_members = Callbackcode[
     MSK_CALLBACK_BEGIN_UNDUALIZE_BI,
     MSK_CALLBACK_BEGIN_UNDUALIZE_BI_DUAL,
     MSK_CALLBACK_BEGIN_UNDUALIZE_BI_INITIALIZE,
-    MSK_CALLBACK_BEGIN_UNDUALIZE_BI_OPTIMIZE,
+    MSK_CALLBACK_BEGIN_UNDUALIZE_BI_OPTIMIZER,
     MSK_CALLBACK_BEGIN_UNDUALIZE_BI_OPTIMIZER_PRIMAL_DUAL_SIMPLEX,
     MSK_CALLBACK_BEGIN_UNDUALIZE_BI_PRIMAL,
     MSK_CALLBACK_BEGIN_UNDUALIZING,
@@ -2863,8 +2861,7 @@ const Callbackcode_members = Callbackcode[
     MSK_CALLBACK_END_UNDUALIZE_BI_DUAL,
     MSK_CALLBACK_END_UNDUALIZE_BI_INITIALIZE,
     MSK_CALLBACK_END_UNDUALIZE_BI_OPIMIZER_PRIMAL_DUAL_SIMPLEX,
-    MSK_CALLBACK_END_UNDUALIZE_BI_OPTIMIZE,
-    MSK_CALLBACK_END_UNDUALIZE_BI_OPTIMIZE_128BIT,
+    MSK_CALLBACK_END_UNDUALIZE_BI_OPTIMIZER,
     MSK_CALLBACK_END_UNDUALIZE_BI_PRIMAL,
     MSK_CALLBACK_END_UNDUALIZING,
     MSK_CALLBACK_END_UNFOLD_BI,
@@ -2919,7 +2916,7 @@ const Callbackcode_members = Callbackcode[
     MSK_CALLBACK_UPDATE_PRIMAL_SIMPLEX,
     MSK_CALLBACK_WRITE_OPF ]
 members(::Type{Callbackcode}) = Callbackcode_members
-Base.length(::Type{Callbackcode}) = 155
+Base.length(::Type{Callbackcode}) = 154
 Base.convert(::Type{Int},x::Callbackcode) = Int(x.value)
 """
     Compresstype
@@ -3280,8 +3277,9 @@ Double information items
 * `MSK_DINF_ANA_PRO_SCALARIZED_CONSTRAINT_MATRIX_DENSITY`. Density percentage of the scalarized constraint matrix.
 * `MSK_DINF_BI_CLEAN_TIME`. Time spent within the clean-up phase of the basis identification procedure since its invocation (in seconds).
 * `MSK_DINF_BI_DUAL_TIME`. Time spent within the dual phase basis identification procedure since its invocation (in seconds).
-* `MSK_DINF_BI_OPTIMIZE_128BIT_TIME`. Time spent reoptimizing in the BI procedure using 128 bit precision.
-* `MSK_DINF_BI_OPTIMIZE_TIME`. Time spent reoptimizing in the BI procedure using 64 bit precision.
+* `MSK_DINF_BI_OPTIMIZER_128BIT_TIME`. Time spent reoptimizing in the BI procedure using 128 bit precision.
+* `MSK_DINF_BI_OPTIMIZER_64BIT_TIME`. Time spent reoptimizing in the BI procedure using 64 bit precision.
+* `MSK_DINF_BI_OPTIMIZER_TIME`. Time spent reoptimizing in the BI procedure.
 * `MSK_DINF_BI_PRIMAL_TIME`. Time spent within the primal phase of the basis identification procedure since its invocation (in seconds).
 * `MSK_DINF_BI_TIME`. Time spent within the basis identification procedure since its invocation (in seconds).
 * `MSK_DINF_CONCURRENT_TIME`. Time spent within the concurrent optimizer.
@@ -3340,9 +3338,11 @@ Double information items
 * `MSK_DINF_QCQO_REFORMULATE_WORST_CHOLESKY_DIAG_SCALING`. Worst Cholesky diagonal scaling.
 * `MSK_DINF_READ_DATA_TIME`. Time spent reading the data file (in seconds).
 * `MSK_DINF_REMOTE_TIME`. The total real time in seconds spent when optimizing on a server by the process performing the optimization on the server (in seconds).
+* `MSK_DINF_SIM_DUAL_FEAS`. Feasibility measure reported by the simplex optimizer.
+* `MSK_DINF_SIM_DUAL_OBJ`. Objective value reported by the simplex optimizer.
 * `MSK_DINF_SIM_DUAL_TIME`. Time spent in the dual simplex optimizer since invoking it (in seconds).
-* `MSK_DINF_SIM_FEAS`. Feasibility measure reported by the simplex optimizer.
-* `MSK_DINF_SIM_OBJ`. Objective value reported by the simplex optimizer.
+* `MSK_DINF_SIM_PRIMAL_FEAS`. Feasibility measure reported by the simplex optimizer.
+* `MSK_DINF_SIM_PRIMAL_OBJ`. Objective value reported by the simplex optimizer.
 * `MSK_DINF_SIM_PRIMAL_TIME`. Time spent in the primal simplex optimizer since invoking it (in seconds).
 * `MSK_DINF_SIM_TIME`. Time spent in the simplex optimizer since invoking it (in seconds).
 * `MSK_DINF_SOL_BAS_DUAL_OBJ`. Dual objective value of the basic solution. Updated by the function updatesolutioninfo.
@@ -3395,14 +3395,16 @@ Double information items
 * `MSK_DINF_TO_CONIC_TIME`. Time spent in the last to conic reformulation (in seconds).
 * `MSK_DINF_UNDUALIZE_BI_DUAL_TIME`. Time spent in basis identification dual phase after undualizing.
 * `MSK_DINF_UNDUALIZE_BI_INITIALIZE_TIME`. Time spent in basis identification initialization after undualizing.
-* `MSK_DINF_UNDUALIZE_BI_OPTIMIZE_128BIT_TIME`. ime spent in basis identification optimizer using 128bit floating point precision undualizing.
-* `MSK_DINF_UNDUALIZE_BI_OPTIMIZE_TIME`. Time spent in basis identification optimizer using 64bit floating point precision undualizing.
+* `MSK_DINF_UNDUALIZE_BI_OPTIMIZER_128BIT_TIME`. ime spent in basis identification optimizer using 128bit floating point precision undualizing.
+* `MSK_DINF_UNDUALIZE_BI_OPTIMIZER_64BIT_TIME`. Time spent in basis identification optimizer using 64bit floating point precision undualizing.
+* `MSK_DINF_UNDUALIZE_BI_OPTIMIZER_TIME`. ime spent in basis identification optimizer using 128bit floating point precision undualizing.
 * `MSK_DINF_UNDUALIZE_BI_PRIMAL_TIME`. Time spent in basis identification primal phase after undualizing.
 * `MSK_DINF_UNDUALIZE_BI_TIME`. Time spent in basis identification after undualizing.
 * `MSK_DINF_UNFOLD_BI_DUAL_TIME`. Time spent in basis identification dual phase after unfolding.
 * `MSK_DINF_UNFOLD_BI_INITIALIZE_TIME`. Time spent in basis identification initialization after unfolding.
-* `MSK_DINF_UNFOLD_BI_OPTIMIZE_128BIT_TIME`. Time spent in basis identification optimizer phase using 128bit floating point precision after unfolding.
-* `MSK_DINF_UNFOLD_BI_OPTIMIZE_TIME`. Time spent in basis identification optimizer phase using 64bit floating point precision after unfolding.
+* `MSK_DINF_UNFOLD_BI_OPTIMIZER_128BIT_TIME`. Time spent in basis identification optimizer phase using 128bit floating point precision after unfolding.
+* `MSK_DINF_UNFOLD_BI_OPTIMIZER_64BIT_TIME`. Time spent in basis identification optimizer phase using 64bit floating point precision after unfolding.
+* `MSK_DINF_UNFOLD_BI_OPTIMIZER_TIME`. Time spent in basis identification optimizer after unfolding.
 * `MSK_DINF_UNFOLD_BI_PRIMAL_TIME`. Time spent in basis identification primal phase after unfolding.
 * `MSK_DINF_UNFOLD_BI_TIME`. Time spent in basis identification after unfolding.
 * `MSK_DINF_WRITE_DATA_TIME`. Time spent writing the data file (in seconds).
@@ -3421,519 +3423,540 @@ const MSK_DINF_BI_CLEAN_TIME = Dinfitem(1)
 const MSK_DINF_BI_DUAL_TIME = Dinfitem(2)
 
 "Time spent reoptimizing in the BI procedure using 128 bit precision."
-const MSK_DINF_BI_OPTIMIZE_128BIT_TIME = Dinfitem(3)
+const MSK_DINF_BI_OPTIMIZER_128BIT_TIME = Dinfitem(3)
 
 "Time spent reoptimizing in the BI procedure using 64 bit precision."
-const MSK_DINF_BI_OPTIMIZE_TIME = Dinfitem(4)
+const MSK_DINF_BI_OPTIMIZER_64BIT_TIME = Dinfitem(4)
+
+"Time spent reoptimizing in the BI procedure."
+const MSK_DINF_BI_OPTIMIZER_TIME = Dinfitem(5)
 
 "Time spent within the primal phase of the basis identification procedure since its invocation (in seconds)."
-const MSK_DINF_BI_PRIMAL_TIME = Dinfitem(5)
+const MSK_DINF_BI_PRIMAL_TIME = Dinfitem(6)
 
 "Time spent within the basis identification procedure since its invocation (in seconds)."
-const MSK_DINF_BI_TIME = Dinfitem(6)
+const MSK_DINF_BI_TIME = Dinfitem(7)
 
 "Time spent within the concurrent optimizer."
-const MSK_DINF_CONCURRENT_TIME = Dinfitem(7)
+const MSK_DINF_CONCURRENT_TIME = Dinfitem(8)
 
 "Maximal individual perturbation when fixing a mixed-integer problem."
-const MSK_DINF_FIXING_MAX_PERTURBATION = Dinfitem(8)
+const MSK_DINF_FIXING_MAX_PERTURBATION = Dinfitem(9)
 
 "Sum of perturbations when fixing a mixed-integer problem."
-const MSK_DINF_FIXING_TOTAL_PERTURBATION = Dinfitem(9)
+const MSK_DINF_FIXING_TOTAL_PERTURBATION = Dinfitem(10)
 
 "Problem size after folding as a fraction of the original size."
-const MSK_DINF_FOLDING_FACTOR = Dinfitem(10)
+const MSK_DINF_FOLDING_FACTOR = Dinfitem(11)
 
 "Total time spent in folding for continuous problems (in seconds)."
-const MSK_DINF_FOLDING_TIME = Dinfitem(11)
+const MSK_DINF_FOLDING_TIME = Dinfitem(12)
 
 "Dual feasibility measure reported by the interior-point optimizer."
-const MSK_DINF_INTPNT_DUAL_FEAS = Dinfitem(12)
+const MSK_DINF_INTPNT_DUAL_FEAS = Dinfitem(13)
 
 "Dual objective value reported by the interior-point optimizer."
-const MSK_DINF_INTPNT_DUAL_OBJ = Dinfitem(13)
+const MSK_DINF_INTPNT_DUAL_OBJ = Dinfitem(14)
 
 "An estimate of the number of flops used in the factorization."
-const MSK_DINF_INTPNT_FACTOR_NUM_FLOPS = Dinfitem(14)
+const MSK_DINF_INTPNT_FACTOR_NUM_FLOPS = Dinfitem(15)
 
 "A measure of optimality of the solution."
-const MSK_DINF_INTPNT_OPT_STATUS = Dinfitem(15)
+const MSK_DINF_INTPNT_OPT_STATUS = Dinfitem(16)
 
 "Order time (in seconds)."
-const MSK_DINF_INTPNT_ORDER_TIME = Dinfitem(16)
+const MSK_DINF_INTPNT_ORDER_TIME = Dinfitem(17)
 
 "Primal feasibility measure reported by the interior-point optimizer."
-const MSK_DINF_INTPNT_PRIMAL_FEAS = Dinfitem(17)
+const MSK_DINF_INTPNT_PRIMAL_FEAS = Dinfitem(18)
 
 "Primal objective value reported by the interior-point optimizer."
-const MSK_DINF_INTPNT_PRIMAL_OBJ = Dinfitem(18)
+const MSK_DINF_INTPNT_PRIMAL_OBJ = Dinfitem(19)
 
 "Interior-point optimizer setup time."
-const MSK_DINF_INTPNT_SETUP_TIME = Dinfitem(19)
+const MSK_DINF_INTPNT_SETUP_TIME = Dinfitem(20)
 
 "Time spent within the interior-point optimizer since its invocation (in seconds)."
-const MSK_DINF_INTPNT_TIME = Dinfitem(20)
+const MSK_DINF_INTPNT_TIME = Dinfitem(21)
 
 "Selection time for clique cuts (in seconds)."
-const MSK_DINF_MIO_CLIQUE_SELECTION_TIME = Dinfitem(21)
+const MSK_DINF_MIO_CLIQUE_SELECTION_TIME = Dinfitem(22)
 
 "Separation time for clique cuts (in seconds)."
-const MSK_DINF_MIO_CLIQUE_SEPARATION_TIME = Dinfitem(22)
+const MSK_DINF_MIO_CLIQUE_SEPARATION_TIME = Dinfitem(23)
 
 "Selection time for CMIR cuts (in seconds)."
-const MSK_DINF_MIO_CMIR_SELECTION_TIME = Dinfitem(23)
+const MSK_DINF_MIO_CMIR_SELECTION_TIME = Dinfitem(24)
 
 "Separation time for CMIR cuts (in seconds)."
-const MSK_DINF_MIO_CMIR_SEPARATION_TIME = Dinfitem(24)
+const MSK_DINF_MIO_CMIR_SEPARATION_TIME = Dinfitem(25)
 
 "Optimal objective value corresponding to the feasible solution."
-const MSK_DINF_MIO_CONSTRUCT_SOLUTION_OBJ = Dinfitem(25)
+const MSK_DINF_MIO_CONSTRUCT_SOLUTION_OBJ = Dinfitem(26)
 
 "Value of the dual bound after presolve but before cut generation."
-const MSK_DINF_MIO_DUAL_BOUND_AFTER_PRESOLVE = Dinfitem(26)
+const MSK_DINF_MIO_DUAL_BOUND_AFTER_PRESOLVE = Dinfitem(27)
 
 "Selection time for GMI cuts (in seconds)."
-const MSK_DINF_MIO_GMI_SELECTION_TIME = Dinfitem(27)
+const MSK_DINF_MIO_GMI_SELECTION_TIME = Dinfitem(28)
 
 "Separation time for GMI cuts (in seconds)."
-const MSK_DINF_MIO_GMI_SEPARATION_TIME = Dinfitem(28)
+const MSK_DINF_MIO_GMI_SEPARATION_TIME = Dinfitem(29)
 
 "Selection time for implied bound cuts (in seconds)."
-const MSK_DINF_MIO_IMPLIED_BOUND_SELECTION_TIME = Dinfitem(29)
+const MSK_DINF_MIO_IMPLIED_BOUND_SELECTION_TIME = Dinfitem(30)
 
 "Separation time for implied bound cuts (in seconds)."
-const MSK_DINF_MIO_IMPLIED_BOUND_SEPARATION_TIME = Dinfitem(30)
+const MSK_DINF_MIO_IMPLIED_BOUND_SEPARATION_TIME = Dinfitem(31)
 
 "Optimal objective value corresponding to the user provided initial solution."
-const MSK_DINF_MIO_INITIAL_FEASIBLE_SOLUTION_OBJ = Dinfitem(31)
+const MSK_DINF_MIO_INITIAL_FEASIBLE_SOLUTION_OBJ = Dinfitem(32)
 
 "Selection time for knapsack cover (in seconds)."
-const MSK_DINF_MIO_KNAPSACK_COVER_SELECTION_TIME = Dinfitem(32)
+const MSK_DINF_MIO_KNAPSACK_COVER_SELECTION_TIME = Dinfitem(33)
 
 "Separation time for knapsack cover (in seconds)."
-const MSK_DINF_MIO_KNAPSACK_COVER_SEPARATION_TIME = Dinfitem(33)
+const MSK_DINF_MIO_KNAPSACK_COVER_SEPARATION_TIME = Dinfitem(34)
 
 "Selection time for lift-and-project cuts (in seconds)."
-const MSK_DINF_MIO_LIPRO_SELECTION_TIME = Dinfitem(34)
+const MSK_DINF_MIO_LIPRO_SELECTION_TIME = Dinfitem(35)
 
 "Separation time for lift-and-project cuts (in seconds)."
-const MSK_DINF_MIO_LIPRO_SEPARATION_TIME = Dinfitem(35)
+const MSK_DINF_MIO_LIPRO_SEPARATION_TIME = Dinfitem(36)
 
 "If the mixed-integer optimizer has computed a feasible solution and a bound, this contains the absolute gap."
-const MSK_DINF_MIO_OBJ_ABS_GAP = Dinfitem(36)
+const MSK_DINF_MIO_OBJ_ABS_GAP = Dinfitem(37)
 
 "The best bound on the objective value known."
-const MSK_DINF_MIO_OBJ_BOUND = Dinfitem(37)
+const MSK_DINF_MIO_OBJ_BOUND = Dinfitem(38)
 
 "The primal objective value corresponding to the best integer feasible solution."
-const MSK_DINF_MIO_OBJ_INT = Dinfitem(38)
+const MSK_DINF_MIO_OBJ_INT = Dinfitem(39)
 
 "If the mixed-integer optimizer has computed a feasible solution and a bound, this contains the relative gap."
-const MSK_DINF_MIO_OBJ_REL_GAP = Dinfitem(39)
+const MSK_DINF_MIO_OBJ_REL_GAP = Dinfitem(40)
 
 "Total time for probing (in seconds)."
-const MSK_DINF_MIO_PROBING_TIME = Dinfitem(40)
+const MSK_DINF_MIO_PROBING_TIME = Dinfitem(41)
 
 "Total time for cut selection (in seconds)."
-const MSK_DINF_MIO_ROOT_CUT_SELECTION_TIME = Dinfitem(41)
+const MSK_DINF_MIO_ROOT_CUT_SELECTION_TIME = Dinfitem(42)
 
 "Total time for cut separation (in seconds)."
-const MSK_DINF_MIO_ROOT_CUT_SEPARATION_TIME = Dinfitem(42)
+const MSK_DINF_MIO_ROOT_CUT_SEPARATION_TIME = Dinfitem(43)
 
 "Time spent in the contiuous optimizer while processing the root node relaxation (in seconds)."
-const MSK_DINF_MIO_ROOT_OPTIMIZER_TIME = Dinfitem(43)
+const MSK_DINF_MIO_ROOT_OPTIMIZER_TIME = Dinfitem(44)
 
 "Time spent presolving the problem at the root node (in seconds)."
-const MSK_DINF_MIO_ROOT_PRESOLVE_TIME = Dinfitem(44)
+const MSK_DINF_MIO_ROOT_PRESOLVE_TIME = Dinfitem(45)
 
 "Time spent processing the root node (in seconds)."
-const MSK_DINF_MIO_ROOT_TIME = Dinfitem(45)
+const MSK_DINF_MIO_ROOT_TIME = Dinfitem(46)
 
 "Total time for symmetry detection (in seconds)."
-const MSK_DINF_MIO_SYMMETRY_DETECTION_TIME = Dinfitem(46)
+const MSK_DINF_MIO_SYMMETRY_DETECTION_TIME = Dinfitem(47)
 
 "Degree to which the problem is affected by detected symmetry."
-const MSK_DINF_MIO_SYMMETRY_FACTOR = Dinfitem(47)
+const MSK_DINF_MIO_SYMMETRY_FACTOR = Dinfitem(48)
 
 "Time spent in the mixed-integer optimizer (in seconds)."
-const MSK_DINF_MIO_TIME = Dinfitem(48)
+const MSK_DINF_MIO_TIME = Dinfitem(49)
 
 "If the objective cut is used, then this information item has the value of the cut."
-const MSK_DINF_MIO_USER_OBJ_CUT = Dinfitem(49)
+const MSK_DINF_MIO_USER_OBJ_CUT = Dinfitem(50)
 
 "Total number of ticks spent in the optimizer since it was invoked. It is strictly negative if it is not available."
-const MSK_DINF_OPTIMIZER_TICKS = Dinfitem(50)
+const MSK_DINF_OPTIMIZER_TICKS = Dinfitem(51)
 
 "Total time spent in the optimizer since it was invoked (in seconds)."
-const MSK_DINF_OPTIMIZER_TIME = Dinfitem(51)
+const MSK_DINF_OPTIMIZER_TIME = Dinfitem(52)
 
 "Total time spent in the eliminator since the presolve was invoked (in seconds)."
-const MSK_DINF_PRESOLVE_ELI_TIME = Dinfitem(52)
+const MSK_DINF_PRESOLVE_ELI_TIME = Dinfitem(53)
 
 "Total time spent  in the linear dependency checker since the presolve was invoked (in seconds)."
-const MSK_DINF_PRESOLVE_LINDEP_TIME = Dinfitem(53)
+const MSK_DINF_PRESOLVE_LINDEP_TIME = Dinfitem(54)
 
 "Total time spent in the presolve since it was invoked (in seconds)."
-const MSK_DINF_PRESOLVE_TIME = Dinfitem(54)
+const MSK_DINF_PRESOLVE_TIME = Dinfitem(55)
 
 "Total perturbation of the bounds of the primal problem."
-const MSK_DINF_PRESOLVE_TOTAL_PRIMAL_PERTURBATION = Dinfitem(55)
+const MSK_DINF_PRESOLVE_TOTAL_PRIMAL_PERTURBATION = Dinfitem(56)
 
 "The optimal objective value of the penalty function."
-const MSK_DINF_PRIMAL_REPAIR_PENALTY_OBJ = Dinfitem(56)
+const MSK_DINF_PRIMAL_REPAIR_PENALTY_OBJ = Dinfitem(57)
 
 "Maximum absolute diagonal perturbation occurring during the QCQO reformulation."
-const MSK_DINF_QCQO_REFORMULATE_MAX_PERTURBATION = Dinfitem(57)
+const MSK_DINF_QCQO_REFORMULATE_MAX_PERTURBATION = Dinfitem(58)
 
 "Time spent with conic quadratic reformulation (in seconds)."
-const MSK_DINF_QCQO_REFORMULATE_TIME = Dinfitem(58)
+const MSK_DINF_QCQO_REFORMULATE_TIME = Dinfitem(59)
 
 "Worst Cholesky column scaling."
-const MSK_DINF_QCQO_REFORMULATE_WORST_CHOLESKY_COLUMN_SCALING = Dinfitem(59)
+const MSK_DINF_QCQO_REFORMULATE_WORST_CHOLESKY_COLUMN_SCALING = Dinfitem(60)
 
 "Worst Cholesky diagonal scaling."
-const MSK_DINF_QCQO_REFORMULATE_WORST_CHOLESKY_DIAG_SCALING = Dinfitem(60)
+const MSK_DINF_QCQO_REFORMULATE_WORST_CHOLESKY_DIAG_SCALING = Dinfitem(61)
 
 "Time spent reading the data file (in seconds)."
-const MSK_DINF_READ_DATA_TIME = Dinfitem(61)
+const MSK_DINF_READ_DATA_TIME = Dinfitem(62)
 
 "The total real time in seconds spent when optimizing on a server by the process performing the optimization on the server (in seconds)."
-const MSK_DINF_REMOTE_TIME = Dinfitem(62)
-
-"Time spent in the dual simplex optimizer since invoking it (in seconds)."
-const MSK_DINF_SIM_DUAL_TIME = Dinfitem(63)
+const MSK_DINF_REMOTE_TIME = Dinfitem(63)
 
 "Feasibility measure reported by the simplex optimizer."
-const MSK_DINF_SIM_FEAS = Dinfitem(64)
+const MSK_DINF_SIM_DUAL_FEAS = Dinfitem(64)
 
 "Objective value reported by the simplex optimizer."
-const MSK_DINF_SIM_OBJ = Dinfitem(65)
+const MSK_DINF_SIM_DUAL_OBJ = Dinfitem(65)
+
+"Time spent in the dual simplex optimizer since invoking it (in seconds)."
+const MSK_DINF_SIM_DUAL_TIME = Dinfitem(66)
+
+"Feasibility measure reported by the simplex optimizer."
+const MSK_DINF_SIM_PRIMAL_FEAS = Dinfitem(67)
+
+"Objective value reported by the simplex optimizer."
+const MSK_DINF_SIM_PRIMAL_OBJ = Dinfitem(68)
 
 "Time spent in the primal simplex optimizer since invoking it (in seconds)."
-const MSK_DINF_SIM_PRIMAL_TIME = Dinfitem(66)
+const MSK_DINF_SIM_PRIMAL_TIME = Dinfitem(69)
 
 "Time spent in the simplex optimizer since invoking it (in seconds)."
-const MSK_DINF_SIM_TIME = Dinfitem(67)
+const MSK_DINF_SIM_TIME = Dinfitem(70)
 
 "Dual objective value of the basic solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_BAS_DUAL_OBJ = Dinfitem(68)
+const MSK_DINF_SOL_BAS_DUAL_OBJ = Dinfitem(71)
 
 "Maximal dual bound violation for xx in the basic solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_BAS_DVIOLCON = Dinfitem(69)
+const MSK_DINF_SOL_BAS_DVIOLCON = Dinfitem(72)
 
 "Maximal dual bound violation for xx in the basic solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_BAS_DVIOLVAR = Dinfitem(70)
+const MSK_DINF_SOL_BAS_DVIOLVAR = Dinfitem(73)
 
 "Infinity norm of barx in the basic solution."
-const MSK_DINF_SOL_BAS_NRM_BARX = Dinfitem(71)
+const MSK_DINF_SOL_BAS_NRM_BARX = Dinfitem(74)
 
 "Infinity norm of slc in the basic solution."
-const MSK_DINF_SOL_BAS_NRM_SLC = Dinfitem(72)
+const MSK_DINF_SOL_BAS_NRM_SLC = Dinfitem(75)
 
 "Infinity norm of slx in the basic solution."
-const MSK_DINF_SOL_BAS_NRM_SLX = Dinfitem(73)
+const MSK_DINF_SOL_BAS_NRM_SLX = Dinfitem(76)
 
 "Infinity norm of suc in the basic solution."
-const MSK_DINF_SOL_BAS_NRM_SUC = Dinfitem(74)
+const MSK_DINF_SOL_BAS_NRM_SUC = Dinfitem(77)
 
 "Infinity norm of sux in the basic solution."
-const MSK_DINF_SOL_BAS_NRM_SUX = Dinfitem(75)
+const MSK_DINF_SOL_BAS_NRM_SUX = Dinfitem(78)
 
 "Infinity norm of xc in the basic solution."
-const MSK_DINF_SOL_BAS_NRM_XC = Dinfitem(76)
+const MSK_DINF_SOL_BAS_NRM_XC = Dinfitem(79)
 
 "Infinity norm of xx in the basic solution."
-const MSK_DINF_SOL_BAS_NRM_XX = Dinfitem(77)
+const MSK_DINF_SOL_BAS_NRM_XX = Dinfitem(80)
 
 "Infinity norm of Y in the basic solution."
-const MSK_DINF_SOL_BAS_NRM_Y = Dinfitem(78)
+const MSK_DINF_SOL_BAS_NRM_Y = Dinfitem(81)
 
 "Primal objective value of the basic solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_BAS_PRIMAL_OBJ = Dinfitem(79)
+const MSK_DINF_SOL_BAS_PRIMAL_OBJ = Dinfitem(82)
 
 "Maximal primal bound violation for xc in the basic solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_BAS_PVIOLCON = Dinfitem(80)
+const MSK_DINF_SOL_BAS_PVIOLCON = Dinfitem(83)
 
 "Maximal primal bound violation for xx in the basic solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_BAS_PVIOLVAR = Dinfitem(81)
+const MSK_DINF_SOL_BAS_PVIOLVAR = Dinfitem(84)
 
 "Infinity norm of barx in the integer solution."
-const MSK_DINF_SOL_ITG_NRM_BARX = Dinfitem(82)
+const MSK_DINF_SOL_ITG_NRM_BARX = Dinfitem(85)
 
 "Infinity norm of xc in the integer solution."
-const MSK_DINF_SOL_ITG_NRM_XC = Dinfitem(83)
+const MSK_DINF_SOL_ITG_NRM_XC = Dinfitem(86)
 
 "Infinity norm of xx in the integer solution."
-const MSK_DINF_SOL_ITG_NRM_XX = Dinfitem(84)
+const MSK_DINF_SOL_ITG_NRM_XX = Dinfitem(87)
 
 "Primal objective value of the integer solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_ITG_PRIMAL_OBJ = Dinfitem(85)
+const MSK_DINF_SOL_ITG_PRIMAL_OBJ = Dinfitem(88)
 
 "Maximal primal violation for affine conic constraints in the integer solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_ITG_PVIOLACC = Dinfitem(86)
+const MSK_DINF_SOL_ITG_PVIOLACC = Dinfitem(89)
 
 "Maximal primal bound violation for barx in the integer solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_ITG_PVIOLBARVAR = Dinfitem(87)
+const MSK_DINF_SOL_ITG_PVIOLBARVAR = Dinfitem(90)
 
 "Maximal primal bound violation for xc in the integer solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_ITG_PVIOLCON = Dinfitem(88)
+const MSK_DINF_SOL_ITG_PVIOLCON = Dinfitem(91)
 
 "Maximal primal violation for primal conic constraints in the integer solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_ITG_PVIOLCONES = Dinfitem(89)
+const MSK_DINF_SOL_ITG_PVIOLCONES = Dinfitem(92)
 
 "Maximal primal violation for disjunctive constraints in the integer solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_ITG_PVIOLDJC = Dinfitem(90)
+const MSK_DINF_SOL_ITG_PVIOLDJC = Dinfitem(93)
 
 "Maximal violation for the integer constraints in the integer solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_ITG_PVIOLITG = Dinfitem(91)
+const MSK_DINF_SOL_ITG_PVIOLITG = Dinfitem(94)
 
 "Maximal primal bound violation for xx in the integer solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_ITG_PVIOLVAR = Dinfitem(92)
+const MSK_DINF_SOL_ITG_PVIOLVAR = Dinfitem(95)
 
 "Dual objective value of the interior-point solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_ITR_DUAL_OBJ = Dinfitem(93)
+const MSK_DINF_SOL_ITR_DUAL_OBJ = Dinfitem(96)
 
 "Maximal dual violation for affine conic constraints in the interior-point solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_ITR_DVIOLACC = Dinfitem(94)
+const MSK_DINF_SOL_ITR_DVIOLACC = Dinfitem(97)
 
 "Maximal dual bound violation for barx in the interior-point solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_ITR_DVIOLBARVAR = Dinfitem(95)
+const MSK_DINF_SOL_ITR_DVIOLBARVAR = Dinfitem(98)
 
 "Maximal dual bound violation for xc in the interior-point solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_ITR_DVIOLCON = Dinfitem(96)
+const MSK_DINF_SOL_ITR_DVIOLCON = Dinfitem(99)
 
 "Maximal dual violation for conic constraints in the interior-point solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_ITR_DVIOLCONES = Dinfitem(97)
+const MSK_DINF_SOL_ITR_DVIOLCONES = Dinfitem(100)
 
 "Maximal dual bound violation for xx in the interior-point solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_ITR_DVIOLVAR = Dinfitem(98)
+const MSK_DINF_SOL_ITR_DVIOLVAR = Dinfitem(101)
 
 "Infinity norm of bars in the interior-point solution."
-const MSK_DINF_SOL_ITR_NRM_BARS = Dinfitem(99)
+const MSK_DINF_SOL_ITR_NRM_BARS = Dinfitem(102)
 
 "Infinity norm of barx in the interior-point solution."
-const MSK_DINF_SOL_ITR_NRM_BARX = Dinfitem(100)
+const MSK_DINF_SOL_ITR_NRM_BARX = Dinfitem(103)
 
 "Infinity norm of slc in the interior-point solution."
-const MSK_DINF_SOL_ITR_NRM_SLC = Dinfitem(101)
+const MSK_DINF_SOL_ITR_NRM_SLC = Dinfitem(104)
 
 "Infinity norm of slx in the interior-point solution."
-const MSK_DINF_SOL_ITR_NRM_SLX = Dinfitem(102)
+const MSK_DINF_SOL_ITR_NRM_SLX = Dinfitem(105)
 
 "Infinity norm of snx in the interior-point solution."
-const MSK_DINF_SOL_ITR_NRM_SNX = Dinfitem(103)
+const MSK_DINF_SOL_ITR_NRM_SNX = Dinfitem(106)
 
 "Infinity norm of suc in the interior-point solution."
-const MSK_DINF_SOL_ITR_NRM_SUC = Dinfitem(104)
+const MSK_DINF_SOL_ITR_NRM_SUC = Dinfitem(107)
 
 "Infinity norm of sux in the interior-point solution."
-const MSK_DINF_SOL_ITR_NRM_SUX = Dinfitem(105)
+const MSK_DINF_SOL_ITR_NRM_SUX = Dinfitem(108)
 
 "Infinity norm of xc in the interior-point solution."
-const MSK_DINF_SOL_ITR_NRM_XC = Dinfitem(106)
+const MSK_DINF_SOL_ITR_NRM_XC = Dinfitem(109)
 
 "Infinity norm of xx in the interior-point solution."
-const MSK_DINF_SOL_ITR_NRM_XX = Dinfitem(107)
+const MSK_DINF_SOL_ITR_NRM_XX = Dinfitem(110)
 
 "Infinity norm of Y in the interior-point solution."
-const MSK_DINF_SOL_ITR_NRM_Y = Dinfitem(108)
+const MSK_DINF_SOL_ITR_NRM_Y = Dinfitem(111)
 
 "Primal objective value of the interior-point solution."
-const MSK_DINF_SOL_ITR_PRIMAL_OBJ = Dinfitem(109)
+const MSK_DINF_SOL_ITR_PRIMAL_OBJ = Dinfitem(112)
 
 "Maximal primal violation for affine conic constraints in the interior-point solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_ITR_PVIOLACC = Dinfitem(110)
+const MSK_DINF_SOL_ITR_PVIOLACC = Dinfitem(113)
 
 "Maximal primal bound violation for barx in the interior-point solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_ITR_PVIOLBARVAR = Dinfitem(111)
+const MSK_DINF_SOL_ITR_PVIOLBARVAR = Dinfitem(114)
 
 "Maximal primal bound violation for xc in the interior-point solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_ITR_PVIOLCON = Dinfitem(112)
+const MSK_DINF_SOL_ITR_PVIOLCON = Dinfitem(115)
 
 "Maximal primal violation for conic constraints in the interior-point solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_ITR_PVIOLCONES = Dinfitem(113)
+const MSK_DINF_SOL_ITR_PVIOLCONES = Dinfitem(116)
 
 "Maximal primal bound violation for xx in the interior-point solution. Updated by the function updatesolutioninfo."
-const MSK_DINF_SOL_ITR_PVIOLVAR = Dinfitem(114)
+const MSK_DINF_SOL_ITR_PVIOLVAR = Dinfitem(117)
 
 "Time spent in the last to conic reformulation (in seconds)."
-const MSK_DINF_TO_CONIC_TIME = Dinfitem(115)
+const MSK_DINF_TO_CONIC_TIME = Dinfitem(118)
 
 "Time spent in basis identification dual phase after undualizing."
-const MSK_DINF_UNDUALIZE_BI_DUAL_TIME = Dinfitem(116)
+const MSK_DINF_UNDUALIZE_BI_DUAL_TIME = Dinfitem(119)
 
 "Time spent in basis identification initialization after undualizing."
-const MSK_DINF_UNDUALIZE_BI_INITIALIZE_TIME = Dinfitem(117)
+const MSK_DINF_UNDUALIZE_BI_INITIALIZE_TIME = Dinfitem(120)
 
 "ime spent in basis identification optimizer using 128bit floating point precision undualizing."
-const MSK_DINF_UNDUALIZE_BI_OPTIMIZE_128BIT_TIME = Dinfitem(118)
+const MSK_DINF_UNDUALIZE_BI_OPTIMIZER_128BIT_TIME = Dinfitem(121)
 
 "Time spent in basis identification optimizer using 64bit floating point precision undualizing."
-const MSK_DINF_UNDUALIZE_BI_OPTIMIZE_TIME = Dinfitem(119)
+const MSK_DINF_UNDUALIZE_BI_OPTIMIZER_64BIT_TIME = Dinfitem(122)
+
+"ime spent in basis identification optimizer using 128bit floating point precision undualizing."
+const MSK_DINF_UNDUALIZE_BI_OPTIMIZER_TIME = Dinfitem(123)
 
 "Time spent in basis identification primal phase after undualizing."
-const MSK_DINF_UNDUALIZE_BI_PRIMAL_TIME = Dinfitem(120)
+const MSK_DINF_UNDUALIZE_BI_PRIMAL_TIME = Dinfitem(124)
 
 "Time spent in basis identification after undualizing."
-const MSK_DINF_UNDUALIZE_BI_TIME = Dinfitem(121)
+const MSK_DINF_UNDUALIZE_BI_TIME = Dinfitem(125)
 
 "Time spent in basis identification dual phase after unfolding."
-const MSK_DINF_UNFOLD_BI_DUAL_TIME = Dinfitem(122)
+const MSK_DINF_UNFOLD_BI_DUAL_TIME = Dinfitem(126)
 
 "Time spent in basis identification initialization after unfolding."
-const MSK_DINF_UNFOLD_BI_INITIALIZE_TIME = Dinfitem(123)
+const MSK_DINF_UNFOLD_BI_INITIALIZE_TIME = Dinfitem(127)
 
 "Time spent in basis identification optimizer phase using 128bit floating point precision after unfolding."
-const MSK_DINF_UNFOLD_BI_OPTIMIZE_128BIT_TIME = Dinfitem(124)
+const MSK_DINF_UNFOLD_BI_OPTIMIZER_128BIT_TIME = Dinfitem(128)
 
 "Time spent in basis identification optimizer phase using 64bit floating point precision after unfolding."
-const MSK_DINF_UNFOLD_BI_OPTIMIZE_TIME = Dinfitem(125)
+const MSK_DINF_UNFOLD_BI_OPTIMIZER_64BIT_TIME = Dinfitem(129)
+
+"Time spent in basis identification optimizer after unfolding."
+const MSK_DINF_UNFOLD_BI_OPTIMIZER_TIME = Dinfitem(130)
 
 "Time spent in basis identification primal phase after unfolding."
-const MSK_DINF_UNFOLD_BI_PRIMAL_TIME = Dinfitem(126)
+const MSK_DINF_UNFOLD_BI_PRIMAL_TIME = Dinfitem(131)
 
 "Time spent in basis identification after unfolding."
-const MSK_DINF_UNFOLD_BI_TIME = Dinfitem(127)
+const MSK_DINF_UNFOLD_BI_TIME = Dinfitem(132)
 
 "Time spent writing the data file (in seconds)."
-const MSK_DINF_WRITE_DATA_TIME = Dinfitem(128)
+const MSK_DINF_WRITE_DATA_TIME = Dinfitem(133)
 tostr(v::Dinfitem) = if v.value == 0 "Mosek.MSK_DINF_ANA_PRO_SCALARIZED_CONSTRAINT_MATRIX_DENSITY"
   elseif v.value == 1 "Mosek.MSK_DINF_BI_CLEAN_TIME"
   elseif v.value == 2 "Mosek.MSK_DINF_BI_DUAL_TIME"
-  elseif v.value == 3 "Mosek.MSK_DINF_BI_OPTIMIZE_128BIT_TIME"
-  elseif v.value == 4 "Mosek.MSK_DINF_BI_OPTIMIZE_TIME"
-  elseif v.value == 5 "Mosek.MSK_DINF_BI_PRIMAL_TIME"
-  elseif v.value == 6 "Mosek.MSK_DINF_BI_TIME"
-  elseif v.value == 7 "Mosek.MSK_DINF_CONCURRENT_TIME"
-  elseif v.value == 8 "Mosek.MSK_DINF_FIXING_MAX_PERTURBATION"
-  elseif v.value == 9 "Mosek.MSK_DINF_FIXING_TOTAL_PERTURBATION"
-  elseif v.value == 10 "Mosek.MSK_DINF_FOLDING_FACTOR"
-  elseif v.value == 11 "Mosek.MSK_DINF_FOLDING_TIME"
-  elseif v.value == 12 "Mosek.MSK_DINF_INTPNT_DUAL_FEAS"
-  elseif v.value == 13 "Mosek.MSK_DINF_INTPNT_DUAL_OBJ"
-  elseif v.value == 14 "Mosek.MSK_DINF_INTPNT_FACTOR_NUM_FLOPS"
-  elseif v.value == 15 "Mosek.MSK_DINF_INTPNT_OPT_STATUS"
-  elseif v.value == 16 "Mosek.MSK_DINF_INTPNT_ORDER_TIME"
-  elseif v.value == 17 "Mosek.MSK_DINF_INTPNT_PRIMAL_FEAS"
-  elseif v.value == 18 "Mosek.MSK_DINF_INTPNT_PRIMAL_OBJ"
-  elseif v.value == 19 "Mosek.MSK_DINF_INTPNT_SETUP_TIME"
-  elseif v.value == 20 "Mosek.MSK_DINF_INTPNT_TIME"
-  elseif v.value == 21 "Mosek.MSK_DINF_MIO_CLIQUE_SELECTION_TIME"
-  elseif v.value == 22 "Mosek.MSK_DINF_MIO_CLIQUE_SEPARATION_TIME"
-  elseif v.value == 23 "Mosek.MSK_DINF_MIO_CMIR_SELECTION_TIME"
-  elseif v.value == 24 "Mosek.MSK_DINF_MIO_CMIR_SEPARATION_TIME"
-  elseif v.value == 25 "Mosek.MSK_DINF_MIO_CONSTRUCT_SOLUTION_OBJ"
-  elseif v.value == 26 "Mosek.MSK_DINF_MIO_DUAL_BOUND_AFTER_PRESOLVE"
-  elseif v.value == 27 "Mosek.MSK_DINF_MIO_GMI_SELECTION_TIME"
-  elseif v.value == 28 "Mosek.MSK_DINF_MIO_GMI_SEPARATION_TIME"
-  elseif v.value == 29 "Mosek.MSK_DINF_MIO_IMPLIED_BOUND_SELECTION_TIME"
-  elseif v.value == 30 "Mosek.MSK_DINF_MIO_IMPLIED_BOUND_SEPARATION_TIME"
-  elseif v.value == 31 "Mosek.MSK_DINF_MIO_INITIAL_FEASIBLE_SOLUTION_OBJ"
-  elseif v.value == 32 "Mosek.MSK_DINF_MIO_KNAPSACK_COVER_SELECTION_TIME"
-  elseif v.value == 33 "Mosek.MSK_DINF_MIO_KNAPSACK_COVER_SEPARATION_TIME"
-  elseif v.value == 34 "Mosek.MSK_DINF_MIO_LIPRO_SELECTION_TIME"
-  elseif v.value == 35 "Mosek.MSK_DINF_MIO_LIPRO_SEPARATION_TIME"
-  elseif v.value == 36 "Mosek.MSK_DINF_MIO_OBJ_ABS_GAP"
-  elseif v.value == 37 "Mosek.MSK_DINF_MIO_OBJ_BOUND"
-  elseif v.value == 38 "Mosek.MSK_DINF_MIO_OBJ_INT"
-  elseif v.value == 39 "Mosek.MSK_DINF_MIO_OBJ_REL_GAP"
-  elseif v.value == 40 "Mosek.MSK_DINF_MIO_PROBING_TIME"
-  elseif v.value == 41 "Mosek.MSK_DINF_MIO_ROOT_CUT_SELECTION_TIME"
-  elseif v.value == 42 "Mosek.MSK_DINF_MIO_ROOT_CUT_SEPARATION_TIME"
-  elseif v.value == 43 "Mosek.MSK_DINF_MIO_ROOT_OPTIMIZER_TIME"
-  elseif v.value == 44 "Mosek.MSK_DINF_MIO_ROOT_PRESOLVE_TIME"
-  elseif v.value == 45 "Mosek.MSK_DINF_MIO_ROOT_TIME"
-  elseif v.value == 46 "Mosek.MSK_DINF_MIO_SYMMETRY_DETECTION_TIME"
-  elseif v.value == 47 "Mosek.MSK_DINF_MIO_SYMMETRY_FACTOR"
-  elseif v.value == 48 "Mosek.MSK_DINF_MIO_TIME"
-  elseif v.value == 49 "Mosek.MSK_DINF_MIO_USER_OBJ_CUT"
-  elseif v.value == 50 "Mosek.MSK_DINF_OPTIMIZER_TICKS"
-  elseif v.value == 51 "Mosek.MSK_DINF_OPTIMIZER_TIME"
-  elseif v.value == 52 "Mosek.MSK_DINF_PRESOLVE_ELI_TIME"
-  elseif v.value == 53 "Mosek.MSK_DINF_PRESOLVE_LINDEP_TIME"
-  elseif v.value == 54 "Mosek.MSK_DINF_PRESOLVE_TIME"
-  elseif v.value == 55 "Mosek.MSK_DINF_PRESOLVE_TOTAL_PRIMAL_PERTURBATION"
-  elseif v.value == 56 "Mosek.MSK_DINF_PRIMAL_REPAIR_PENALTY_OBJ"
-  elseif v.value == 57 "Mosek.MSK_DINF_QCQO_REFORMULATE_MAX_PERTURBATION"
-  elseif v.value == 58 "Mosek.MSK_DINF_QCQO_REFORMULATE_TIME"
-  elseif v.value == 59 "Mosek.MSK_DINF_QCQO_REFORMULATE_WORST_CHOLESKY_COLUMN_SCALING"
-  elseif v.value == 60 "Mosek.MSK_DINF_QCQO_REFORMULATE_WORST_CHOLESKY_DIAG_SCALING"
-  elseif v.value == 61 "Mosek.MSK_DINF_READ_DATA_TIME"
-  elseif v.value == 62 "Mosek.MSK_DINF_REMOTE_TIME"
-  elseif v.value == 63 "Mosek.MSK_DINF_SIM_DUAL_TIME"
-  elseif v.value == 64 "Mosek.MSK_DINF_SIM_FEAS"
-  elseif v.value == 65 "Mosek.MSK_DINF_SIM_OBJ"
-  elseif v.value == 66 "Mosek.MSK_DINF_SIM_PRIMAL_TIME"
-  elseif v.value == 67 "Mosek.MSK_DINF_SIM_TIME"
-  elseif v.value == 68 "Mosek.MSK_DINF_SOL_BAS_DUAL_OBJ"
-  elseif v.value == 69 "Mosek.MSK_DINF_SOL_BAS_DVIOLCON"
-  elseif v.value == 70 "Mosek.MSK_DINF_SOL_BAS_DVIOLVAR"
-  elseif v.value == 71 "Mosek.MSK_DINF_SOL_BAS_NRM_BARX"
-  elseif v.value == 72 "Mosek.MSK_DINF_SOL_BAS_NRM_SLC"
-  elseif v.value == 73 "Mosek.MSK_DINF_SOL_BAS_NRM_SLX"
-  elseif v.value == 74 "Mosek.MSK_DINF_SOL_BAS_NRM_SUC"
-  elseif v.value == 75 "Mosek.MSK_DINF_SOL_BAS_NRM_SUX"
-  elseif v.value == 76 "Mosek.MSK_DINF_SOL_BAS_NRM_XC"
-  elseif v.value == 77 "Mosek.MSK_DINF_SOL_BAS_NRM_XX"
-  elseif v.value == 78 "Mosek.MSK_DINF_SOL_BAS_NRM_Y"
-  elseif v.value == 79 "Mosek.MSK_DINF_SOL_BAS_PRIMAL_OBJ"
-  elseif v.value == 80 "Mosek.MSK_DINF_SOL_BAS_PVIOLCON"
-  elseif v.value == 81 "Mosek.MSK_DINF_SOL_BAS_PVIOLVAR"
-  elseif v.value == 82 "Mosek.MSK_DINF_SOL_ITG_NRM_BARX"
-  elseif v.value == 83 "Mosek.MSK_DINF_SOL_ITG_NRM_XC"
-  elseif v.value == 84 "Mosek.MSK_DINF_SOL_ITG_NRM_XX"
-  elseif v.value == 85 "Mosek.MSK_DINF_SOL_ITG_PRIMAL_OBJ"
-  elseif v.value == 86 "Mosek.MSK_DINF_SOL_ITG_PVIOLACC"
-  elseif v.value == 87 "Mosek.MSK_DINF_SOL_ITG_PVIOLBARVAR"
-  elseif v.value == 88 "Mosek.MSK_DINF_SOL_ITG_PVIOLCON"
-  elseif v.value == 89 "Mosek.MSK_DINF_SOL_ITG_PVIOLCONES"
-  elseif v.value == 90 "Mosek.MSK_DINF_SOL_ITG_PVIOLDJC"
-  elseif v.value == 91 "Mosek.MSK_DINF_SOL_ITG_PVIOLITG"
-  elseif v.value == 92 "Mosek.MSK_DINF_SOL_ITG_PVIOLVAR"
-  elseif v.value == 93 "Mosek.MSK_DINF_SOL_ITR_DUAL_OBJ"
-  elseif v.value == 94 "Mosek.MSK_DINF_SOL_ITR_DVIOLACC"
-  elseif v.value == 95 "Mosek.MSK_DINF_SOL_ITR_DVIOLBARVAR"
-  elseif v.value == 96 "Mosek.MSK_DINF_SOL_ITR_DVIOLCON"
-  elseif v.value == 97 "Mosek.MSK_DINF_SOL_ITR_DVIOLCONES"
-  elseif v.value == 98 "Mosek.MSK_DINF_SOL_ITR_DVIOLVAR"
-  elseif v.value == 99 "Mosek.MSK_DINF_SOL_ITR_NRM_BARS"
-  elseif v.value == 100 "Mosek.MSK_DINF_SOL_ITR_NRM_BARX"
-  elseif v.value == 101 "Mosek.MSK_DINF_SOL_ITR_NRM_SLC"
-  elseif v.value == 102 "Mosek.MSK_DINF_SOL_ITR_NRM_SLX"
-  elseif v.value == 103 "Mosek.MSK_DINF_SOL_ITR_NRM_SNX"
-  elseif v.value == 104 "Mosek.MSK_DINF_SOL_ITR_NRM_SUC"
-  elseif v.value == 105 "Mosek.MSK_DINF_SOL_ITR_NRM_SUX"
-  elseif v.value == 106 "Mosek.MSK_DINF_SOL_ITR_NRM_XC"
-  elseif v.value == 107 "Mosek.MSK_DINF_SOL_ITR_NRM_XX"
-  elseif v.value == 108 "Mosek.MSK_DINF_SOL_ITR_NRM_Y"
-  elseif v.value == 109 "Mosek.MSK_DINF_SOL_ITR_PRIMAL_OBJ"
-  elseif v.value == 110 "Mosek.MSK_DINF_SOL_ITR_PVIOLACC"
-  elseif v.value == 111 "Mosek.MSK_DINF_SOL_ITR_PVIOLBARVAR"
-  elseif v.value == 112 "Mosek.MSK_DINF_SOL_ITR_PVIOLCON"
-  elseif v.value == 113 "Mosek.MSK_DINF_SOL_ITR_PVIOLCONES"
-  elseif v.value == 114 "Mosek.MSK_DINF_SOL_ITR_PVIOLVAR"
-  elseif v.value == 115 "Mosek.MSK_DINF_TO_CONIC_TIME"
-  elseif v.value == 116 "Mosek.MSK_DINF_UNDUALIZE_BI_DUAL_TIME"
-  elseif v.value == 117 "Mosek.MSK_DINF_UNDUALIZE_BI_INITIALIZE_TIME"
-  elseif v.value == 118 "Mosek.MSK_DINF_UNDUALIZE_BI_OPTIMIZE_128BIT_TIME"
-  elseif v.value == 119 "Mosek.MSK_DINF_UNDUALIZE_BI_OPTIMIZE_TIME"
-  elseif v.value == 120 "Mosek.MSK_DINF_UNDUALIZE_BI_PRIMAL_TIME"
-  elseif v.value == 121 "Mosek.MSK_DINF_UNDUALIZE_BI_TIME"
-  elseif v.value == 122 "Mosek.MSK_DINF_UNFOLD_BI_DUAL_TIME"
-  elseif v.value == 123 "Mosek.MSK_DINF_UNFOLD_BI_INITIALIZE_TIME"
-  elseif v.value == 124 "Mosek.MSK_DINF_UNFOLD_BI_OPTIMIZE_128BIT_TIME"
-  elseif v.value == 125 "Mosek.MSK_DINF_UNFOLD_BI_OPTIMIZE_TIME"
-  elseif v.value == 126 "Mosek.MSK_DINF_UNFOLD_BI_PRIMAL_TIME"
-  elseif v.value == 127 "Mosek.MSK_DINF_UNFOLD_BI_TIME"
-  elseif v.value == 128 "Mosek.MSK_DINF_WRITE_DATA_TIME"
+  elseif v.value == 3 "Mosek.MSK_DINF_BI_OPTIMIZER_128BIT_TIME"
+  elseif v.value == 4 "Mosek.MSK_DINF_BI_OPTIMIZER_64BIT_TIME"
+  elseif v.value == 5 "Mosek.MSK_DINF_BI_OPTIMIZER_TIME"
+  elseif v.value == 6 "Mosek.MSK_DINF_BI_PRIMAL_TIME"
+  elseif v.value == 7 "Mosek.MSK_DINF_BI_TIME"
+  elseif v.value == 8 "Mosek.MSK_DINF_CONCURRENT_TIME"
+  elseif v.value == 9 "Mosek.MSK_DINF_FIXING_MAX_PERTURBATION"
+  elseif v.value == 10 "Mosek.MSK_DINF_FIXING_TOTAL_PERTURBATION"
+  elseif v.value == 11 "Mosek.MSK_DINF_FOLDING_FACTOR"
+  elseif v.value == 12 "Mosek.MSK_DINF_FOLDING_TIME"
+  elseif v.value == 13 "Mosek.MSK_DINF_INTPNT_DUAL_FEAS"
+  elseif v.value == 14 "Mosek.MSK_DINF_INTPNT_DUAL_OBJ"
+  elseif v.value == 15 "Mosek.MSK_DINF_INTPNT_FACTOR_NUM_FLOPS"
+  elseif v.value == 16 "Mosek.MSK_DINF_INTPNT_OPT_STATUS"
+  elseif v.value == 17 "Mosek.MSK_DINF_INTPNT_ORDER_TIME"
+  elseif v.value == 18 "Mosek.MSK_DINF_INTPNT_PRIMAL_FEAS"
+  elseif v.value == 19 "Mosek.MSK_DINF_INTPNT_PRIMAL_OBJ"
+  elseif v.value == 20 "Mosek.MSK_DINF_INTPNT_SETUP_TIME"
+  elseif v.value == 21 "Mosek.MSK_DINF_INTPNT_TIME"
+  elseif v.value == 22 "Mosek.MSK_DINF_MIO_CLIQUE_SELECTION_TIME"
+  elseif v.value == 23 "Mosek.MSK_DINF_MIO_CLIQUE_SEPARATION_TIME"
+  elseif v.value == 24 "Mosek.MSK_DINF_MIO_CMIR_SELECTION_TIME"
+  elseif v.value == 25 "Mosek.MSK_DINF_MIO_CMIR_SEPARATION_TIME"
+  elseif v.value == 26 "Mosek.MSK_DINF_MIO_CONSTRUCT_SOLUTION_OBJ"
+  elseif v.value == 27 "Mosek.MSK_DINF_MIO_DUAL_BOUND_AFTER_PRESOLVE"
+  elseif v.value == 28 "Mosek.MSK_DINF_MIO_GMI_SELECTION_TIME"
+  elseif v.value == 29 "Mosek.MSK_DINF_MIO_GMI_SEPARATION_TIME"
+  elseif v.value == 30 "Mosek.MSK_DINF_MIO_IMPLIED_BOUND_SELECTION_TIME"
+  elseif v.value == 31 "Mosek.MSK_DINF_MIO_IMPLIED_BOUND_SEPARATION_TIME"
+  elseif v.value == 32 "Mosek.MSK_DINF_MIO_INITIAL_FEASIBLE_SOLUTION_OBJ"
+  elseif v.value == 33 "Mosek.MSK_DINF_MIO_KNAPSACK_COVER_SELECTION_TIME"
+  elseif v.value == 34 "Mosek.MSK_DINF_MIO_KNAPSACK_COVER_SEPARATION_TIME"
+  elseif v.value == 35 "Mosek.MSK_DINF_MIO_LIPRO_SELECTION_TIME"
+  elseif v.value == 36 "Mosek.MSK_DINF_MIO_LIPRO_SEPARATION_TIME"
+  elseif v.value == 37 "Mosek.MSK_DINF_MIO_OBJ_ABS_GAP"
+  elseif v.value == 38 "Mosek.MSK_DINF_MIO_OBJ_BOUND"
+  elseif v.value == 39 "Mosek.MSK_DINF_MIO_OBJ_INT"
+  elseif v.value == 40 "Mosek.MSK_DINF_MIO_OBJ_REL_GAP"
+  elseif v.value == 41 "Mosek.MSK_DINF_MIO_PROBING_TIME"
+  elseif v.value == 42 "Mosek.MSK_DINF_MIO_ROOT_CUT_SELECTION_TIME"
+  elseif v.value == 43 "Mosek.MSK_DINF_MIO_ROOT_CUT_SEPARATION_TIME"
+  elseif v.value == 44 "Mosek.MSK_DINF_MIO_ROOT_OPTIMIZER_TIME"
+  elseif v.value == 45 "Mosek.MSK_DINF_MIO_ROOT_PRESOLVE_TIME"
+  elseif v.value == 46 "Mosek.MSK_DINF_MIO_ROOT_TIME"
+  elseif v.value == 47 "Mosek.MSK_DINF_MIO_SYMMETRY_DETECTION_TIME"
+  elseif v.value == 48 "Mosek.MSK_DINF_MIO_SYMMETRY_FACTOR"
+  elseif v.value == 49 "Mosek.MSK_DINF_MIO_TIME"
+  elseif v.value == 50 "Mosek.MSK_DINF_MIO_USER_OBJ_CUT"
+  elseif v.value == 51 "Mosek.MSK_DINF_OPTIMIZER_TICKS"
+  elseif v.value == 52 "Mosek.MSK_DINF_OPTIMIZER_TIME"
+  elseif v.value == 53 "Mosek.MSK_DINF_PRESOLVE_ELI_TIME"
+  elseif v.value == 54 "Mosek.MSK_DINF_PRESOLVE_LINDEP_TIME"
+  elseif v.value == 55 "Mosek.MSK_DINF_PRESOLVE_TIME"
+  elseif v.value == 56 "Mosek.MSK_DINF_PRESOLVE_TOTAL_PRIMAL_PERTURBATION"
+  elseif v.value == 57 "Mosek.MSK_DINF_PRIMAL_REPAIR_PENALTY_OBJ"
+  elseif v.value == 58 "Mosek.MSK_DINF_QCQO_REFORMULATE_MAX_PERTURBATION"
+  elseif v.value == 59 "Mosek.MSK_DINF_QCQO_REFORMULATE_TIME"
+  elseif v.value == 60 "Mosek.MSK_DINF_QCQO_REFORMULATE_WORST_CHOLESKY_COLUMN_SCALING"
+  elseif v.value == 61 "Mosek.MSK_DINF_QCQO_REFORMULATE_WORST_CHOLESKY_DIAG_SCALING"
+  elseif v.value == 62 "Mosek.MSK_DINF_READ_DATA_TIME"
+  elseif v.value == 63 "Mosek.MSK_DINF_REMOTE_TIME"
+  elseif v.value == 64 "Mosek.MSK_DINF_SIM_DUAL_FEAS"
+  elseif v.value == 65 "Mosek.MSK_DINF_SIM_DUAL_OBJ"
+  elseif v.value == 66 "Mosek.MSK_DINF_SIM_DUAL_TIME"
+  elseif v.value == 67 "Mosek.MSK_DINF_SIM_PRIMAL_FEAS"
+  elseif v.value == 68 "Mosek.MSK_DINF_SIM_PRIMAL_OBJ"
+  elseif v.value == 69 "Mosek.MSK_DINF_SIM_PRIMAL_TIME"
+  elseif v.value == 70 "Mosek.MSK_DINF_SIM_TIME"
+  elseif v.value == 71 "Mosek.MSK_DINF_SOL_BAS_DUAL_OBJ"
+  elseif v.value == 72 "Mosek.MSK_DINF_SOL_BAS_DVIOLCON"
+  elseif v.value == 73 "Mosek.MSK_DINF_SOL_BAS_DVIOLVAR"
+  elseif v.value == 74 "Mosek.MSK_DINF_SOL_BAS_NRM_BARX"
+  elseif v.value == 75 "Mosek.MSK_DINF_SOL_BAS_NRM_SLC"
+  elseif v.value == 76 "Mosek.MSK_DINF_SOL_BAS_NRM_SLX"
+  elseif v.value == 77 "Mosek.MSK_DINF_SOL_BAS_NRM_SUC"
+  elseif v.value == 78 "Mosek.MSK_DINF_SOL_BAS_NRM_SUX"
+  elseif v.value == 79 "Mosek.MSK_DINF_SOL_BAS_NRM_XC"
+  elseif v.value == 80 "Mosek.MSK_DINF_SOL_BAS_NRM_XX"
+  elseif v.value == 81 "Mosek.MSK_DINF_SOL_BAS_NRM_Y"
+  elseif v.value == 82 "Mosek.MSK_DINF_SOL_BAS_PRIMAL_OBJ"
+  elseif v.value == 83 "Mosek.MSK_DINF_SOL_BAS_PVIOLCON"
+  elseif v.value == 84 "Mosek.MSK_DINF_SOL_BAS_PVIOLVAR"
+  elseif v.value == 85 "Mosek.MSK_DINF_SOL_ITG_NRM_BARX"
+  elseif v.value == 86 "Mosek.MSK_DINF_SOL_ITG_NRM_XC"
+  elseif v.value == 87 "Mosek.MSK_DINF_SOL_ITG_NRM_XX"
+  elseif v.value == 88 "Mosek.MSK_DINF_SOL_ITG_PRIMAL_OBJ"
+  elseif v.value == 89 "Mosek.MSK_DINF_SOL_ITG_PVIOLACC"
+  elseif v.value == 90 "Mosek.MSK_DINF_SOL_ITG_PVIOLBARVAR"
+  elseif v.value == 91 "Mosek.MSK_DINF_SOL_ITG_PVIOLCON"
+  elseif v.value == 92 "Mosek.MSK_DINF_SOL_ITG_PVIOLCONES"
+  elseif v.value == 93 "Mosek.MSK_DINF_SOL_ITG_PVIOLDJC"
+  elseif v.value == 94 "Mosek.MSK_DINF_SOL_ITG_PVIOLITG"
+  elseif v.value == 95 "Mosek.MSK_DINF_SOL_ITG_PVIOLVAR"
+  elseif v.value == 96 "Mosek.MSK_DINF_SOL_ITR_DUAL_OBJ"
+  elseif v.value == 97 "Mosek.MSK_DINF_SOL_ITR_DVIOLACC"
+  elseif v.value == 98 "Mosek.MSK_DINF_SOL_ITR_DVIOLBARVAR"
+  elseif v.value == 99 "Mosek.MSK_DINF_SOL_ITR_DVIOLCON"
+  elseif v.value == 100 "Mosek.MSK_DINF_SOL_ITR_DVIOLCONES"
+  elseif v.value == 101 "Mosek.MSK_DINF_SOL_ITR_DVIOLVAR"
+  elseif v.value == 102 "Mosek.MSK_DINF_SOL_ITR_NRM_BARS"
+  elseif v.value == 103 "Mosek.MSK_DINF_SOL_ITR_NRM_BARX"
+  elseif v.value == 104 "Mosek.MSK_DINF_SOL_ITR_NRM_SLC"
+  elseif v.value == 105 "Mosek.MSK_DINF_SOL_ITR_NRM_SLX"
+  elseif v.value == 106 "Mosek.MSK_DINF_SOL_ITR_NRM_SNX"
+  elseif v.value == 107 "Mosek.MSK_DINF_SOL_ITR_NRM_SUC"
+  elseif v.value == 108 "Mosek.MSK_DINF_SOL_ITR_NRM_SUX"
+  elseif v.value == 109 "Mosek.MSK_DINF_SOL_ITR_NRM_XC"
+  elseif v.value == 110 "Mosek.MSK_DINF_SOL_ITR_NRM_XX"
+  elseif v.value == 111 "Mosek.MSK_DINF_SOL_ITR_NRM_Y"
+  elseif v.value == 112 "Mosek.MSK_DINF_SOL_ITR_PRIMAL_OBJ"
+  elseif v.value == 113 "Mosek.MSK_DINF_SOL_ITR_PVIOLACC"
+  elseif v.value == 114 "Mosek.MSK_DINF_SOL_ITR_PVIOLBARVAR"
+  elseif v.value == 115 "Mosek.MSK_DINF_SOL_ITR_PVIOLCON"
+  elseif v.value == 116 "Mosek.MSK_DINF_SOL_ITR_PVIOLCONES"
+  elseif v.value == 117 "Mosek.MSK_DINF_SOL_ITR_PVIOLVAR"
+  elseif v.value == 118 "Mosek.MSK_DINF_TO_CONIC_TIME"
+  elseif v.value == 119 "Mosek.MSK_DINF_UNDUALIZE_BI_DUAL_TIME"
+  elseif v.value == 120 "Mosek.MSK_DINF_UNDUALIZE_BI_INITIALIZE_TIME"
+  elseif v.value == 121 "Mosek.MSK_DINF_UNDUALIZE_BI_OPTIMIZER_128BIT_TIME"
+  elseif v.value == 122 "Mosek.MSK_DINF_UNDUALIZE_BI_OPTIMIZER_64BIT_TIME"
+  elseif v.value == 123 "Mosek.MSK_DINF_UNDUALIZE_BI_OPTIMIZER_TIME"
+  elseif v.value == 124 "Mosek.MSK_DINF_UNDUALIZE_BI_PRIMAL_TIME"
+  elseif v.value == 125 "Mosek.MSK_DINF_UNDUALIZE_BI_TIME"
+  elseif v.value == 126 "Mosek.MSK_DINF_UNFOLD_BI_DUAL_TIME"
+  elseif v.value == 127 "Mosek.MSK_DINF_UNFOLD_BI_INITIALIZE_TIME"
+  elseif v.value == 128 "Mosek.MSK_DINF_UNFOLD_BI_OPTIMIZER_128BIT_TIME"
+  elseif v.value == 129 "Mosek.MSK_DINF_UNFOLD_BI_OPTIMIZER_64BIT_TIME"
+  elseif v.value == 130 "Mosek.MSK_DINF_UNFOLD_BI_OPTIMIZER_TIME"
+  elseif v.value == 131 "Mosek.MSK_DINF_UNFOLD_BI_PRIMAL_TIME"
+  elseif v.value == 132 "Mosek.MSK_DINF_UNFOLD_BI_TIME"
+  elseif v.value == 133 "Mosek.MSK_DINF_WRITE_DATA_TIME"
   else "Mosek.Dinfitem(?)"
   end
 const Dinfitem_members = Dinfitem[
     MSK_DINF_ANA_PRO_SCALARIZED_CONSTRAINT_MATRIX_DENSITY,
     MSK_DINF_BI_CLEAN_TIME,
     MSK_DINF_BI_DUAL_TIME,
-    MSK_DINF_BI_OPTIMIZE_128BIT_TIME,
-    MSK_DINF_BI_OPTIMIZE_TIME,
+    MSK_DINF_BI_OPTIMIZER_128BIT_TIME,
+    MSK_DINF_BI_OPTIMIZER_64BIT_TIME,
+    MSK_DINF_BI_OPTIMIZER_TIME,
     MSK_DINF_BI_PRIMAL_TIME,
     MSK_DINF_BI_TIME,
     MSK_DINF_CONCURRENT_TIME,
@@ -3992,9 +4015,11 @@ const Dinfitem_members = Dinfitem[
     MSK_DINF_QCQO_REFORMULATE_WORST_CHOLESKY_DIAG_SCALING,
     MSK_DINF_READ_DATA_TIME,
     MSK_DINF_REMOTE_TIME,
+    MSK_DINF_SIM_DUAL_FEAS,
+    MSK_DINF_SIM_DUAL_OBJ,
     MSK_DINF_SIM_DUAL_TIME,
-    MSK_DINF_SIM_FEAS,
-    MSK_DINF_SIM_OBJ,
+    MSK_DINF_SIM_PRIMAL_FEAS,
+    MSK_DINF_SIM_PRIMAL_OBJ,
     MSK_DINF_SIM_PRIMAL_TIME,
     MSK_DINF_SIM_TIME,
     MSK_DINF_SOL_BAS_DUAL_OBJ,
@@ -4047,19 +4072,21 @@ const Dinfitem_members = Dinfitem[
     MSK_DINF_TO_CONIC_TIME,
     MSK_DINF_UNDUALIZE_BI_DUAL_TIME,
     MSK_DINF_UNDUALIZE_BI_INITIALIZE_TIME,
-    MSK_DINF_UNDUALIZE_BI_OPTIMIZE_128BIT_TIME,
-    MSK_DINF_UNDUALIZE_BI_OPTIMIZE_TIME,
+    MSK_DINF_UNDUALIZE_BI_OPTIMIZER_128BIT_TIME,
+    MSK_DINF_UNDUALIZE_BI_OPTIMIZER_64BIT_TIME,
+    MSK_DINF_UNDUALIZE_BI_OPTIMIZER_TIME,
     MSK_DINF_UNDUALIZE_BI_PRIMAL_TIME,
     MSK_DINF_UNDUALIZE_BI_TIME,
     MSK_DINF_UNFOLD_BI_DUAL_TIME,
     MSK_DINF_UNFOLD_BI_INITIALIZE_TIME,
-    MSK_DINF_UNFOLD_BI_OPTIMIZE_128BIT_TIME,
-    MSK_DINF_UNFOLD_BI_OPTIMIZE_TIME,
+    MSK_DINF_UNFOLD_BI_OPTIMIZER_128BIT_TIME,
+    MSK_DINF_UNFOLD_BI_OPTIMIZER_64BIT_TIME,
+    MSK_DINF_UNFOLD_BI_OPTIMIZER_TIME,
     MSK_DINF_UNFOLD_BI_PRIMAL_TIME,
     MSK_DINF_UNFOLD_BI_TIME,
     MSK_DINF_WRITE_DATA_TIME ]
 members(::Type{Dinfitem}) = Dinfitem_members
-Base.length(::Type{Dinfitem}) = 129
+Base.length(::Type{Dinfitem}) = 134
 Base.convert(::Type{Int},x::Dinfitem) = Int(x.value)
 """
     Feature
@@ -4484,7 +4511,7 @@ const MSK_DPAR_INTPNT_TOL_MU_RED = Dparam(32)
 """
 Optimality tolerance used by the interior-point optimizer for linear problems.
 
-Default value: `1.0e3`
+Default value: `1.0e2`
 
 Possible Values: Any number between 1.0 and +inf.
 """
@@ -4968,12 +4995,12 @@ Long integer information items.
 * `MSK_LIINF_RD_NUMQNZ`. Number of Q non-zeros.
 * `MSK_LIINF_SIMPLEX_ITER`. Number of iterations performed by the simplex optimizer.
 * `MSK_LIINF_UNDUALIZE_BI_DUAL_ITER`. Number of dual pivots performed in the basis identification.
-* `MSK_LIINF_UNDUALIZE_BI_OPTIMIZE_ITER`. Number of clean iterations performed in the basis identification.
-* `MSK_LIINF_UNDUALIZE_BI_OPTIMIZE_ITER_128BIT`. Number of clean iterations performed in the basis identification.
+* `MSK_LIINF_UNDUALIZE_BI_OPTIMIZE_64BIT_ITER`. Number of clean iterations performed in the basis identification.
+* `MSK_LIINF_UNDUALIZE_BI_OPTIMIZER_128BIT_ITER`. Number of clean iterations performed in the basis identification.
 * `MSK_LIINF_UNDUALIZE_BI_PRIMAL_ITER`. Number of primal pivots performed in the basis identification.
 * `MSK_LIINF_UNFOLD_BI_DUAL_ITER`. Number of dual iterations pivots performed in the basis identification after unfolding.
-* `MSK_LIINF_UNFOLD_BI_OPTIMIZE_128BIT_ITER`. Number of clean iterations performed in the basis identification.
-* `MSK_LIINF_UNFOLD_BI_OPTIMIZE_ITER`. Number of clean iterations performed in the basis identification.
+* `MSK_LIINF_UNFOLD_BI_OPTIMIZER_128BIT_ITER`. Number of clean iterations performed in the basis identification.
+* `MSK_LIINF_UNFOLD_BI_OPTIMIZER_64BIT_ITER`. Number of clean iterations performed in the basis identification.
 * `MSK_LIINF_UNFOLD_BI_OPTIMIZER_ITER`. Number of reoptimization iterations performed in the basis identification after unfolding.
 * `MSK_LIINF_UNFOLD_BI_PRIMAL_ITER`. Number of primal iterations performed in the basis identification after unfolding.
 """
@@ -5042,10 +5069,10 @@ const MSK_LIINF_SIMPLEX_ITER = Liinfitem(18)
 const MSK_LIINF_UNDUALIZE_BI_DUAL_ITER = Liinfitem(19)
 
 "Number of clean iterations performed in the basis identification."
-const MSK_LIINF_UNDUALIZE_BI_OPTIMIZE_ITER = Liinfitem(20)
+const MSK_LIINF_UNDUALIZE_BI_OPTIMIZE_64BIT_ITER = Liinfitem(20)
 
 "Number of clean iterations performed in the basis identification."
-const MSK_LIINF_UNDUALIZE_BI_OPTIMIZE_ITER_128BIT = Liinfitem(21)
+const MSK_LIINF_UNDUALIZE_BI_OPTIMIZER_128BIT_ITER = Liinfitem(21)
 
 "Number of primal pivots performed in the basis identification."
 const MSK_LIINF_UNDUALIZE_BI_PRIMAL_ITER = Liinfitem(22)
@@ -5054,10 +5081,10 @@ const MSK_LIINF_UNDUALIZE_BI_PRIMAL_ITER = Liinfitem(22)
 const MSK_LIINF_UNFOLD_BI_DUAL_ITER = Liinfitem(23)
 
 "Number of clean iterations performed in the basis identification."
-const MSK_LIINF_UNFOLD_BI_OPTIMIZE_128BIT_ITER = Liinfitem(24)
+const MSK_LIINF_UNFOLD_BI_OPTIMIZER_128BIT_ITER = Liinfitem(24)
 
 "Number of clean iterations performed in the basis identification."
-const MSK_LIINF_UNFOLD_BI_OPTIMIZE_ITER = Liinfitem(25)
+const MSK_LIINF_UNFOLD_BI_OPTIMIZER_64BIT_ITER = Liinfitem(25)
 
 "Number of reoptimization iterations performed in the basis identification after unfolding."
 const MSK_LIINF_UNFOLD_BI_OPTIMIZER_ITER = Liinfitem(26)
@@ -5084,12 +5111,12 @@ tostr(v::Liinfitem) = if v.value == 0 "Mosek.MSK_LIINF_ANA_PRO_SCALARIZED_CONSTR
   elseif v.value == 17 "Mosek.MSK_LIINF_RD_NUMQNZ"
   elseif v.value == 18 "Mosek.MSK_LIINF_SIMPLEX_ITER"
   elseif v.value == 19 "Mosek.MSK_LIINF_UNDUALIZE_BI_DUAL_ITER"
-  elseif v.value == 20 "Mosek.MSK_LIINF_UNDUALIZE_BI_OPTIMIZE_ITER"
-  elseif v.value == 21 "Mosek.MSK_LIINF_UNDUALIZE_BI_OPTIMIZE_ITER_128BIT"
+  elseif v.value == 20 "Mosek.MSK_LIINF_UNDUALIZE_BI_OPTIMIZE_64BIT_ITER"
+  elseif v.value == 21 "Mosek.MSK_LIINF_UNDUALIZE_BI_OPTIMIZER_128BIT_ITER"
   elseif v.value == 22 "Mosek.MSK_LIINF_UNDUALIZE_BI_PRIMAL_ITER"
   elseif v.value == 23 "Mosek.MSK_LIINF_UNFOLD_BI_DUAL_ITER"
-  elseif v.value == 24 "Mosek.MSK_LIINF_UNFOLD_BI_OPTIMIZE_128BIT_ITER"
-  elseif v.value == 25 "Mosek.MSK_LIINF_UNFOLD_BI_OPTIMIZE_ITER"
+  elseif v.value == 24 "Mosek.MSK_LIINF_UNFOLD_BI_OPTIMIZER_128BIT_ITER"
+  elseif v.value == 25 "Mosek.MSK_LIINF_UNFOLD_BI_OPTIMIZER_64BIT_ITER"
   elseif v.value == 26 "Mosek.MSK_LIINF_UNFOLD_BI_OPTIMIZER_ITER"
   elseif v.value == 27 "Mosek.MSK_LIINF_UNFOLD_BI_PRIMAL_ITER"
   else "Mosek.Liinfitem(?)"
@@ -5115,12 +5142,12 @@ const Liinfitem_members = Liinfitem[
     MSK_LIINF_RD_NUMQNZ,
     MSK_LIINF_SIMPLEX_ITER,
     MSK_LIINF_UNDUALIZE_BI_DUAL_ITER,
-    MSK_LIINF_UNDUALIZE_BI_OPTIMIZE_ITER,
-    MSK_LIINF_UNDUALIZE_BI_OPTIMIZE_ITER_128BIT,
+    MSK_LIINF_UNDUALIZE_BI_OPTIMIZE_64BIT_ITER,
+    MSK_LIINF_UNDUALIZE_BI_OPTIMIZER_128BIT_ITER,
     MSK_LIINF_UNDUALIZE_BI_PRIMAL_ITER,
     MSK_LIINF_UNFOLD_BI_DUAL_ITER,
-    MSK_LIINF_UNFOLD_BI_OPTIMIZE_128BIT_ITER,
-    MSK_LIINF_UNFOLD_BI_OPTIMIZE_ITER,
+    MSK_LIINF_UNFOLD_BI_OPTIMIZER_128BIT_ITER,
+    MSK_LIINF_UNFOLD_BI_OPTIMIZER_64BIT_ITER,
     MSK_LIINF_UNFOLD_BI_OPTIMIZER_ITER,
     MSK_LIINF_UNFOLD_BI_PRIMAL_ITER ]
 members(::Type{Liinfitem}) = Liinfitem_members
@@ -6048,7 +6075,6 @@ The enumeration type containing all integer parameters.
 * `MSK_IPAR_BI_IGNORE_MAX_ITER`. Basis identification is performed even if the interior-point optimizer is terminated due to maximum number of iterations.
 * `MSK_IPAR_BI_IGNORE_NUM_ERROR`. Turns on basis identification in case the interior-point optimizer is terminated due to a numerical problem.
 * `MSK_IPAR_BI_MAX_ITERATIONS`. Maximum number of simplex (like) iterations basis identification allowed to optimize the basis.
-* `MSK_IPAR_BI_OPTIMIZER`. Controls which simplex optimizer is used in the clean-up phase.
 * `MSK_IPAR_CACHE_LICENSE`. Control license caching.
 * `MSK_IPAR_COMPRESS_STATFILE`. Control compression of stat files.
 * `MSK_IPAR_CONCURRENT_DETERMINISTIC`. Controls whether the concurrent optimizer is deterministic.
@@ -6327,26 +6353,6 @@ Possible Values: Any number between 0 and +inf.
 const MSK_IPAR_BI_MAX_ITERATIONS = Iparam(7)
 
 """
-Controls which simplex optimizer is used in the clean-up phase.
-
-Default value: `FREE`
-
-Possible values:
-
-* `MSK_OPTIMIZER_FREE`. The optimizer is chosen automatically.
-* `MSK_OPTIMIZER_INTPNT`. The interior-point optimizer.
-* `MSK_OPTIMIZER_DEPRECATED_INTPNT`. The deprecated interior-point optimizer.
-* `MSK_OPTIMIZER_CONIC`. The optimizer for problems having conic constraints.
-* `MSK_OPTIMIZER_PRIMAL_SIMPLEX`. The primal simplex optimizer.
-* `MSK_OPTIMIZER_DUAL_SIMPLEX`. The dual simplex optimizer.
-* `MSK_OPTIMIZER_PRIMAL_DUAL_SIMPLEX`. The primal-dual simplex optimizer. It is an experimental implementation of the parametric primal-dual simplex algorithm.
-* `MSK_OPTIMIZER_FREE_SIMPLEX`. The primal and dual simplex optimizer ran concurrently or a simplex optimizer chosen automatically.
-* `MSK_OPTIMIZER_CONCURRENT`. An experimental concurrent optimizer for continous linear optimization problems.
-* `MSK_OPTIMIZER_MIXED_INT`. The mixed-integer optimizer.
-"""
-const MSK_IPAR_BI_OPTIMIZER = Iparam(8)
-
-"""
 Control license caching.
 
 Default value: `ON`
@@ -6356,7 +6362,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_CACHE_LICENSE = Iparam(9)
+const MSK_IPAR_CACHE_LICENSE = Iparam(8)
 
 """
 Control compression of stat files.
@@ -6368,7 +6374,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_COMPRESS_STATFILE = Iparam(10)
+const MSK_IPAR_COMPRESS_STATFILE = Iparam(9)
 
 """
 Controls whether the concurrent optimizer is deterministic.
@@ -6380,7 +6386,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_CONCURRENT_DETERMINISTIC = Iparam(11)
+const MSK_IPAR_CONCURRENT_DETERMINISTIC = Iparam(10)
 
 """
 Controls how to construct the fixed model.
@@ -6394,7 +6400,7 @@ Possible values:
 * `MSK_FIXING_ROUND_AND_PERTURB`. Round integer variables to exact integers before fixing them and allow perturbing the bounds to make the solution strictly feasible.
 * `MSK_FIXING_DIRECT`. Only fix the variables to the solution values with neither rounding nor perturbation.
 """
-const MSK_IPAR_FIXING_METHOD = Iparam(12)
+const MSK_IPAR_FIXING_METHOD = Iparam(11)
 
 """
 Whether integer variable fixing requires feasible status.
@@ -6406,7 +6412,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_FIXING_REQUIRE_FEAS = Iparam(13)
+const MSK_IPAR_FIXING_REQUIRE_FEAS = Iparam(12)
 
 """
 Controls how to use folding.
@@ -6419,7 +6425,7 @@ Possible values:
 * `MSK_FOLDING_MODE_FREE`. The solver decides on the usage and amount of folding.
 * `MSK_FOLDING_MODE_FORCE`. Full folding is always performed regardless of workload.
 """
-const MSK_IPAR_FOLDING_USE = Iparam(14)
+const MSK_IPAR_FOLDING_USE = Iparam(13)
 
 """
 Detect LMIs and optimize their dualization.
@@ -6431,7 +6437,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_GETDUAL_CONVERT_LMIS = Iparam(15)
+const MSK_IPAR_GETDUAL_CONVERT_LMIS = Iparam(14)
 
 """
 Controls the contents of the infeasibility report.
@@ -6443,7 +6449,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_INFEAS_GENERIC_NAMES = Iparam(16)
+const MSK_IPAR_INFEAS_GENERIC_NAMES = Iparam(15)
 
 """
 Turns the feasibility report on or off.
@@ -6455,7 +6461,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_INFEAS_REPORT_AUTO = Iparam(17)
+const MSK_IPAR_INFEAS_REPORT_AUTO = Iparam(16)
 
 """
 Controls the contents of the infeasibility report.
@@ -6464,7 +6470,7 @@ Default value: `1`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_INFEAS_REPORT_LEVEL = Iparam(18)
+const MSK_IPAR_INFEAS_REPORT_LEVEL = Iparam(17)
 
 """
 Controls whether basis identification is performed.
@@ -6481,9 +6487,8 @@ Possible values:
 See also:
 * `MSK_IPAR_REQUEST_INTPNT`. If turned on, then an interior-point solution is available even if a basic solution is available.
 * `MSK_IPAR_BI_MAX_ITERATIONS`. Maximum number of simplex (like) iterations basis identification allowed to optimize the basis.
-* `MSK_IPAR_BI_OPTIMIZER`. Controls which simplex optimizer is used in the clean-up phase.
 """
-const MSK_IPAR_INTPNT_BASIS = Iparam(19)
+const MSK_IPAR_INTPNT_BASIS = Iparam(18)
 
 """
 Currently not in use.
@@ -6497,7 +6502,7 @@ Possible values:
 * `MSK_INTPNT_HOTSTART_DUAL`. The interior-point optimizer exploits the dual solution only.
 * `MSK_INTPNT_HOTSTART_PRIMAL_DUAL`. The interior-point optimizer exploits both the primal and dual solution.
 """
-const MSK_IPAR_INTPNT_HOTSTART = Iparam(20)
+const MSK_IPAR_INTPNT_HOTSTART = Iparam(19)
 
 """
 Controls the maximum number of iterations allowed in the interior-point optimizer.
@@ -6506,7 +6511,7 @@ Default value: `400`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_INTPNT_MAX_ITERATIONS = Iparam(21)
+const MSK_IPAR_INTPNT_MAX_ITERATIONS = Iparam(20)
 
 """
 Maximum number of correction steps.
@@ -6515,7 +6520,7 @@ Default value: `-1`
 
 Possible Values: Any number between -1 and +inf.
 """
-const MSK_IPAR_INTPNT_MAX_NUM_COR = Iparam(22)
+const MSK_IPAR_INTPNT_MAX_NUM_COR = Iparam(21)
 
 """
 Currently not in use.
@@ -6527,7 +6532,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_INTPNT_NOT_IN_USE = Iparam(23)
+const MSK_IPAR_INTPNT_NOT_IN_USE = Iparam(22)
 
 """
 Controls the aggressiveness of the offending column detection.
@@ -6536,7 +6541,7 @@ Default value: `40`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_INTPNT_OFF_COL_TRH = Iparam(24)
+const MSK_IPAR_INTPNT_OFF_COL_TRH = Iparam(23)
 
 """
 This parameter controls the number of random seeds tried.
@@ -6545,7 +6550,7 @@ Default value: `0`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_INTPNT_ORDER_GP_NUM_SEEDS = Iparam(25)
+const MSK_IPAR_INTPNT_ORDER_GP_NUM_SEEDS = Iparam(24)
 
 """
 Controls the ordering strategy.
@@ -6561,7 +6566,7 @@ Possible values:
 * `MSK_ORDER_METHOD_FORCE_GRAPHPAR`. Always use the graph partitioning based ordering even if it is worse than the approximate minimum local fill ordering.
 * `MSK_ORDER_METHOD_NONE`. No ordering is used. Note using this value almost always leads to a significantly slow down.
 """
-const MSK_IPAR_INTPNT_ORDER_METHOD = Iparam(26)
+const MSK_IPAR_INTPNT_ORDER_METHOD = Iparam(25)
 
 """
 Controls whether regularization is allowed.
@@ -6573,7 +6578,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_INTPNT_REGULARIZATION_USE = Iparam(27)
+const MSK_IPAR_INTPNT_REGULARIZATION_USE = Iparam(26)
 
 """
 Controls how the problem is scaled before the interior-point optimizer is used.
@@ -6585,7 +6590,7 @@ Possible values:
 * `MSK_SCALING_FREE`. The optimizer chooses the scaling heuristic.
 * `MSK_SCALING_NONE`. No scaling is performed.
 """
-const MSK_IPAR_INTPNT_SCALING = Iparam(28)
+const MSK_IPAR_INTPNT_SCALING = Iparam(27)
 
 """
 Starting point used by the interior-point optimizer.
@@ -6598,7 +6603,7 @@ Possible values:
 * `MSK_STARTING_POINT_GUESS`. The optimizer guesses a starting point.
 * `MSK_STARTING_POINT_CONSTANT`. The optimizer constructs a starting point by assigning a constant value to all primal and dual variables. This starting point is normally robust.
 """
-const MSK_IPAR_INTPNT_STARTING_POINT = Iparam(29)
+const MSK_IPAR_INTPNT_STARTING_POINT = Iparam(28)
 
 """
 Controls the license manager client debugging behavior.
@@ -6610,7 +6615,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_LICENSE_DEBUG = Iparam(30)
+const MSK_IPAR_LICENSE_DEBUG = Iparam(29)
 
 """
 Controls license manager client behavior.
@@ -6619,7 +6624,7 @@ Default value: `100`
 
 Possible Values: Any number between 0 and 1000000.
 """
-const MSK_IPAR_LICENSE_PAUSE_TIME = Iparam(31)
+const MSK_IPAR_LICENSE_PAUSE_TIME = Iparam(30)
 
 """
 Controls license manager client behavior.
@@ -6631,7 +6636,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_LICENSE_SUPPRESS_EXPIRE_WRNS = Iparam(32)
+const MSK_IPAR_LICENSE_SUPPRESS_EXPIRE_WRNS = Iparam(31)
 
 """
 Controls when expiry warnings are issued.
@@ -6640,7 +6645,7 @@ Default value: `7`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_LICENSE_TRH_EXPIRY_WRN = Iparam(33)
+const MSK_IPAR_LICENSE_TRH_EXPIRY_WRN = Iparam(32)
 
 """
 Controls if MOSEK should queue for a license if none is available.
@@ -6652,7 +6657,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_LICENSE_WAIT = Iparam(34)
+const MSK_IPAR_LICENSE_WAIT = Iparam(33)
 
 """
 Controls the amount of log information.
@@ -6664,7 +6669,7 @@ Possible Values: Any number between 0 and +inf.
 See also:
 * `MSK_IPAR_LOG_CUT_SECOND_OPT`. Controls the reduction in the log levels for the second and any subsequent optimizations.
 """
-const MSK_IPAR_LOG = Iparam(35)
+const MSK_IPAR_LOG = Iparam(34)
 
 """
 Controls amount of output from the problem analyzer.
@@ -6673,7 +6678,7 @@ Default value: `1`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_LOG_ANA_PRO = Iparam(36)
+const MSK_IPAR_LOG_ANA_PRO = Iparam(35)
 
 """
 Controls the amount of output printed by the basis identification procedure. A higher level implies that more information is logged.
@@ -6682,7 +6687,7 @@ Default value: `1`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_LOG_BI = Iparam(37)
+const MSK_IPAR_LOG_BI = Iparam(36)
 
 """
 Controls the logging frequency.
@@ -6691,7 +6696,7 @@ Default value: `2500`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_LOG_BI_FREQ = Iparam(38)
+const MSK_IPAR_LOG_BI_FREQ = Iparam(37)
 
 """
 Controls the amount of log information from the concurrent optimizer.
@@ -6700,7 +6705,7 @@ Default value: `4`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_LOG_CONCURRENT = Iparam(39)
+const MSK_IPAR_LOG_CONCURRENT = Iparam(38)
 
 """
 Controls the reduction in the log levels for the second and any subsequent optimizations.
@@ -6715,7 +6720,7 @@ See also:
 * `MSK_IPAR_LOG_MIO`. Controls the amount of log information from the mixed-integer optimizers.
 * `MSK_IPAR_LOG_SIM`. Controls the amount of log information from the simplex optimizers.
 """
-const MSK_IPAR_LOG_CUT_SECOND_OPT = Iparam(40)
+const MSK_IPAR_LOG_CUT_SECOND_OPT = Iparam(39)
 
 """
 Controls the amount of logging when a data item such as the maximum number constrains is expanded.
@@ -6724,7 +6729,7 @@ Default value: `1`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_LOG_EXPAND = Iparam(41)
+const MSK_IPAR_LOG_EXPAND = Iparam(40)
 
 """
 Controls the amount of output printed when performing feasibility repair. A value higher than one means extensive logging.
@@ -6733,7 +6738,7 @@ Default value: `1`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_LOG_FEAS_REPAIR = Iparam(42)
+const MSK_IPAR_LOG_FEAS_REPAIR = Iparam(41)
 
 """
 If turned on, then some log info is printed when a file is written or read.
@@ -6742,7 +6747,7 @@ Default value: `1`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_LOG_FILE = Iparam(43)
+const MSK_IPAR_LOG_FILE = Iparam(42)
 
 """
 Controls whether solution summary should be printed by the optimizer.
@@ -6754,7 +6759,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_LOG_INCLUDE_SUMMARY = Iparam(44)
+const MSK_IPAR_LOG_INCLUDE_SUMMARY = Iparam(43)
 
 """
 Controls log level for the infeasibility analyzer.
@@ -6763,7 +6768,7 @@ Default value: `1`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_LOG_INFEAS_ANA = Iparam(45)
+const MSK_IPAR_LOG_INFEAS_ANA = Iparam(44)
 
 """
 Controls the amount of log information from the interior-point optimizers.
@@ -6772,7 +6777,7 @@ Default value: `1`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_LOG_INTPNT = Iparam(46)
+const MSK_IPAR_LOG_INTPNT = Iparam(45)
 
 """
 Control whether local identifying information is printed to the log.
@@ -6784,7 +6789,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_LOG_LOCAL_INFO = Iparam(47)
+const MSK_IPAR_LOG_LOCAL_INFO = Iparam(46)
 
 """
 Controls the amount of log information from the mixed-integer optimizers.
@@ -6793,7 +6798,7 @@ Default value: `4`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_LOG_MIO = Iparam(48)
+const MSK_IPAR_LOG_MIO = Iparam(47)
 
 """
 The mixed-integer optimizer logging frequency.
@@ -6802,7 +6807,7 @@ Default value: `10`
 
 Possible Values: Any number between -inf and +inf.
 """
-const MSK_IPAR_LOG_MIO_FREQ = Iparam(49)
+const MSK_IPAR_LOG_MIO_FREQ = Iparam(48)
 
 """
 If turned on, then factor lines are added to the log.
@@ -6811,7 +6816,7 @@ Default value: `1`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_LOG_ORDER = Iparam(50)
+const MSK_IPAR_LOG_ORDER = Iparam(49)
 
 """
 Controls amount of output printed by the presolve procedure. A higher level implies that more information is logged.
@@ -6820,7 +6825,7 @@ Default value: `1`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_LOG_PRESOLVE = Iparam(51)
+const MSK_IPAR_LOG_PRESOLVE = Iparam(50)
 
 """
 Control logging in sensitivity analyzer.
@@ -6829,7 +6834,7 @@ Default value: `1`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_LOG_SENSITIVITY = Iparam(52)
+const MSK_IPAR_LOG_SENSITIVITY = Iparam(51)
 
 """
 Control logging in sensitivity analyzer.
@@ -6838,7 +6843,7 @@ Default value: `0`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_LOG_SENSITIVITY_OPT = Iparam(53)
+const MSK_IPAR_LOG_SENSITIVITY_OPT = Iparam(52)
 
 """
 Controls the amount of log information from the simplex optimizers.
@@ -6847,7 +6852,7 @@ Default value: `4`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_LOG_SIM = Iparam(54)
+const MSK_IPAR_LOG_SIM = Iparam(53)
 
 """
 Controls simplex logging frequency.
@@ -6856,7 +6861,7 @@ Default value: `1000`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_LOG_SIM_FREQ = Iparam(55)
+const MSK_IPAR_LOG_SIM_FREQ = Iparam(54)
 
 """
 Each warning is shown a limited number of times controlled by this parameter. A negative value is identical to infinite number of times.
@@ -6865,7 +6870,7 @@ Default value: `10`
 
 Possible Values: Any number between -inf and +inf.
 """
-const MSK_IPAR_MAX_NUM_WARNINGS = Iparam(56)
+const MSK_IPAR_MAX_NUM_WARNINGS = Iparam(55)
 
 """
 Controls whether the mixed-integer optimizer is branching up or down by default.
@@ -6883,7 +6888,7 @@ Possible values:
 * `MSK_BRANCH_DIR_GUIDED`. Branch in direction of current incumbent.
 * `MSK_BRANCH_DIR_PSEUDOCOST`. Branch based on the pseudocost of the variable.
 """
-const MSK_IPAR_MIO_BRANCH_DIR = Iparam(57)
+const MSK_IPAR_MIO_BRANCH_DIR = Iparam(56)
 
 """
 Controls the amount of conflict analysis employed by the mixed-integer optimizer.
@@ -6892,7 +6897,7 @@ Default value: `-1`
 
 Possible Values: Any number between -1 and 2.
 """
-const MSK_IPAR_MIO_CONFLICT_ANALYSIS_LEVEL = Iparam(58)
+const MSK_IPAR_MIO_CONFLICT_ANALYSIS_LEVEL = Iparam(57)
 
 """
 Toggles outer approximation for conic problems.
@@ -6904,7 +6909,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_MIO_CONIC_OUTER_APPROXIMATION = Iparam(59)
+const MSK_IPAR_MIO_CONIC_OUTER_APPROXIMATION = Iparam(58)
 
 """
 Controls if an initial mixed integer solution should be constructed from the values of the integer variables.
@@ -6916,7 +6921,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_MIO_CONSTRUCT_SOL = Iparam(60)
+const MSK_IPAR_MIO_CONSTRUCT_SOL = Iparam(59)
 
 """
 Maximum number of nodes in each call to Crossover.
@@ -6925,7 +6930,7 @@ Default value: `-1`
 
 Possible Values: Any number between -1 and +inf.
 """
-const MSK_IPAR_MIO_CROSSOVER_MAX_NODES = Iparam(61)
+const MSK_IPAR_MIO_CROSSOVER_MAX_NODES = Iparam(60)
 
 """
 Controls whether clique cuts should be generated.
@@ -6937,7 +6942,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_MIO_CUT_CLIQUE = Iparam(62)
+const MSK_IPAR_MIO_CUT_CLIQUE = Iparam(61)
 
 """
 Controls whether mixed integer rounding cuts should be generated.
@@ -6949,7 +6954,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_MIO_CUT_CMIR = Iparam(63)
+const MSK_IPAR_MIO_CUT_CMIR = Iparam(62)
 
 """
 Controls whether GMI cuts should be generated.
@@ -6961,7 +6966,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_MIO_CUT_GMI = Iparam(64)
+const MSK_IPAR_MIO_CUT_GMI = Iparam(63)
 
 """
 Controls whether implied bound cuts should be generated.
@@ -6973,7 +6978,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_MIO_CUT_IMPLIED_BOUND = Iparam(65)
+const MSK_IPAR_MIO_CUT_IMPLIED_BOUND = Iparam(64)
 
 """
 Controls whether knapsack cover cuts should be generated.
@@ -6985,7 +6990,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_MIO_CUT_KNAPSACK_COVER = Iparam(66)
+const MSK_IPAR_MIO_CUT_KNAPSACK_COVER = Iparam(65)
 
 """
 Controls whether lift-and-project cuts should be generated.
@@ -6997,7 +7002,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_MIO_CUT_LIPRO = Iparam(67)
+const MSK_IPAR_MIO_CUT_LIPRO = Iparam(66)
 
 """
 Controls how aggressively generated cuts are selected to be included in the relaxation.
@@ -7006,7 +7011,7 @@ Default value: `-1`
 
 Possible Values: Any number between -1 and +1.
 """
-const MSK_IPAR_MIO_CUT_SELECTION_LEVEL = Iparam(68)
+const MSK_IPAR_MIO_CUT_SELECTION_LEVEL = Iparam(67)
 
 """
 Controls what problem data permutation method is appplied to mixed-integer problems.
@@ -7019,7 +7024,7 @@ Possible values:
 * `MSK_MIO_DATA_PERMUTATION_METHOD_CYCLIC_SHIFT`. A random cyclic shift is applied to permute the problem data.
 * `MSK_MIO_DATA_PERMUTATION_METHOD_RANDOM`. A random permutation is applied to the problem data.
 """
-const MSK_IPAR_MIO_DATA_PERMUTATION_METHOD = Iparam(69)
+const MSK_IPAR_MIO_DATA_PERMUTATION_METHOD = Iparam(68)
 
 """
 Controls the amount of dual ray analysis employed by the mixed-integer optimizer.
@@ -7028,7 +7033,7 @@ Default value: `-1`
 
 Possible Values: Any number between -1 and 2.
 """
-const MSK_IPAR_MIO_DUAL_RAY_ANALYSIS_LEVEL = Iparam(70)
+const MSK_IPAR_MIO_DUAL_RAY_ANALYSIS_LEVEL = Iparam(69)
 
 """
 Controls the way the Feasibility Pump heuristic is employed by the mixed-integer optimizer.
@@ -7037,7 +7042,7 @@ Default value: `-1`
 
 Possible Values: Any number between -1 and 2.
 """
-const MSK_IPAR_MIO_FEASPUMP_LEVEL = Iparam(71)
+const MSK_IPAR_MIO_FEASPUMP_LEVEL = Iparam(70)
 
 """
 Controls the heuristic employed by the mixed-integer optimizer to locate an initial integer feasible solution.
@@ -7046,7 +7051,7 @@ Default value: `-1`
 
 Possible Values: Any number between -inf and +inf.
 """
-const MSK_IPAR_MIO_HEURISTIC_LEVEL = Iparam(72)
+const MSK_IPAR_MIO_HEURISTIC_LEVEL = Iparam(71)
 
 """
 Controls the way the mixed-integer optimizer exploits independent-block structure in the problem.
@@ -7055,7 +7060,7 @@ Default value: `-1`
 
 Possible Values: Any number between -1 and 3.
 """
-const MSK_IPAR_MIO_INDEPENDENT_BLOCK_LEVEL = Iparam(73)
+const MSK_IPAR_MIO_INDEPENDENT_BLOCK_LEVEL = Iparam(72)
 
 """
 Maximum number of branches allowed during the branch and bound search.
@@ -7064,7 +7069,7 @@ Default value: `-1`
 
 Possible Values: Any number between -inf and +inf.
 """
-const MSK_IPAR_MIO_MAX_NUM_BRANCHES = Iparam(74)
+const MSK_IPAR_MIO_MAX_NUM_BRANCHES = Iparam(73)
 
 """
 Maximum number of relaxations in branch and bound search.
@@ -7073,7 +7078,7 @@ Default value: `-1`
 
 Possible Values: Any number between -inf and +inf.
 """
-const MSK_IPAR_MIO_MAX_NUM_RELAXS = Iparam(75)
+const MSK_IPAR_MIO_MAX_NUM_RELAXS = Iparam(74)
 
 """
 Maximum number of restarts allowed during the branch and bound search.
@@ -7082,7 +7087,7 @@ Default value: `10`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_MIO_MAX_NUM_RESTARTS = Iparam(76)
+const MSK_IPAR_MIO_MAX_NUM_RESTARTS = Iparam(75)
 
 """
 Maximum number of cut separation rounds at the root node.
@@ -7091,7 +7096,7 @@ Default value: `100`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_MIO_MAX_NUM_ROOT_CUT_ROUNDS = Iparam(77)
+const MSK_IPAR_MIO_MAX_NUM_ROOT_CUT_ROUNDS = Iparam(76)
 
 """
 Controls how many feasible solutions the mixed-integer optimizer investigates.
@@ -7100,7 +7105,7 @@ Default value: `-1`
 
 Possible Values: Any number between -inf and +inf.
 """
-const MSK_IPAR_MIO_MAX_NUM_SOLUTIONS = Iparam(78)
+const MSK_IPAR_MIO_MAX_NUM_SOLUTIONS = Iparam(77)
 
 """
 Controls how much emphasis is put on reducing memory usage.
@@ -7109,7 +7114,7 @@ Default value: `0`
 
 Possible Values: Any number between 0 and +1.
 """
-const MSK_IPAR_MIO_MEMORY_EMPHASIS_LEVEL = Iparam(79)
+const MSK_IPAR_MIO_MEMORY_EMPHASIS_LEVEL = Iparam(78)
 
 """
 Number of times a variable must have been branched on for its pseudocost to be considered reliable.
@@ -7118,7 +7123,7 @@ Default value: `5`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_MIO_MIN_REL = Iparam(80)
+const MSK_IPAR_MIO_MIN_REL = Iparam(79)
 
 """
 Turns on/off the mixed-integer mode.
@@ -7130,7 +7135,7 @@ Possible values:
 * `MSK_MIO_MODE_IGNORED`. The integer constraints are ignored and the problem is solved as a continuous problem.
 * `MSK_MIO_MODE_SATISFIED`. Integer restrictions should be satisfied.
 """
-const MSK_IPAR_MIO_MODE = Iparam(81)
+const MSK_IPAR_MIO_MODE = Iparam(80)
 
 """
 Controls which optimizer is employed at the non-root nodes in the mixed-integer optimizer.
@@ -7146,11 +7151,11 @@ Possible values:
 * `MSK_OPTIMIZER_PRIMAL_SIMPLEX`. The primal simplex optimizer.
 * `MSK_OPTIMIZER_DUAL_SIMPLEX`. The dual simplex optimizer.
 * `MSK_OPTIMIZER_PRIMAL_DUAL_SIMPLEX`. The primal-dual simplex optimizer. It is an experimental implementation of the parametric primal-dual simplex algorithm.
-* `MSK_OPTIMIZER_FREE_SIMPLEX`. The primal and dual simplex optimizer ran concurrently or a simplex optimizer chosen automatically.
+* `MSK_OPTIMIZER_FREE_SIMPLEX`. If multiple threads are available then the primal and dual simplex optimizer are executed concurrently.
 * `MSK_OPTIMIZER_CONCURRENT`. An experimental concurrent optimizer for continous linear optimization problems.
 * `MSK_OPTIMIZER_MIXED_INT`. The mixed-integer optimizer.
 """
-const MSK_IPAR_MIO_NODE_OPTIMIZER = Iparam(82)
+const MSK_IPAR_MIO_NODE_OPTIMIZER = Iparam(81)
 
 """
 Controls the node selection strategy employed by the mixed-integer optimizer.
@@ -7164,7 +7169,7 @@ Possible values:
 * `MSK_MIO_NODE_SELECTION_BEST`. The optimizer employs a best bound node selection strategy.
 * `MSK_MIO_NODE_SELECTION_PSEUDO`. The optimizer employs selects the node based on a pseudo cost estimate.
 """
-const MSK_IPAR_MIO_NODE_SELECTION = Iparam(83)
+const MSK_IPAR_MIO_NODE_SELECTION = Iparam(82)
 
 """
 Controls how much emphasis is put on reducing numerical problems
@@ -7173,7 +7178,7 @@ Default value: `0`
 
 Possible Values: Any number between 0 and +2.
 """
-const MSK_IPAR_MIO_NUMERICAL_EMPHASIS_LEVEL = Iparam(84)
+const MSK_IPAR_MIO_NUMERICAL_EMPHASIS_LEVEL = Iparam(83)
 
 """
 Maximum number of nodes in each call to RINS.
@@ -7182,7 +7187,7 @@ Default value: `-1`
 
 Possible Values: Any number between -1 and +inf.
 """
-const MSK_IPAR_MIO_OPT_FACE_MAX_NODES = Iparam(85)
+const MSK_IPAR_MIO_OPT_FACE_MAX_NODES = Iparam(84)
 
 """
 Enables or disables perspective reformulation in presolve.
@@ -7194,7 +7199,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_MIO_PERSPECTIVE_REFORMULATE = Iparam(86)
+const MSK_IPAR_MIO_PERSPECTIVE_REFORMULATE = Iparam(85)
 
 """
 Controls if the aggregator should be used.
@@ -7206,7 +7211,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_MIO_PRESOLVE_AGGREGATOR_USE = Iparam(87)
+const MSK_IPAR_MIO_PRESOLVE_AGGREGATOR_USE = Iparam(86)
 
 """
 Controls the amount of probing employed by the mixed-integer optimizer in presolve.
@@ -7215,7 +7220,7 @@ Default value: `-1`
 
 Possible Values: Any number between -1 and 3.
 """
-const MSK_IPAR_MIO_PROBING_LEVEL = Iparam(88)
+const MSK_IPAR_MIO_PROBING_LEVEL = Iparam(87)
 
 """
 Use objective domain propagation.
@@ -7227,7 +7232,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_MIO_PROPAGATE_OBJECTIVE_CONSTRAINT = Iparam(89)
+const MSK_IPAR_MIO_PROPAGATE_OBJECTIVE_CONSTRAINT = Iparam(88)
 
 """
 Controls what reformulation method is applied to mixed-integer quadratic problems.
@@ -7243,7 +7248,7 @@ Possible values:
 * `MSK_MIO_QCQO_REFORMULATION_METHOD_DIAG_SDP`. A perturbation of matrix diagonals via the solution of SDPs is applied.
 * `MSK_MIO_QCQO_REFORMULATION_METHOD_RELAX_SDP`. A Reformulation based on the solution of an SDP-relaxation of the problem is applied.
 """
-const MSK_IPAR_MIO_QCQO_REFORMULATION_METHOD = Iparam(90)
+const MSK_IPAR_MIO_QCQO_REFORMULATION_METHOD = Iparam(89)
 
 """
 Maximum number of nodes in each call to RENS.
@@ -7252,7 +7257,7 @@ Default value: `-1`
 
 Possible Values: Any number between -1 and +inf.
 """
-const MSK_IPAR_MIO_RENS_MAX_NODES = Iparam(91)
+const MSK_IPAR_MIO_RENS_MAX_NODES = Iparam(90)
 
 """
 Maximum number of nodes in each call to RINS.
@@ -7261,7 +7266,7 @@ Default value: `-1`
 
 Possible Values: Any number between -1 and +inf.
 """
-const MSK_IPAR_MIO_RINS_MAX_NODES = Iparam(92)
+const MSK_IPAR_MIO_RINS_MAX_NODES = Iparam(91)
 
 """
 Controls which optimizer is employed at the root node in the mixed-integer optimizer.
@@ -7277,11 +7282,11 @@ Possible values:
 * `MSK_OPTIMIZER_PRIMAL_SIMPLEX`. The primal simplex optimizer.
 * `MSK_OPTIMIZER_DUAL_SIMPLEX`. The dual simplex optimizer.
 * `MSK_OPTIMIZER_PRIMAL_DUAL_SIMPLEX`. The primal-dual simplex optimizer. It is an experimental implementation of the parametric primal-dual simplex algorithm.
-* `MSK_OPTIMIZER_FREE_SIMPLEX`. The primal and dual simplex optimizer ran concurrently or a simplex optimizer chosen automatically.
+* `MSK_OPTIMIZER_FREE_SIMPLEX`. If multiple threads are available then the primal and dual simplex optimizer are executed concurrently.
 * `MSK_OPTIMIZER_CONCURRENT`. An experimental concurrent optimizer for continous linear optimization problems.
 * `MSK_OPTIMIZER_MIXED_INT`. The mixed-integer optimizer.
 """
-const MSK_IPAR_MIO_ROOT_OPTIMIZER = Iparam(93)
+const MSK_IPAR_MIO_ROOT_OPTIMIZER = Iparam(92)
 
 """
 Sets the random seed used for randomization in the mixed integer optimizer.
@@ -7290,7 +7295,7 @@ Default value: `42`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_MIO_SEED = Iparam(94)
+const MSK_IPAR_MIO_SEED = Iparam(93)
 
 """
 Controls the amount of symmetry detection and handling employed by the mixed-integer optimizer in presolve.
@@ -7299,7 +7304,7 @@ Default value: `-1`
 
 Possible Values: Any number between -1 and 4.
 """
-const MSK_IPAR_MIO_SYMMETRY_LEVEL = Iparam(95)
+const MSK_IPAR_MIO_SYMMETRY_LEVEL = Iparam(94)
 
 """
 Controls the variable selection strategy employed by the mixed-integer optimizer.
@@ -7312,7 +7317,7 @@ Possible values:
 * `MSK_MIO_VAR_SELECTION_PSEUDOCOST`. The optimizer employs pseudocost variable selection.
 * `MSK_MIO_VAR_SELECTION_STRONG`. The optimizer employs strong branching varfiable selection
 """
-const MSK_IPAR_MIO_VAR_SELECTION = Iparam(96)
+const MSK_IPAR_MIO_VAR_SELECTION = Iparam(95)
 
 """
 Controls how much effort is put into detecting variable bounds.
@@ -7321,7 +7326,7 @@ Default value: `-1`
 
 Possible Values: Any number between -1 and +2.
 """
-const MSK_IPAR_MIO_VB_DETECTION_LEVEL = Iparam(97)
+const MSK_IPAR_MIO_VB_DETECTION_LEVEL = Iparam(96)
 
 """
 Set the number of iterations to spin before sleeping.
@@ -7330,7 +7335,7 @@ Default value: `0`
 
 Possible Values: Any number between 0 and 1000000000.
 """
-const MSK_IPAR_MT_SPINCOUNT = Iparam(98)
+const MSK_IPAR_MT_SPINCOUNT = Iparam(97)
 
 """
 Not in use
@@ -7342,7 +7347,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_NG = Iparam(99)
+const MSK_IPAR_NG = Iparam(98)
 
 """
 The number of threads employed by the optimizer.
@@ -7351,7 +7356,7 @@ Default value: `0`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_NUM_THREADS = Iparam(100)
+const MSK_IPAR_NUM_THREADS = Iparam(99)
 
 """
 Write a text header with date and MOSEK version in an OPF file.
@@ -7363,7 +7368,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_OPF_WRITE_HEADER = Iparam(101)
+const MSK_IPAR_OPF_WRITE_HEADER = Iparam(100)
 
 """
 Write a hint section with problem dimensions in the beginning of an OPF file.
@@ -7375,7 +7380,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_OPF_WRITE_HINTS = Iparam(102)
+const MSK_IPAR_OPF_WRITE_HINTS = Iparam(101)
 
 """
 Aim to keep lines in OPF files not much longer than this.
@@ -7384,7 +7389,7 @@ Default value: `80`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_OPF_WRITE_LINE_LENGTH = Iparam(103)
+const MSK_IPAR_OPF_WRITE_LINE_LENGTH = Iparam(102)
 
 """
 Write a parameter section in an OPF file.
@@ -7396,7 +7401,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_OPF_WRITE_PARAMETERS = Iparam(104)
+const MSK_IPAR_OPF_WRITE_PARAMETERS = Iparam(103)
 
 """
 Write objective, constraints, bounds etc. to an OPF file.
@@ -7408,7 +7413,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_OPF_WRITE_PROBLEM = Iparam(105)
+const MSK_IPAR_OPF_WRITE_PROBLEM = Iparam(104)
 
 """
 Controls what is written to the OPF files.
@@ -7420,7 +7425,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_OPF_WRITE_SOL_BAS = Iparam(106)
+const MSK_IPAR_OPF_WRITE_SOL_BAS = Iparam(105)
 
 """
 Controls what is written to the OPF files.
@@ -7432,7 +7437,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_OPF_WRITE_SOL_ITG = Iparam(107)
+const MSK_IPAR_OPF_WRITE_SOL_ITG = Iparam(106)
 
 """
 Controls what is written to the OPF files.
@@ -7444,7 +7449,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_OPF_WRITE_SOL_ITR = Iparam(108)
+const MSK_IPAR_OPF_WRITE_SOL_ITR = Iparam(107)
 
 """
 Enable inclusion of solutions in the OPF files.
@@ -7456,7 +7461,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_OPF_WRITE_SOLUTIONS = Iparam(109)
+const MSK_IPAR_OPF_WRITE_SOLUTIONS = Iparam(108)
 
 """
 Controls which optimizer is used to optimize the task.
@@ -7472,11 +7477,11 @@ Possible values:
 * `MSK_OPTIMIZER_PRIMAL_SIMPLEX`. The primal simplex optimizer.
 * `MSK_OPTIMIZER_DUAL_SIMPLEX`. The dual simplex optimizer.
 * `MSK_OPTIMIZER_PRIMAL_DUAL_SIMPLEX`. The primal-dual simplex optimizer. It is an experimental implementation of the parametric primal-dual simplex algorithm.
-* `MSK_OPTIMIZER_FREE_SIMPLEX`. The primal and dual simplex optimizer ran concurrently or a simplex optimizer chosen automatically.
+* `MSK_OPTIMIZER_FREE_SIMPLEX`. If multiple threads are available then the primal and dual simplex optimizer are executed concurrently.
 * `MSK_OPTIMIZER_CONCURRENT`. An experimental concurrent optimizer for continous linear optimization problems.
 * `MSK_OPTIMIZER_MIXED_INT`. The mixed-integer optimizer.
 """
-const MSK_IPAR_OPTIMIZER = Iparam(110)
+const MSK_IPAR_OPTIMIZER = Iparam(109)
 
 """
 If turned on, then names in the parameter file are case sensitive.
@@ -7488,7 +7493,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_PARAM_READ_CASE_NAME = Iparam(111)
+const MSK_IPAR_PARAM_READ_CASE_NAME = Iparam(110)
 
 """
 If turned on, then errors in parameter settings is ignored.
@@ -7500,7 +7505,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_PARAM_READ_IGN_ERROR = Iparam(112)
+const MSK_IPAR_PARAM_READ_IGN_ERROR = Iparam(111)
 
 """
 Maximum amount of fill-in created in one pivot during the elimination phase.
@@ -7509,7 +7514,7 @@ Default value: `-1`
 
 Possible Values: Any number between -inf and +inf.
 """
-const MSK_IPAR_PRESOLVE_ELIMINATOR_MAX_FILL = Iparam(113)
+const MSK_IPAR_PRESOLVE_ELIMINATOR_MAX_FILL = Iparam(112)
 
 """
 Control the maximum number of times the eliminator is tried.
@@ -7518,7 +7523,7 @@ Default value: `-1`
 
 Possible Values: Any number between -inf and +inf.
 """
-const MSK_IPAR_PRESOLVE_ELIMINATOR_MAX_NUM_TRIES = Iparam(114)
+const MSK_IPAR_PRESOLVE_ELIMINATOR_MAX_NUM_TRIES = Iparam(113)
 
 """
 Controls linear dependency check in presolve.
@@ -7527,7 +7532,7 @@ Default value: `100`
 
 Possible Values: Any number between -inf and +inf.
 """
-const MSK_IPAR_PRESOLVE_LINDEP_ABS_WORK_TRH = Iparam(115)
+const MSK_IPAR_PRESOLVE_LINDEP_ABS_WORK_TRH = Iparam(114)
 
 """
 Controls whether a new experimental linear dependency checker is employed.
@@ -7539,7 +7544,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_PRESOLVE_LINDEP_NEW = Iparam(116)
+const MSK_IPAR_PRESOLVE_LINDEP_NEW = Iparam(115)
 
 """
 Controls linear dependency check in presolve.
@@ -7548,7 +7553,7 @@ Default value: `100`
 
 Possible Values: Any number between -inf and +inf.
 """
-const MSK_IPAR_PRESOLVE_LINDEP_REL_WORK_TRH = Iparam(117)
+const MSK_IPAR_PRESOLVE_LINDEP_REL_WORK_TRH = Iparam(116)
 
 """
 Controls whether the linear constraints are checked for linear dependencies.
@@ -7560,7 +7565,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_PRESOLVE_LINDEP_USE = Iparam(118)
+const MSK_IPAR_PRESOLVE_LINDEP_USE = Iparam(117)
 
 """
 Control the maximum number of times presolve passes over the problem.
@@ -7569,7 +7574,7 @@ Default value: `-1`
 
 Possible Values: Any number between -inf and +inf.
 """
-const MSK_IPAR_PRESOLVE_MAX_NUM_PASS = Iparam(119)
+const MSK_IPAR_PRESOLVE_MAX_NUM_PASS = Iparam(118)
 
 """
 Controls the maximum number of reductions performed by the presolve.
@@ -7578,7 +7583,7 @@ Default value: `-1`
 
 Possible Values: Any number between -inf and +inf.
 """
-const MSK_IPAR_PRESOLVE_MAX_NUM_REDUCTIONS = Iparam(120)
+const MSK_IPAR_PRESOLVE_MAX_NUM_REDUCTIONS = Iparam(119)
 
 """
 Controls whether the presolve is applied to a problem before it is optimized.
@@ -7591,7 +7596,7 @@ Possible values:
 * `MSK_PRESOLVE_MODE_ON`. The problem is presolved before it is optimized.
 * `MSK_PRESOLVE_MODE_FREE`. It is decided automatically whether to presolve before the problem is optimized.
 """
-const MSK_IPAR_PRESOLVE_USE = Iparam(121)
+const MSK_IPAR_PRESOLVE_USE = Iparam(120)
 
 """
 Controls which optimizer that is used to find the optimal repair.
@@ -7607,11 +7612,11 @@ Possible values:
 * `MSK_OPTIMIZER_PRIMAL_SIMPLEX`. The primal simplex optimizer.
 * `MSK_OPTIMIZER_DUAL_SIMPLEX`. The dual simplex optimizer.
 * `MSK_OPTIMIZER_PRIMAL_DUAL_SIMPLEX`. The primal-dual simplex optimizer. It is an experimental implementation of the parametric primal-dual simplex algorithm.
-* `MSK_OPTIMIZER_FREE_SIMPLEX`. The primal and dual simplex optimizer ran concurrently or a simplex optimizer chosen automatically.
+* `MSK_OPTIMIZER_FREE_SIMPLEX`. If multiple threads are available then the primal and dual simplex optimizer are executed concurrently.
 * `MSK_OPTIMIZER_CONCURRENT`. An experimental concurrent optimizer for continous linear optimization problems.
 * `MSK_OPTIMIZER_MIXED_INT`. The mixed-integer optimizer.
 """
-const MSK_IPAR_PRIMAL_REPAIR_OPTIMIZER = Iparam(122)
+const MSK_IPAR_PRIMAL_REPAIR_OPTIMIZER = Iparam(121)
 
 """
 Controls whether parameters section is written in PTF files.
@@ -7623,7 +7628,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_PTF_WRITE_PARAMETERS = Iparam(123)
+const MSK_IPAR_PTF_WRITE_PARAMETERS = Iparam(122)
 
 """
 Controls whether PSD terms with a coefficient matrix of just one non-zero are written as a single term instead of as a matrix term.
@@ -7635,7 +7640,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_PTF_WRITE_SINGLE_PSD_TERMS = Iparam(124)
+const MSK_IPAR_PTF_WRITE_SINGLE_PSD_TERMS = Iparam(123)
 
 """
 Controls whether solution section is written in PTF files.
@@ -7647,7 +7652,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_PTF_WRITE_SOLUTIONS = Iparam(125)
+const MSK_IPAR_PTF_WRITE_SOLUTIONS = Iparam(124)
 
 """
 Controls whether files are read using synchronous or asynchronous reader.
@@ -7659,7 +7664,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_READ_ASYNC = Iparam(126)
+const MSK_IPAR_READ_ASYNC = Iparam(125)
 
 """
 Turns on additional debugging information when reading files.
@@ -7671,7 +7676,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_READ_DEBUG = Iparam(127)
+const MSK_IPAR_READ_DEBUG = Iparam(126)
 
 """
 Controls whether the free constraints are included in the problem. Applies to MPS files.
@@ -7683,7 +7688,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_READ_KEEP_FREE_CON = Iparam(128)
+const MSK_IPAR_READ_KEEP_FREE_CON = Iparam(127)
 
 """
 Controls how strictly the MPS file reader interprets the MPS format.
@@ -7697,7 +7702,7 @@ Possible values:
 * `MSK_MPS_FORMAT_FREE`. It is assumed that the input file satisfies the free MPS format. This implies that spaces are not allowed in names. Otherwise the format is free.
 * `MSK_MPS_FORMAT_CPLEX`. The CPLEX compatible version of the MPS format is employed.
 """
-const MSK_IPAR_READ_MPS_FORMAT = Iparam(129)
+const MSK_IPAR_READ_MPS_FORMAT = Iparam(128)
 
 """
 Controls the maximal number of characters allowed in one line of the MPS file.
@@ -7706,7 +7711,7 @@ Default value: `1024`
 
 Possible Values: Any number between 80 and +inf.
 """
-const MSK_IPAR_READ_MPS_WIDTH = Iparam(130)
+const MSK_IPAR_READ_MPS_WIDTH = Iparam(129)
 
 """
 Controls what information is used from the task files.
@@ -7718,7 +7723,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_READ_TASK_IGNORE_PARAM = Iparam(131)
+const MSK_IPAR_READ_TASK_IGNORE_PARAM = Iparam(130)
 
 """
 Use compression when sending data to an optimization server
@@ -7732,7 +7737,7 @@ Possible values:
 * `MSK_COMPRESS_GZIP`. The type of compression used is gzip compatible.
 * `MSK_COMPRESS_ZSTD`. The type of compression used is zstd compatible.
 """
-const MSK_IPAR_REMOTE_USE_COMPRESSION = Iparam(132)
+const MSK_IPAR_REMOTE_USE_COMPRESSION = Iparam(131)
 
 """
 Removes unused solutions before the optimization is performed.
@@ -7744,7 +7749,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_REMOVE_UNUSED_SOLUTIONS = Iparam(133)
+const MSK_IPAR_REMOVE_UNUSED_SOLUTIONS = Iparam(132)
 
 """
 If turned on, then an interior-point solution is available even if a basic solution is available.
@@ -7759,7 +7764,7 @@ Possible values:
 See also:
 * `MSK_IPAR_INTPNT_BASIS`. Controls whether basis identification is performed.
 """
-const MSK_IPAR_REQUEST_INTPNT = Iparam(134)
+const MSK_IPAR_REQUEST_INTPNT = Iparam(133)
 
 """
 Controls sensitivity report behavior.
@@ -7771,7 +7776,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_SENSITIVITY_ALL = Iparam(135)
+const MSK_IPAR_SENSITIVITY_ALL = Iparam(134)
 
 """
 Controls which type of sensitivity analysis is to be performed.
@@ -7782,7 +7787,7 @@ Possible values:
 
 * `MSK_SENSITIVITY_TYPE_BASIS`. Basis sensitivity analysis is performed.
 """
-const MSK_IPAR_SENSITIVITY_TYPE = Iparam(136)
+const MSK_IPAR_SENSITIVITY_TYPE = Iparam(135)
 
 """
 Controls whether an LU factorization of the basis is used in a hot-start.
@@ -7794,7 +7799,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_SIM_BASIS_FACTOR_USE = Iparam(137)
+const MSK_IPAR_SIM_BASIS_FACTOR_USE = Iparam(136)
 
 """
 Not in use.
@@ -7806,7 +7811,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_SIM_CACHE = Iparam(138)
+const MSK_IPAR_SIM_CACHE = Iparam(137)
 
 """
 Controls how aggressively degeneration is handled.
@@ -7821,7 +7826,7 @@ Possible values:
 * `MSK_SIM_DEGEN_MODERATE`. The simplex optimizer should use a moderate degeneration strategy.
 * `MSK_SIM_DEGEN_MINIMUM`. The simplex optimizer should use a minimum degeneration strategy.
 """
-const MSK_IPAR_SIM_DEGEN = Iparam(139)
+const MSK_IPAR_SIM_DEGEN = Iparam(138)
 
 """
 Not in use.
@@ -7833,7 +7838,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_SIM_DETECT_PWL = Iparam(140)
+const MSK_IPAR_SIM_DETECT_PWL = Iparam(139)
 
 """
 Controls whether crashing is performed in the dual simplex optimizer.
@@ -7842,7 +7847,7 @@ Default value: `90`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_SIM_DUAL_CRASH = Iparam(141)
+const MSK_IPAR_SIM_DUAL_CRASH = Iparam(140)
 
 """
 An experimental feature.
@@ -7851,7 +7856,7 @@ Default value: `0`
 
 Possible Values: Any number between 0 and 10.
 """
-const MSK_IPAR_SIM_DUAL_PHASEONE_METHOD = Iparam(142)
+const MSK_IPAR_SIM_DUAL_PHASEONE_METHOD = Iparam(141)
 
 """
 Controls how aggressively restricted selection is used.
@@ -7860,7 +7865,7 @@ Default value: `50`
 
 Possible Values: Any number between 0 and 100.
 """
-const MSK_IPAR_SIM_DUAL_RESTRICT_SELECTION = Iparam(143)
+const MSK_IPAR_SIM_DUAL_RESTRICT_SELECTION = Iparam(142)
 
 """
 Controls the dual simplex strategy.
@@ -7876,7 +7881,7 @@ Possible values:
 * `MSK_SIM_SELECTION_SE`. The optimizer uses steepest-edge selection.
 * `MSK_SIM_SELECTION_PARTIAL`. The optimizer uses a partial selection approach.
 """
-const MSK_IPAR_SIM_DUAL_SELECTION = Iparam(144)
+const MSK_IPAR_SIM_DUAL_SELECTION = Iparam(143)
 
 """
 Controls the type of hot-start that the simplex optimizer perform.
@@ -7889,7 +7894,7 @@ Possible values:
 * `MSK_SIM_HOTSTART_FREE`. The simplex optimize chooses the hot-start type.
 * `MSK_SIM_HOTSTART_STATUS_KEYS`. Only the status keys of the constraints and variables are used to choose the type of hot-start.
 """
-const MSK_IPAR_SIM_HOTSTART = Iparam(145)
+const MSK_IPAR_SIM_HOTSTART = Iparam(144)
 
 """
 Determines if the simplex optimizer should exploit the initial factorization.
@@ -7901,7 +7906,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_SIM_HOTSTART_LU = Iparam(146)
+const MSK_IPAR_SIM_HOTSTART_LU = Iparam(145)
 
 """
 Maximum number of iterations that can be used by a simplex optimizer.
@@ -7910,7 +7915,7 @@ Default value: `10000000`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_SIM_MAX_ITERATIONS = Iparam(147)
+const MSK_IPAR_SIM_MAX_ITERATIONS = Iparam(146)
 
 """
 Controls how many set-backs that are allowed within a simplex optimizer.
@@ -7919,7 +7924,7 @@ Default value: `250`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_SIM_MAX_NUM_SETBACKS = Iparam(148)
+const MSK_IPAR_SIM_MAX_NUM_SETBACKS = Iparam(147)
 
 """
 Experimental. Usage not recommended.
@@ -7931,7 +7936,7 @@ Possible values:
 * `MSK_SIM_PRECISION_NORMAL`. Experimental. Usage not recommended.
 * `MSK_SIM_PRECISION_EXTENDED`. Experimental. Usage not recommended.
 """
-const MSK_IPAR_SIM_PRECISION = Iparam(149)
+const MSK_IPAR_SIM_PRECISION = Iparam(148)
 
 """
 Controls whether the simplex optimizer is allowed to boost the precision.
@@ -7943,7 +7948,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_SIM_PRECISION_BOOST = Iparam(150)
+const MSK_IPAR_SIM_PRECISION_BOOST = Iparam(149)
 
 """
 Controls the simplex crash.
@@ -7952,7 +7957,7 @@ Default value: `90`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_SIM_PRIMAL_CRASH = Iparam(151)
+const MSK_IPAR_SIM_PRIMAL_CRASH = Iparam(150)
 
 """
 An experimental feature.
@@ -7961,7 +7966,7 @@ Default value: `0`
 
 Possible Values: Any number between 0 and 10.
 """
-const MSK_IPAR_SIM_PRIMAL_PHASEONE_METHOD = Iparam(152)
+const MSK_IPAR_SIM_PRIMAL_PHASEONE_METHOD = Iparam(151)
 
 """
 Controls how aggressively restricted selection is used.
@@ -7970,7 +7975,7 @@ Default value: `50`
 
 Possible Values: Any number between 0 and 100.
 """
-const MSK_IPAR_SIM_PRIMAL_RESTRICT_SELECTION = Iparam(153)
+const MSK_IPAR_SIM_PRIMAL_RESTRICT_SELECTION = Iparam(152)
 
 """
 Controls the primal simplex strategy.
@@ -7986,7 +7991,7 @@ Possible values:
 * `MSK_SIM_SELECTION_SE`. The optimizer uses steepest-edge selection.
 * `MSK_SIM_SELECTION_PARTIAL`. The optimizer uses a partial selection approach.
 """
-const MSK_IPAR_SIM_PRIMAL_SELECTION = Iparam(154)
+const MSK_IPAR_SIM_PRIMAL_SELECTION = Iparam(153)
 
 """
 Controls the basis refactoring frequency.
@@ -7995,7 +8000,7 @@ Default value: `0`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_SIM_REFACTOR_FREQ = Iparam(155)
+const MSK_IPAR_SIM_REFACTOR_FREQ = Iparam(154)
 
 """
 Controls how much effort is used in scaling the problem before a simplex optimizer is used.
@@ -8007,7 +8012,7 @@ Possible values:
 * `MSK_SCALING_FREE`. The optimizer chooses the scaling heuristic.
 * `MSK_SCALING_NONE`. No scaling is performed.
 """
-const MSK_IPAR_SIM_SCALING = Iparam(156)
+const MSK_IPAR_SIM_SCALING = Iparam(155)
 
 """
 Controls how the problem is scaled before a simplex optimizer is used.
@@ -8019,7 +8024,7 @@ Possible values:
 * `MSK_SCALING_METHOD_POW2`. Scales only with power of 2 leaving the mantissa untouched.
 * `MSK_SCALING_METHOD_FREE`. The optimizer chooses the scaling heuristic.
 """
-const MSK_IPAR_SIM_SCALING_METHOD = Iparam(157)
+const MSK_IPAR_SIM_SCALING_METHOD = Iparam(156)
 
 """
 Sets the random seed used for randomization in the simplex optimizers.
@@ -8028,7 +8033,7 @@ Default value: `23456`
 
 Possible Values: Any number between 0 and 32749.
 """
-const MSK_IPAR_SIM_SEED = Iparam(158)
+const MSK_IPAR_SIM_SEED = Iparam(157)
 
 """
 Experimental. Usage not recommended.
@@ -8040,7 +8045,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_SIM_SOLUTION_REFINEMENT = Iparam(159)
+const MSK_IPAR_SIM_SOLUTION_REFINEMENT = Iparam(158)
 
 """
 Controls the simplex behavior.
@@ -8052,7 +8057,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_SIM_SWITCH_OPTIMIZER = Iparam(160)
+const MSK_IPAR_SIM_SWITCH_OPTIMIZER = Iparam(159)
 
 """
 Control the contents of the solution files.
@@ -8064,7 +8069,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_SOL_FILTER_KEEP_BASIC = Iparam(161)
+const MSK_IPAR_SOL_FILTER_KEEP_BASIC = Iparam(160)
 
 """
 Controls the input solution file format.
@@ -8073,7 +8078,7 @@ Default value: `-1`
 
 Possible Values: Any number between -inf and +inf.
 """
-const MSK_IPAR_SOL_READ_NAME_WIDTH = Iparam(162)
+const MSK_IPAR_SOL_READ_NAME_WIDTH = Iparam(161)
 
 """
 Controls the input solution file format.
@@ -8082,7 +8087,7 @@ Default value: `1024`
 
 Possible Values: Any number between 80 and +inf.
 """
-const MSK_IPAR_SOL_READ_WIDTH = Iparam(163)
+const MSK_IPAR_SOL_READ_WIDTH = Iparam(162)
 
 """
 Controls whether the primal or the dual problem is solved by the continous optimizers.
@@ -8095,7 +8100,7 @@ Possible values:
 * `MSK_SOLVE_PRIMAL`. The optimizer should solve the primal problem.
 * `MSK_SOLVE_DUAL`. The optimizer should solve the dual problem.
 """
-const MSK_IPAR_SOLVE_FORM = Iparam(164)
+const MSK_IPAR_SOLVE_FORM = Iparam(163)
 
 """
 Controls the amount of timing performed inside MOSEK.
@@ -8104,7 +8109,7 @@ Default value: `1`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_TIMING_LEVEL = Iparam(165)
+const MSK_IPAR_TIMING_LEVEL = Iparam(164)
 
 """
 Controls whether files are read using synchronous or asynchronous writer.
@@ -8116,7 +8121,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_WRITE_ASYNC = Iparam(166)
+const MSK_IPAR_WRITE_ASYNC = Iparam(165)
 
 """
 Controls the basic solution file format.
@@ -8128,7 +8133,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_WRITE_BAS_CONSTRAINTS = Iparam(167)
+const MSK_IPAR_WRITE_BAS_CONSTRAINTS = Iparam(166)
 
 """
 Controls the basic solution file format.
@@ -8140,7 +8145,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_WRITE_BAS_HEAD = Iparam(168)
+const MSK_IPAR_WRITE_BAS_HEAD = Iparam(167)
 
 """
 Controls the basic solution file format.
@@ -8152,7 +8157,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_WRITE_BAS_VARIABLES = Iparam(169)
+const MSK_IPAR_WRITE_BAS_VARIABLES = Iparam(168)
 
 """
 Controls output file compression.
@@ -8161,7 +8166,7 @@ Default value: `9`
 
 Possible Values: Any number between 0 and +inf.
 """
-const MSK_IPAR_WRITE_COMPRESSION = Iparam(170)
+const MSK_IPAR_WRITE_COMPRESSION = Iparam(169)
 
 """
 Controls the output file data.
@@ -8173,7 +8178,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_WRITE_FREE_CON = Iparam(171)
+const MSK_IPAR_WRITE_FREE_CON = Iparam(170)
 
 """
 Controls the output file data.
@@ -8185,7 +8190,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_WRITE_GENERIC_NAMES = Iparam(172)
+const MSK_IPAR_WRITE_GENERIC_NAMES = Iparam(171)
 
 """
 Controls if the writer ignores incompatible problem items when writing files.
@@ -8197,7 +8202,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_WRITE_IGNORE_INCOMPATIBLE_ITEMS = Iparam(173)
+const MSK_IPAR_WRITE_IGNORE_INCOMPATIBLE_ITEMS = Iparam(172)
 
 """
 Controls the integer solution file format.
@@ -8209,7 +8214,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_WRITE_INT_CONSTRAINTS = Iparam(174)
+const MSK_IPAR_WRITE_INT_CONSTRAINTS = Iparam(173)
 
 """
 Controls the integer solution file format.
@@ -8221,7 +8226,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_WRITE_INT_HEAD = Iparam(175)
+const MSK_IPAR_WRITE_INT_HEAD = Iparam(174)
 
 """
 Controls the integer solution file format.
@@ -8233,7 +8238,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_WRITE_INT_VARIABLES = Iparam(176)
+const MSK_IPAR_WRITE_INT_VARIABLES = Iparam(175)
 
 """
 When set, the JSON task and solution files are written with indentation for better readability.
@@ -8245,7 +8250,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_WRITE_JSON_INDENTATION = Iparam(177)
+const MSK_IPAR_WRITE_JSON_INDENTATION = Iparam(176)
 
 """
 Write full linear objective.
@@ -8257,7 +8262,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_WRITE_LP_FULL_OBJ = Iparam(178)
+const MSK_IPAR_WRITE_LP_FULL_OBJ = Iparam(177)
 
 """
 Ignore free constraints while writing a LP formatted file.
@@ -8269,7 +8274,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_WRITE_LP_IGNORE_FREE_CONSTRAINTS = Iparam(179)
+const MSK_IPAR_WRITE_LP_IGNORE_FREE_CONSTRAINTS = Iparam(178)
 
 """
 Controls the LP output file format.
@@ -8278,7 +8283,7 @@ Default value: `80`
 
 Possible Values: Any number between 40 and +inf.
 """
-const MSK_IPAR_WRITE_LP_LINE_WIDTH = Iparam(180)
+const MSK_IPAR_WRITE_LP_LINE_WIDTH = Iparam(179)
 
 """
 Controls in which format the MPS file is written.
@@ -8292,7 +8297,7 @@ Possible values:
 * `MSK_MPS_FORMAT_FREE`. It is assumed that the input file satisfies the free MPS format. This implies that spaces are not allowed in names. Otherwise the format is free.
 * `MSK_MPS_FORMAT_CPLEX`. The CPLEX compatible version of the MPS format is employed.
 """
-const MSK_IPAR_WRITE_MPS_FORMAT = Iparam(181)
+const MSK_IPAR_WRITE_MPS_FORMAT = Iparam(180)
 
 """
 Controls the output file data.
@@ -8304,7 +8309,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_WRITE_MPS_INT = Iparam(182)
+const MSK_IPAR_WRITE_MPS_INT = Iparam(181)
 
 """
 Controls the solution file format.
@@ -8316,7 +8321,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_WRITE_SOL_BARVARIABLES = Iparam(183)
+const MSK_IPAR_WRITE_SOL_BARVARIABLES = Iparam(182)
 
 """
 Controls the solution file format.
@@ -8328,7 +8333,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_WRITE_SOL_CONSTRAINTS = Iparam(184)
+const MSK_IPAR_WRITE_SOL_CONSTRAINTS = Iparam(183)
 
 """
 Controls solution file format.
@@ -8340,7 +8345,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_WRITE_SOL_HEAD = Iparam(185)
+const MSK_IPAR_WRITE_SOL_HEAD = Iparam(184)
 
 """
 Controls whether the user specified names are employed even if they are invalid names.
@@ -8352,7 +8357,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_WRITE_SOL_IGNORE_INVALID_NAMES = Iparam(186)
+const MSK_IPAR_WRITE_SOL_IGNORE_INVALID_NAMES = Iparam(185)
 
 """
 Controls the solution file format.
@@ -8364,7 +8369,7 @@ Possible values:
 * `MSK_ON`. Switch the option on.
 * `MSK_OFF`. Switch the option off.
 """
-const MSK_IPAR_WRITE_SOL_VARIABLES = Iparam(187)
+const MSK_IPAR_WRITE_SOL_VARIABLES = Iparam(186)
 tostr(v::Iparam) = if v.value == 0 "Mosek.MSK_IPAR_ANA_SOL_BASIS"
   elseif v.value == 1 "Mosek.MSK_IPAR_ANA_SOL_PRINT_VIOLATED"
   elseif v.value == 2 "Mosek.MSK_IPAR_AUTO_SORT_A_BEFORE_OPT"
@@ -8373,186 +8378,185 @@ tostr(v::Iparam) = if v.value == 0 "Mosek.MSK_IPAR_ANA_SOL_BASIS"
   elseif v.value == 5 "Mosek.MSK_IPAR_BI_IGNORE_MAX_ITER"
   elseif v.value == 6 "Mosek.MSK_IPAR_BI_IGNORE_NUM_ERROR"
   elseif v.value == 7 "Mosek.MSK_IPAR_BI_MAX_ITERATIONS"
-  elseif v.value == 8 "Mosek.MSK_IPAR_BI_OPTIMIZER"
-  elseif v.value == 9 "Mosek.MSK_IPAR_CACHE_LICENSE"
-  elseif v.value == 10 "Mosek.MSK_IPAR_COMPRESS_STATFILE"
-  elseif v.value == 11 "Mosek.MSK_IPAR_CONCURRENT_DETERMINISTIC"
-  elseif v.value == 12 "Mosek.MSK_IPAR_FIXING_METHOD"
-  elseif v.value == 13 "Mosek.MSK_IPAR_FIXING_REQUIRE_FEAS"
-  elseif v.value == 14 "Mosek.MSK_IPAR_FOLDING_USE"
-  elseif v.value == 15 "Mosek.MSK_IPAR_GETDUAL_CONVERT_LMIS"
-  elseif v.value == 16 "Mosek.MSK_IPAR_INFEAS_GENERIC_NAMES"
-  elseif v.value == 17 "Mosek.MSK_IPAR_INFEAS_REPORT_AUTO"
-  elseif v.value == 18 "Mosek.MSK_IPAR_INFEAS_REPORT_LEVEL"
-  elseif v.value == 19 "Mosek.MSK_IPAR_INTPNT_BASIS"
-  elseif v.value == 20 "Mosek.MSK_IPAR_INTPNT_HOTSTART"
-  elseif v.value == 21 "Mosek.MSK_IPAR_INTPNT_MAX_ITERATIONS"
-  elseif v.value == 22 "Mosek.MSK_IPAR_INTPNT_MAX_NUM_COR"
-  elseif v.value == 23 "Mosek.MSK_IPAR_INTPNT_NOT_IN_USE"
-  elseif v.value == 24 "Mosek.MSK_IPAR_INTPNT_OFF_COL_TRH"
-  elseif v.value == 25 "Mosek.MSK_IPAR_INTPNT_ORDER_GP_NUM_SEEDS"
-  elseif v.value == 26 "Mosek.MSK_IPAR_INTPNT_ORDER_METHOD"
-  elseif v.value == 27 "Mosek.MSK_IPAR_INTPNT_REGULARIZATION_USE"
-  elseif v.value == 28 "Mosek.MSK_IPAR_INTPNT_SCALING"
-  elseif v.value == 29 "Mosek.MSK_IPAR_INTPNT_STARTING_POINT"
-  elseif v.value == 30 "Mosek.MSK_IPAR_LICENSE_DEBUG"
-  elseif v.value == 31 "Mosek.MSK_IPAR_LICENSE_PAUSE_TIME"
-  elseif v.value == 32 "Mosek.MSK_IPAR_LICENSE_SUPPRESS_EXPIRE_WRNS"
-  elseif v.value == 33 "Mosek.MSK_IPAR_LICENSE_TRH_EXPIRY_WRN"
-  elseif v.value == 34 "Mosek.MSK_IPAR_LICENSE_WAIT"
-  elseif v.value == 35 "Mosek.MSK_IPAR_LOG"
-  elseif v.value == 36 "Mosek.MSK_IPAR_LOG_ANA_PRO"
-  elseif v.value == 37 "Mosek.MSK_IPAR_LOG_BI"
-  elseif v.value == 38 "Mosek.MSK_IPAR_LOG_BI_FREQ"
-  elseif v.value == 39 "Mosek.MSK_IPAR_LOG_CONCURRENT"
-  elseif v.value == 40 "Mosek.MSK_IPAR_LOG_CUT_SECOND_OPT"
-  elseif v.value == 41 "Mosek.MSK_IPAR_LOG_EXPAND"
-  elseif v.value == 42 "Mosek.MSK_IPAR_LOG_FEAS_REPAIR"
-  elseif v.value == 43 "Mosek.MSK_IPAR_LOG_FILE"
-  elseif v.value == 44 "Mosek.MSK_IPAR_LOG_INCLUDE_SUMMARY"
-  elseif v.value == 45 "Mosek.MSK_IPAR_LOG_INFEAS_ANA"
-  elseif v.value == 46 "Mosek.MSK_IPAR_LOG_INTPNT"
-  elseif v.value == 47 "Mosek.MSK_IPAR_LOG_LOCAL_INFO"
-  elseif v.value == 48 "Mosek.MSK_IPAR_LOG_MIO"
-  elseif v.value == 49 "Mosek.MSK_IPAR_LOG_MIO_FREQ"
-  elseif v.value == 50 "Mosek.MSK_IPAR_LOG_ORDER"
-  elseif v.value == 51 "Mosek.MSK_IPAR_LOG_PRESOLVE"
-  elseif v.value == 52 "Mosek.MSK_IPAR_LOG_SENSITIVITY"
-  elseif v.value == 53 "Mosek.MSK_IPAR_LOG_SENSITIVITY_OPT"
-  elseif v.value == 54 "Mosek.MSK_IPAR_LOG_SIM"
-  elseif v.value == 55 "Mosek.MSK_IPAR_LOG_SIM_FREQ"
-  elseif v.value == 56 "Mosek.MSK_IPAR_MAX_NUM_WARNINGS"
-  elseif v.value == 57 "Mosek.MSK_IPAR_MIO_BRANCH_DIR"
-  elseif v.value == 58 "Mosek.MSK_IPAR_MIO_CONFLICT_ANALYSIS_LEVEL"
-  elseif v.value == 59 "Mosek.MSK_IPAR_MIO_CONIC_OUTER_APPROXIMATION"
-  elseif v.value == 60 "Mosek.MSK_IPAR_MIO_CONSTRUCT_SOL"
-  elseif v.value == 61 "Mosek.MSK_IPAR_MIO_CROSSOVER_MAX_NODES"
-  elseif v.value == 62 "Mosek.MSK_IPAR_MIO_CUT_CLIQUE"
-  elseif v.value == 63 "Mosek.MSK_IPAR_MIO_CUT_CMIR"
-  elseif v.value == 64 "Mosek.MSK_IPAR_MIO_CUT_GMI"
-  elseif v.value == 65 "Mosek.MSK_IPAR_MIO_CUT_IMPLIED_BOUND"
-  elseif v.value == 66 "Mosek.MSK_IPAR_MIO_CUT_KNAPSACK_COVER"
-  elseif v.value == 67 "Mosek.MSK_IPAR_MIO_CUT_LIPRO"
-  elseif v.value == 68 "Mosek.MSK_IPAR_MIO_CUT_SELECTION_LEVEL"
-  elseif v.value == 69 "Mosek.MSK_IPAR_MIO_DATA_PERMUTATION_METHOD"
-  elseif v.value == 70 "Mosek.MSK_IPAR_MIO_DUAL_RAY_ANALYSIS_LEVEL"
-  elseif v.value == 71 "Mosek.MSK_IPAR_MIO_FEASPUMP_LEVEL"
-  elseif v.value == 72 "Mosek.MSK_IPAR_MIO_HEURISTIC_LEVEL"
-  elseif v.value == 73 "Mosek.MSK_IPAR_MIO_INDEPENDENT_BLOCK_LEVEL"
-  elseif v.value == 74 "Mosek.MSK_IPAR_MIO_MAX_NUM_BRANCHES"
-  elseif v.value == 75 "Mosek.MSK_IPAR_MIO_MAX_NUM_RELAXS"
-  elseif v.value == 76 "Mosek.MSK_IPAR_MIO_MAX_NUM_RESTARTS"
-  elseif v.value == 77 "Mosek.MSK_IPAR_MIO_MAX_NUM_ROOT_CUT_ROUNDS"
-  elseif v.value == 78 "Mosek.MSK_IPAR_MIO_MAX_NUM_SOLUTIONS"
-  elseif v.value == 79 "Mosek.MSK_IPAR_MIO_MEMORY_EMPHASIS_LEVEL"
-  elseif v.value == 80 "Mosek.MSK_IPAR_MIO_MIN_REL"
-  elseif v.value == 81 "Mosek.MSK_IPAR_MIO_MODE"
-  elseif v.value == 82 "Mosek.MSK_IPAR_MIO_NODE_OPTIMIZER"
-  elseif v.value == 83 "Mosek.MSK_IPAR_MIO_NODE_SELECTION"
-  elseif v.value == 84 "Mosek.MSK_IPAR_MIO_NUMERICAL_EMPHASIS_LEVEL"
-  elseif v.value == 85 "Mosek.MSK_IPAR_MIO_OPT_FACE_MAX_NODES"
-  elseif v.value == 86 "Mosek.MSK_IPAR_MIO_PERSPECTIVE_REFORMULATE"
-  elseif v.value == 87 "Mosek.MSK_IPAR_MIO_PRESOLVE_AGGREGATOR_USE"
-  elseif v.value == 88 "Mosek.MSK_IPAR_MIO_PROBING_LEVEL"
-  elseif v.value == 89 "Mosek.MSK_IPAR_MIO_PROPAGATE_OBJECTIVE_CONSTRAINT"
-  elseif v.value == 90 "Mosek.MSK_IPAR_MIO_QCQO_REFORMULATION_METHOD"
-  elseif v.value == 91 "Mosek.MSK_IPAR_MIO_RENS_MAX_NODES"
-  elseif v.value == 92 "Mosek.MSK_IPAR_MIO_RINS_MAX_NODES"
-  elseif v.value == 93 "Mosek.MSK_IPAR_MIO_ROOT_OPTIMIZER"
-  elseif v.value == 94 "Mosek.MSK_IPAR_MIO_SEED"
-  elseif v.value == 95 "Mosek.MSK_IPAR_MIO_SYMMETRY_LEVEL"
-  elseif v.value == 96 "Mosek.MSK_IPAR_MIO_VAR_SELECTION"
-  elseif v.value == 97 "Mosek.MSK_IPAR_MIO_VB_DETECTION_LEVEL"
-  elseif v.value == 98 "Mosek.MSK_IPAR_MT_SPINCOUNT"
-  elseif v.value == 99 "Mosek.MSK_IPAR_NG"
-  elseif v.value == 100 "Mosek.MSK_IPAR_NUM_THREADS"
-  elseif v.value == 101 "Mosek.MSK_IPAR_OPF_WRITE_HEADER"
-  elseif v.value == 102 "Mosek.MSK_IPAR_OPF_WRITE_HINTS"
-  elseif v.value == 103 "Mosek.MSK_IPAR_OPF_WRITE_LINE_LENGTH"
-  elseif v.value == 104 "Mosek.MSK_IPAR_OPF_WRITE_PARAMETERS"
-  elseif v.value == 105 "Mosek.MSK_IPAR_OPF_WRITE_PROBLEM"
-  elseif v.value == 106 "Mosek.MSK_IPAR_OPF_WRITE_SOL_BAS"
-  elseif v.value == 107 "Mosek.MSK_IPAR_OPF_WRITE_SOL_ITG"
-  elseif v.value == 108 "Mosek.MSK_IPAR_OPF_WRITE_SOL_ITR"
-  elseif v.value == 109 "Mosek.MSK_IPAR_OPF_WRITE_SOLUTIONS"
-  elseif v.value == 110 "Mosek.MSK_IPAR_OPTIMIZER"
-  elseif v.value == 111 "Mosek.MSK_IPAR_PARAM_READ_CASE_NAME"
-  elseif v.value == 112 "Mosek.MSK_IPAR_PARAM_READ_IGN_ERROR"
-  elseif v.value == 113 "Mosek.MSK_IPAR_PRESOLVE_ELIMINATOR_MAX_FILL"
-  elseif v.value == 114 "Mosek.MSK_IPAR_PRESOLVE_ELIMINATOR_MAX_NUM_TRIES"
-  elseif v.value == 115 "Mosek.MSK_IPAR_PRESOLVE_LINDEP_ABS_WORK_TRH"
-  elseif v.value == 116 "Mosek.MSK_IPAR_PRESOLVE_LINDEP_NEW"
-  elseif v.value == 117 "Mosek.MSK_IPAR_PRESOLVE_LINDEP_REL_WORK_TRH"
-  elseif v.value == 118 "Mosek.MSK_IPAR_PRESOLVE_LINDEP_USE"
-  elseif v.value == 119 "Mosek.MSK_IPAR_PRESOLVE_MAX_NUM_PASS"
-  elseif v.value == 120 "Mosek.MSK_IPAR_PRESOLVE_MAX_NUM_REDUCTIONS"
-  elseif v.value == 121 "Mosek.MSK_IPAR_PRESOLVE_USE"
-  elseif v.value == 122 "Mosek.MSK_IPAR_PRIMAL_REPAIR_OPTIMIZER"
-  elseif v.value == 123 "Mosek.MSK_IPAR_PTF_WRITE_PARAMETERS"
-  elseif v.value == 124 "Mosek.MSK_IPAR_PTF_WRITE_SINGLE_PSD_TERMS"
-  elseif v.value == 125 "Mosek.MSK_IPAR_PTF_WRITE_SOLUTIONS"
-  elseif v.value == 126 "Mosek.MSK_IPAR_READ_ASYNC"
-  elseif v.value == 127 "Mosek.MSK_IPAR_READ_DEBUG"
-  elseif v.value == 128 "Mosek.MSK_IPAR_READ_KEEP_FREE_CON"
-  elseif v.value == 129 "Mosek.MSK_IPAR_READ_MPS_FORMAT"
-  elseif v.value == 130 "Mosek.MSK_IPAR_READ_MPS_WIDTH"
-  elseif v.value == 131 "Mosek.MSK_IPAR_READ_TASK_IGNORE_PARAM"
-  elseif v.value == 132 "Mosek.MSK_IPAR_REMOTE_USE_COMPRESSION"
-  elseif v.value == 133 "Mosek.MSK_IPAR_REMOVE_UNUSED_SOLUTIONS"
-  elseif v.value == 134 "Mosek.MSK_IPAR_REQUEST_INTPNT"
-  elseif v.value == 135 "Mosek.MSK_IPAR_SENSITIVITY_ALL"
-  elseif v.value == 136 "Mosek.MSK_IPAR_SENSITIVITY_TYPE"
-  elseif v.value == 137 "Mosek.MSK_IPAR_SIM_BASIS_FACTOR_USE"
-  elseif v.value == 138 "Mosek.MSK_IPAR_SIM_CACHE"
-  elseif v.value == 139 "Mosek.MSK_IPAR_SIM_DEGEN"
-  elseif v.value == 140 "Mosek.MSK_IPAR_SIM_DETECT_PWL"
-  elseif v.value == 141 "Mosek.MSK_IPAR_SIM_DUAL_CRASH"
-  elseif v.value == 142 "Mosek.MSK_IPAR_SIM_DUAL_PHASEONE_METHOD"
-  elseif v.value == 143 "Mosek.MSK_IPAR_SIM_DUAL_RESTRICT_SELECTION"
-  elseif v.value == 144 "Mosek.MSK_IPAR_SIM_DUAL_SELECTION"
-  elseif v.value == 145 "Mosek.MSK_IPAR_SIM_HOTSTART"
-  elseif v.value == 146 "Mosek.MSK_IPAR_SIM_HOTSTART_LU"
-  elseif v.value == 147 "Mosek.MSK_IPAR_SIM_MAX_ITERATIONS"
-  elseif v.value == 148 "Mosek.MSK_IPAR_SIM_MAX_NUM_SETBACKS"
-  elseif v.value == 149 "Mosek.MSK_IPAR_SIM_PRECISION"
-  elseif v.value == 150 "Mosek.MSK_IPAR_SIM_PRECISION_BOOST"
-  elseif v.value == 151 "Mosek.MSK_IPAR_SIM_PRIMAL_CRASH"
-  elseif v.value == 152 "Mosek.MSK_IPAR_SIM_PRIMAL_PHASEONE_METHOD"
-  elseif v.value == 153 "Mosek.MSK_IPAR_SIM_PRIMAL_RESTRICT_SELECTION"
-  elseif v.value == 154 "Mosek.MSK_IPAR_SIM_PRIMAL_SELECTION"
-  elseif v.value == 155 "Mosek.MSK_IPAR_SIM_REFACTOR_FREQ"
-  elseif v.value == 156 "Mosek.MSK_IPAR_SIM_SCALING"
-  elseif v.value == 157 "Mosek.MSK_IPAR_SIM_SCALING_METHOD"
-  elseif v.value == 158 "Mosek.MSK_IPAR_SIM_SEED"
-  elseif v.value == 159 "Mosek.MSK_IPAR_SIM_SOLUTION_REFINEMENT"
-  elseif v.value == 160 "Mosek.MSK_IPAR_SIM_SWITCH_OPTIMIZER"
-  elseif v.value == 161 "Mosek.MSK_IPAR_SOL_FILTER_KEEP_BASIC"
-  elseif v.value == 162 "Mosek.MSK_IPAR_SOL_READ_NAME_WIDTH"
-  elseif v.value == 163 "Mosek.MSK_IPAR_SOL_READ_WIDTH"
-  elseif v.value == 164 "Mosek.MSK_IPAR_SOLVE_FORM"
-  elseif v.value == 165 "Mosek.MSK_IPAR_TIMING_LEVEL"
-  elseif v.value == 166 "Mosek.MSK_IPAR_WRITE_ASYNC"
-  elseif v.value == 167 "Mosek.MSK_IPAR_WRITE_BAS_CONSTRAINTS"
-  elseif v.value == 168 "Mosek.MSK_IPAR_WRITE_BAS_HEAD"
-  elseif v.value == 169 "Mosek.MSK_IPAR_WRITE_BAS_VARIABLES"
-  elseif v.value == 170 "Mosek.MSK_IPAR_WRITE_COMPRESSION"
-  elseif v.value == 171 "Mosek.MSK_IPAR_WRITE_FREE_CON"
-  elseif v.value == 172 "Mosek.MSK_IPAR_WRITE_GENERIC_NAMES"
-  elseif v.value == 173 "Mosek.MSK_IPAR_WRITE_IGNORE_INCOMPATIBLE_ITEMS"
-  elseif v.value == 174 "Mosek.MSK_IPAR_WRITE_INT_CONSTRAINTS"
-  elseif v.value == 175 "Mosek.MSK_IPAR_WRITE_INT_HEAD"
-  elseif v.value == 176 "Mosek.MSK_IPAR_WRITE_INT_VARIABLES"
-  elseif v.value == 177 "Mosek.MSK_IPAR_WRITE_JSON_INDENTATION"
-  elseif v.value == 178 "Mosek.MSK_IPAR_WRITE_LP_FULL_OBJ"
-  elseif v.value == 179 "Mosek.MSK_IPAR_WRITE_LP_IGNORE_FREE_CONSTRAINTS"
-  elseif v.value == 180 "Mosek.MSK_IPAR_WRITE_LP_LINE_WIDTH"
-  elseif v.value == 181 "Mosek.MSK_IPAR_WRITE_MPS_FORMAT"
-  elseif v.value == 182 "Mosek.MSK_IPAR_WRITE_MPS_INT"
-  elseif v.value == 183 "Mosek.MSK_IPAR_WRITE_SOL_BARVARIABLES"
-  elseif v.value == 184 "Mosek.MSK_IPAR_WRITE_SOL_CONSTRAINTS"
-  elseif v.value == 185 "Mosek.MSK_IPAR_WRITE_SOL_HEAD"
-  elseif v.value == 186 "Mosek.MSK_IPAR_WRITE_SOL_IGNORE_INVALID_NAMES"
-  elseif v.value == 187 "Mosek.MSK_IPAR_WRITE_SOL_VARIABLES"
+  elseif v.value == 8 "Mosek.MSK_IPAR_CACHE_LICENSE"
+  elseif v.value == 9 "Mosek.MSK_IPAR_COMPRESS_STATFILE"
+  elseif v.value == 10 "Mosek.MSK_IPAR_CONCURRENT_DETERMINISTIC"
+  elseif v.value == 11 "Mosek.MSK_IPAR_FIXING_METHOD"
+  elseif v.value == 12 "Mosek.MSK_IPAR_FIXING_REQUIRE_FEAS"
+  elseif v.value == 13 "Mosek.MSK_IPAR_FOLDING_USE"
+  elseif v.value == 14 "Mosek.MSK_IPAR_GETDUAL_CONVERT_LMIS"
+  elseif v.value == 15 "Mosek.MSK_IPAR_INFEAS_GENERIC_NAMES"
+  elseif v.value == 16 "Mosek.MSK_IPAR_INFEAS_REPORT_AUTO"
+  elseif v.value == 17 "Mosek.MSK_IPAR_INFEAS_REPORT_LEVEL"
+  elseif v.value == 18 "Mosek.MSK_IPAR_INTPNT_BASIS"
+  elseif v.value == 19 "Mosek.MSK_IPAR_INTPNT_HOTSTART"
+  elseif v.value == 20 "Mosek.MSK_IPAR_INTPNT_MAX_ITERATIONS"
+  elseif v.value == 21 "Mosek.MSK_IPAR_INTPNT_MAX_NUM_COR"
+  elseif v.value == 22 "Mosek.MSK_IPAR_INTPNT_NOT_IN_USE"
+  elseif v.value == 23 "Mosek.MSK_IPAR_INTPNT_OFF_COL_TRH"
+  elseif v.value == 24 "Mosek.MSK_IPAR_INTPNT_ORDER_GP_NUM_SEEDS"
+  elseif v.value == 25 "Mosek.MSK_IPAR_INTPNT_ORDER_METHOD"
+  elseif v.value == 26 "Mosek.MSK_IPAR_INTPNT_REGULARIZATION_USE"
+  elseif v.value == 27 "Mosek.MSK_IPAR_INTPNT_SCALING"
+  elseif v.value == 28 "Mosek.MSK_IPAR_INTPNT_STARTING_POINT"
+  elseif v.value == 29 "Mosek.MSK_IPAR_LICENSE_DEBUG"
+  elseif v.value == 30 "Mosek.MSK_IPAR_LICENSE_PAUSE_TIME"
+  elseif v.value == 31 "Mosek.MSK_IPAR_LICENSE_SUPPRESS_EXPIRE_WRNS"
+  elseif v.value == 32 "Mosek.MSK_IPAR_LICENSE_TRH_EXPIRY_WRN"
+  elseif v.value == 33 "Mosek.MSK_IPAR_LICENSE_WAIT"
+  elseif v.value == 34 "Mosek.MSK_IPAR_LOG"
+  elseif v.value == 35 "Mosek.MSK_IPAR_LOG_ANA_PRO"
+  elseif v.value == 36 "Mosek.MSK_IPAR_LOG_BI"
+  elseif v.value == 37 "Mosek.MSK_IPAR_LOG_BI_FREQ"
+  elseif v.value == 38 "Mosek.MSK_IPAR_LOG_CONCURRENT"
+  elseif v.value == 39 "Mosek.MSK_IPAR_LOG_CUT_SECOND_OPT"
+  elseif v.value == 40 "Mosek.MSK_IPAR_LOG_EXPAND"
+  elseif v.value == 41 "Mosek.MSK_IPAR_LOG_FEAS_REPAIR"
+  elseif v.value == 42 "Mosek.MSK_IPAR_LOG_FILE"
+  elseif v.value == 43 "Mosek.MSK_IPAR_LOG_INCLUDE_SUMMARY"
+  elseif v.value == 44 "Mosek.MSK_IPAR_LOG_INFEAS_ANA"
+  elseif v.value == 45 "Mosek.MSK_IPAR_LOG_INTPNT"
+  elseif v.value == 46 "Mosek.MSK_IPAR_LOG_LOCAL_INFO"
+  elseif v.value == 47 "Mosek.MSK_IPAR_LOG_MIO"
+  elseif v.value == 48 "Mosek.MSK_IPAR_LOG_MIO_FREQ"
+  elseif v.value == 49 "Mosek.MSK_IPAR_LOG_ORDER"
+  elseif v.value == 50 "Mosek.MSK_IPAR_LOG_PRESOLVE"
+  elseif v.value == 51 "Mosek.MSK_IPAR_LOG_SENSITIVITY"
+  elseif v.value == 52 "Mosek.MSK_IPAR_LOG_SENSITIVITY_OPT"
+  elseif v.value == 53 "Mosek.MSK_IPAR_LOG_SIM"
+  elseif v.value == 54 "Mosek.MSK_IPAR_LOG_SIM_FREQ"
+  elseif v.value == 55 "Mosek.MSK_IPAR_MAX_NUM_WARNINGS"
+  elseif v.value == 56 "Mosek.MSK_IPAR_MIO_BRANCH_DIR"
+  elseif v.value == 57 "Mosek.MSK_IPAR_MIO_CONFLICT_ANALYSIS_LEVEL"
+  elseif v.value == 58 "Mosek.MSK_IPAR_MIO_CONIC_OUTER_APPROXIMATION"
+  elseif v.value == 59 "Mosek.MSK_IPAR_MIO_CONSTRUCT_SOL"
+  elseif v.value == 60 "Mosek.MSK_IPAR_MIO_CROSSOVER_MAX_NODES"
+  elseif v.value == 61 "Mosek.MSK_IPAR_MIO_CUT_CLIQUE"
+  elseif v.value == 62 "Mosek.MSK_IPAR_MIO_CUT_CMIR"
+  elseif v.value == 63 "Mosek.MSK_IPAR_MIO_CUT_GMI"
+  elseif v.value == 64 "Mosek.MSK_IPAR_MIO_CUT_IMPLIED_BOUND"
+  elseif v.value == 65 "Mosek.MSK_IPAR_MIO_CUT_KNAPSACK_COVER"
+  elseif v.value == 66 "Mosek.MSK_IPAR_MIO_CUT_LIPRO"
+  elseif v.value == 67 "Mosek.MSK_IPAR_MIO_CUT_SELECTION_LEVEL"
+  elseif v.value == 68 "Mosek.MSK_IPAR_MIO_DATA_PERMUTATION_METHOD"
+  elseif v.value == 69 "Mosek.MSK_IPAR_MIO_DUAL_RAY_ANALYSIS_LEVEL"
+  elseif v.value == 70 "Mosek.MSK_IPAR_MIO_FEASPUMP_LEVEL"
+  elseif v.value == 71 "Mosek.MSK_IPAR_MIO_HEURISTIC_LEVEL"
+  elseif v.value == 72 "Mosek.MSK_IPAR_MIO_INDEPENDENT_BLOCK_LEVEL"
+  elseif v.value == 73 "Mosek.MSK_IPAR_MIO_MAX_NUM_BRANCHES"
+  elseif v.value == 74 "Mosek.MSK_IPAR_MIO_MAX_NUM_RELAXS"
+  elseif v.value == 75 "Mosek.MSK_IPAR_MIO_MAX_NUM_RESTARTS"
+  elseif v.value == 76 "Mosek.MSK_IPAR_MIO_MAX_NUM_ROOT_CUT_ROUNDS"
+  elseif v.value == 77 "Mosek.MSK_IPAR_MIO_MAX_NUM_SOLUTIONS"
+  elseif v.value == 78 "Mosek.MSK_IPAR_MIO_MEMORY_EMPHASIS_LEVEL"
+  elseif v.value == 79 "Mosek.MSK_IPAR_MIO_MIN_REL"
+  elseif v.value == 80 "Mosek.MSK_IPAR_MIO_MODE"
+  elseif v.value == 81 "Mosek.MSK_IPAR_MIO_NODE_OPTIMIZER"
+  elseif v.value == 82 "Mosek.MSK_IPAR_MIO_NODE_SELECTION"
+  elseif v.value == 83 "Mosek.MSK_IPAR_MIO_NUMERICAL_EMPHASIS_LEVEL"
+  elseif v.value == 84 "Mosek.MSK_IPAR_MIO_OPT_FACE_MAX_NODES"
+  elseif v.value == 85 "Mosek.MSK_IPAR_MIO_PERSPECTIVE_REFORMULATE"
+  elseif v.value == 86 "Mosek.MSK_IPAR_MIO_PRESOLVE_AGGREGATOR_USE"
+  elseif v.value == 87 "Mosek.MSK_IPAR_MIO_PROBING_LEVEL"
+  elseif v.value == 88 "Mosek.MSK_IPAR_MIO_PROPAGATE_OBJECTIVE_CONSTRAINT"
+  elseif v.value == 89 "Mosek.MSK_IPAR_MIO_QCQO_REFORMULATION_METHOD"
+  elseif v.value == 90 "Mosek.MSK_IPAR_MIO_RENS_MAX_NODES"
+  elseif v.value == 91 "Mosek.MSK_IPAR_MIO_RINS_MAX_NODES"
+  elseif v.value == 92 "Mosek.MSK_IPAR_MIO_ROOT_OPTIMIZER"
+  elseif v.value == 93 "Mosek.MSK_IPAR_MIO_SEED"
+  elseif v.value == 94 "Mosek.MSK_IPAR_MIO_SYMMETRY_LEVEL"
+  elseif v.value == 95 "Mosek.MSK_IPAR_MIO_VAR_SELECTION"
+  elseif v.value == 96 "Mosek.MSK_IPAR_MIO_VB_DETECTION_LEVEL"
+  elseif v.value == 97 "Mosek.MSK_IPAR_MT_SPINCOUNT"
+  elseif v.value == 98 "Mosek.MSK_IPAR_NG"
+  elseif v.value == 99 "Mosek.MSK_IPAR_NUM_THREADS"
+  elseif v.value == 100 "Mosek.MSK_IPAR_OPF_WRITE_HEADER"
+  elseif v.value == 101 "Mosek.MSK_IPAR_OPF_WRITE_HINTS"
+  elseif v.value == 102 "Mosek.MSK_IPAR_OPF_WRITE_LINE_LENGTH"
+  elseif v.value == 103 "Mosek.MSK_IPAR_OPF_WRITE_PARAMETERS"
+  elseif v.value == 104 "Mosek.MSK_IPAR_OPF_WRITE_PROBLEM"
+  elseif v.value == 105 "Mosek.MSK_IPAR_OPF_WRITE_SOL_BAS"
+  elseif v.value == 106 "Mosek.MSK_IPAR_OPF_WRITE_SOL_ITG"
+  elseif v.value == 107 "Mosek.MSK_IPAR_OPF_WRITE_SOL_ITR"
+  elseif v.value == 108 "Mosek.MSK_IPAR_OPF_WRITE_SOLUTIONS"
+  elseif v.value == 109 "Mosek.MSK_IPAR_OPTIMIZER"
+  elseif v.value == 110 "Mosek.MSK_IPAR_PARAM_READ_CASE_NAME"
+  elseif v.value == 111 "Mosek.MSK_IPAR_PARAM_READ_IGN_ERROR"
+  elseif v.value == 112 "Mosek.MSK_IPAR_PRESOLVE_ELIMINATOR_MAX_FILL"
+  elseif v.value == 113 "Mosek.MSK_IPAR_PRESOLVE_ELIMINATOR_MAX_NUM_TRIES"
+  elseif v.value == 114 "Mosek.MSK_IPAR_PRESOLVE_LINDEP_ABS_WORK_TRH"
+  elseif v.value == 115 "Mosek.MSK_IPAR_PRESOLVE_LINDEP_NEW"
+  elseif v.value == 116 "Mosek.MSK_IPAR_PRESOLVE_LINDEP_REL_WORK_TRH"
+  elseif v.value == 117 "Mosek.MSK_IPAR_PRESOLVE_LINDEP_USE"
+  elseif v.value == 118 "Mosek.MSK_IPAR_PRESOLVE_MAX_NUM_PASS"
+  elseif v.value == 119 "Mosek.MSK_IPAR_PRESOLVE_MAX_NUM_REDUCTIONS"
+  elseif v.value == 120 "Mosek.MSK_IPAR_PRESOLVE_USE"
+  elseif v.value == 121 "Mosek.MSK_IPAR_PRIMAL_REPAIR_OPTIMIZER"
+  elseif v.value == 122 "Mosek.MSK_IPAR_PTF_WRITE_PARAMETERS"
+  elseif v.value == 123 "Mosek.MSK_IPAR_PTF_WRITE_SINGLE_PSD_TERMS"
+  elseif v.value == 124 "Mosek.MSK_IPAR_PTF_WRITE_SOLUTIONS"
+  elseif v.value == 125 "Mosek.MSK_IPAR_READ_ASYNC"
+  elseif v.value == 126 "Mosek.MSK_IPAR_READ_DEBUG"
+  elseif v.value == 127 "Mosek.MSK_IPAR_READ_KEEP_FREE_CON"
+  elseif v.value == 128 "Mosek.MSK_IPAR_READ_MPS_FORMAT"
+  elseif v.value == 129 "Mosek.MSK_IPAR_READ_MPS_WIDTH"
+  elseif v.value == 130 "Mosek.MSK_IPAR_READ_TASK_IGNORE_PARAM"
+  elseif v.value == 131 "Mosek.MSK_IPAR_REMOTE_USE_COMPRESSION"
+  elseif v.value == 132 "Mosek.MSK_IPAR_REMOVE_UNUSED_SOLUTIONS"
+  elseif v.value == 133 "Mosek.MSK_IPAR_REQUEST_INTPNT"
+  elseif v.value == 134 "Mosek.MSK_IPAR_SENSITIVITY_ALL"
+  elseif v.value == 135 "Mosek.MSK_IPAR_SENSITIVITY_TYPE"
+  elseif v.value == 136 "Mosek.MSK_IPAR_SIM_BASIS_FACTOR_USE"
+  elseif v.value == 137 "Mosek.MSK_IPAR_SIM_CACHE"
+  elseif v.value == 138 "Mosek.MSK_IPAR_SIM_DEGEN"
+  elseif v.value == 139 "Mosek.MSK_IPAR_SIM_DETECT_PWL"
+  elseif v.value == 140 "Mosek.MSK_IPAR_SIM_DUAL_CRASH"
+  elseif v.value == 141 "Mosek.MSK_IPAR_SIM_DUAL_PHASEONE_METHOD"
+  elseif v.value == 142 "Mosek.MSK_IPAR_SIM_DUAL_RESTRICT_SELECTION"
+  elseif v.value == 143 "Mosek.MSK_IPAR_SIM_DUAL_SELECTION"
+  elseif v.value == 144 "Mosek.MSK_IPAR_SIM_HOTSTART"
+  elseif v.value == 145 "Mosek.MSK_IPAR_SIM_HOTSTART_LU"
+  elseif v.value == 146 "Mosek.MSK_IPAR_SIM_MAX_ITERATIONS"
+  elseif v.value == 147 "Mosek.MSK_IPAR_SIM_MAX_NUM_SETBACKS"
+  elseif v.value == 148 "Mosek.MSK_IPAR_SIM_PRECISION"
+  elseif v.value == 149 "Mosek.MSK_IPAR_SIM_PRECISION_BOOST"
+  elseif v.value == 150 "Mosek.MSK_IPAR_SIM_PRIMAL_CRASH"
+  elseif v.value == 151 "Mosek.MSK_IPAR_SIM_PRIMAL_PHASEONE_METHOD"
+  elseif v.value == 152 "Mosek.MSK_IPAR_SIM_PRIMAL_RESTRICT_SELECTION"
+  elseif v.value == 153 "Mosek.MSK_IPAR_SIM_PRIMAL_SELECTION"
+  elseif v.value == 154 "Mosek.MSK_IPAR_SIM_REFACTOR_FREQ"
+  elseif v.value == 155 "Mosek.MSK_IPAR_SIM_SCALING"
+  elseif v.value == 156 "Mosek.MSK_IPAR_SIM_SCALING_METHOD"
+  elseif v.value == 157 "Mosek.MSK_IPAR_SIM_SEED"
+  elseif v.value == 158 "Mosek.MSK_IPAR_SIM_SOLUTION_REFINEMENT"
+  elseif v.value == 159 "Mosek.MSK_IPAR_SIM_SWITCH_OPTIMIZER"
+  elseif v.value == 160 "Mosek.MSK_IPAR_SOL_FILTER_KEEP_BASIC"
+  elseif v.value == 161 "Mosek.MSK_IPAR_SOL_READ_NAME_WIDTH"
+  elseif v.value == 162 "Mosek.MSK_IPAR_SOL_READ_WIDTH"
+  elseif v.value == 163 "Mosek.MSK_IPAR_SOLVE_FORM"
+  elseif v.value == 164 "Mosek.MSK_IPAR_TIMING_LEVEL"
+  elseif v.value == 165 "Mosek.MSK_IPAR_WRITE_ASYNC"
+  elseif v.value == 166 "Mosek.MSK_IPAR_WRITE_BAS_CONSTRAINTS"
+  elseif v.value == 167 "Mosek.MSK_IPAR_WRITE_BAS_HEAD"
+  elseif v.value == 168 "Mosek.MSK_IPAR_WRITE_BAS_VARIABLES"
+  elseif v.value == 169 "Mosek.MSK_IPAR_WRITE_COMPRESSION"
+  elseif v.value == 170 "Mosek.MSK_IPAR_WRITE_FREE_CON"
+  elseif v.value == 171 "Mosek.MSK_IPAR_WRITE_GENERIC_NAMES"
+  elseif v.value == 172 "Mosek.MSK_IPAR_WRITE_IGNORE_INCOMPATIBLE_ITEMS"
+  elseif v.value == 173 "Mosek.MSK_IPAR_WRITE_INT_CONSTRAINTS"
+  elseif v.value == 174 "Mosek.MSK_IPAR_WRITE_INT_HEAD"
+  elseif v.value == 175 "Mosek.MSK_IPAR_WRITE_INT_VARIABLES"
+  elseif v.value == 176 "Mosek.MSK_IPAR_WRITE_JSON_INDENTATION"
+  elseif v.value == 177 "Mosek.MSK_IPAR_WRITE_LP_FULL_OBJ"
+  elseif v.value == 178 "Mosek.MSK_IPAR_WRITE_LP_IGNORE_FREE_CONSTRAINTS"
+  elseif v.value == 179 "Mosek.MSK_IPAR_WRITE_LP_LINE_WIDTH"
+  elseif v.value == 180 "Mosek.MSK_IPAR_WRITE_MPS_FORMAT"
+  elseif v.value == 181 "Mosek.MSK_IPAR_WRITE_MPS_INT"
+  elseif v.value == 182 "Mosek.MSK_IPAR_WRITE_SOL_BARVARIABLES"
+  elseif v.value == 183 "Mosek.MSK_IPAR_WRITE_SOL_CONSTRAINTS"
+  elseif v.value == 184 "Mosek.MSK_IPAR_WRITE_SOL_HEAD"
+  elseif v.value == 185 "Mosek.MSK_IPAR_WRITE_SOL_IGNORE_INVALID_NAMES"
+  elseif v.value == 186 "Mosek.MSK_IPAR_WRITE_SOL_VARIABLES"
   else "Mosek.Iparam(?)"
   end
 const Iparam_members = Iparam[
@@ -8564,7 +8568,6 @@ const Iparam_members = Iparam[
     MSK_IPAR_BI_IGNORE_MAX_ITER,
     MSK_IPAR_BI_IGNORE_NUM_ERROR,
     MSK_IPAR_BI_MAX_ITERATIONS,
-    MSK_IPAR_BI_OPTIMIZER,
     MSK_IPAR_CACHE_LICENSE,
     MSK_IPAR_COMPRESS_STATFILE,
     MSK_IPAR_CONCURRENT_DETERMINISTIC,
@@ -8745,7 +8748,7 @@ const Iparam_members = Iparam[
     MSK_IPAR_WRITE_SOL_IGNORE_INVALID_NAMES,
     MSK_IPAR_WRITE_SOL_VARIABLES ]
 members(::Type{Iparam}) = Iparam_members
-Base.length(::Type{Iparam}) = 188
+Base.length(::Type{Iparam}) = 187
 Base.convert(::Type{Int},x::Iparam) = Int(x.value)
 """
     Branchdir
@@ -9135,7 +9138,7 @@ Optimizer types
 * `MSK_OPTIMIZER_DEPRECATED_INTPNT`. The deprecated interior-point optimizer.
 * `MSK_OPTIMIZER_DUAL_SIMPLEX`. The dual simplex optimizer.
 * `MSK_OPTIMIZER_FREE`. The optimizer is chosen automatically.
-* `MSK_OPTIMIZER_FREE_SIMPLEX`. The primal and dual simplex optimizer ran concurrently or a simplex optimizer chosen automatically.
+* `MSK_OPTIMIZER_FREE_SIMPLEX`. If multiple threads are available then the primal and dual simplex optimizer are executed concurrently.
 * `MSK_OPTIMIZER_INTPNT`. The interior-point optimizer.
 * `MSK_OPTIMIZER_MIXED_INT`. The mixed-integer optimizer.
 * `MSK_OPTIMIZER_PRIMAL_DUAL_SIMPLEX`. The primal-dual simplex optimizer. It is an experimental implementation of the parametric primal-dual simplex algorithm.
@@ -9160,7 +9163,7 @@ const MSK_OPTIMIZER_DUAL_SIMPLEX = Optimizertype(3)
 "The optimizer is chosen automatically."
 const MSK_OPTIMIZER_FREE = Optimizertype(4)
 
-"The primal and dual simplex optimizer ran concurrently or a simplex optimizer chosen automatically."
+"If multiple threads are available then the primal and dual simplex optimizer are executed concurrently."
 const MSK_OPTIMIZER_FREE_SIMPLEX = Optimizertype(5)
 
 "The interior-point optimizer."
@@ -13425,7 +13428,7 @@ const MSK_SPAR_MIO_DEBUG_STRING = Sparam(5)
 """
 Parameter file comment character.
 
-Default value: "`%%`"
+Default value: "`%`"
 
 Possible Values: Any valid string.
 

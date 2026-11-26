@@ -1,5 +1,5 @@
 # Contents of this file is generated. Do not edit by hand
-# Target: Mosek 12.0.0
+# Target: Mosek 12.0.1
 export
   analyzenames,
   analyzeproblem,
@@ -426,6 +426,7 @@ export
   writesolutionstat,
   writestat,
   writetask,
+  writetermination,
   callbackcodetostr,
   checkinall,
   checkinlicense,
@@ -4702,6 +4703,15 @@ end
 macro MSK_writetasksolverresult_file(task,filename,compress)
   quote
      local res = disable_sigint(()->ccall((:MSK_writetasksolverresult_file,libmosek),Int32,(Ptr{Nothing},Ptr{UInt8},Int32,),$(esc(task)),$(esc(filename)),$(esc(compress))))
+     if res != 0
+       throw(MosekError(res,getlasterrormsg($(esc(task)))))
+     end
+     nothing
+  end
+end
+macro MSK_writetermination(task,filename,termination)
+  quote
+     local res = disable_sigint(()->ccall((:MSK_writetermination,libmosek),Int32,(Ptr{Nothing},Ptr{UInt8},Int32,),$(esc(task)),$(esc(filename)),$(esc(termination))))
      if res != 0
        throw(MosekError(res,getlasterrormsg($(esc(task)))))
      end
@@ -12066,6 +12076,19 @@ Arguments:
 """
 function writetask end
 
+"""
+Write termination file.
+
+    writetermination(task::MSKtask,filename::AbstractString,termination::Rescode)
+
+Arguments:
+
+    filename::AbstractString A valid file name.
+    task::MSKtask An optimization task.
+    termination::Rescode 
+"""
+function writetermination end
+
 
 function analyzenames(task::MSKtask,whichstream::Streamtype,nametype::Nametype)
   @MSK_analyzenames(task.task,whichstream.value,nametype.value)
@@ -12568,7 +12591,7 @@ end
 function asyncoptimize(task::MSKtask,address::AbstractString,accesstoken::AbstractString)
   address_ = Vector{UInt8}(address); push!(address_,UInt8(0))
   accesstoken_ = Vector{UInt8}(accesstoken); push!(accesstoken_,UInt8(0))
-  token_ = Array{UInt8}(undef,65)
+  token_ = Array{UInt8}(undef,(65,))
   @MSK_asyncoptimize(task.task,address_,accesstoken_,token_)
   token_len = findfirst(_c->_c==0,token_)
   token = if token_len === nothing
@@ -12614,7 +12637,7 @@ end
 
 
 function bktostr(task::MSKtask,bk::Boundkey)
-  str_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  str_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_bktostr(task.task,bk.value,str_)
   str_len = findfirst(_c->_c==0,str_)
   str = if str_len === nothing
@@ -12674,7 +12697,7 @@ end
 
 
 function conetypetostr(task::MSKtask,ct::Conetype)
-  str_ = Array{UInt8}(undef,1024)
+  str_ = Array{UInt8}(undef,(1024,))
   @MSK_conetypetostr(task.task,ct.value,str_)
   str_len = findfirst(_c->_c==0,str_)
   str = if str_len === nothing
@@ -12981,7 +13004,7 @@ function getaccname(task::MSKtask,accidx::Int64)
   @MSK_getaccnamelen(task.task,accidx-Int64(1),__tmp_92)
   __tmp_91 = __tmp_92[]
   sizename = Int32((1 + __tmp_91))
-  name_ = Array{UInt8}(undef,sizename)
+  name_ = Array{UInt8}(undef,(sizename,))
   @MSK_getaccname(task.task,accidx-Int64(1),sizename,name_)
   name_len = findfirst(_c->_c==0,name_)
   name = if name_len === nothing
@@ -13719,7 +13742,7 @@ function getbarvarname(task::MSKtask,i::Int32)
   @MSK_getbarvarnamelen(task.task,i-Int32(1),__tmp_199)
   __tmp_198 = __tmp_199[]
   sizename = Int32((1 + __tmp_198))
-  name_ = Array{UInt8}(undef,sizename)
+  name_ = Array{UInt8}(undef,(sizename,))
   @MSK_getbarvarname(task.task,i-Int32(1),sizename,name_)
   name_len = findfirst(_c->_c==0,name_)
   name = if name_len === nothing
@@ -13920,7 +13943,7 @@ function getconename(task::MSKtask,i::Int32)
   @MSK_getconenamelen(task.task,i-Int32(1),__tmp_220)
   __tmp_219 = __tmp_220[]
   sizename = Int32((1 + __tmp_219))
-  name_ = Array{UInt8}(undef,sizename)
+  name_ = Array{UInt8}(undef,(sizename,))
   @MSK_getconename(task.task,i-Int32(1),sizename,name_)
   name_len = findfirst(_c->_c==0,name_)
   name = if name_len === nothing
@@ -13966,7 +13989,7 @@ function getconname(task::MSKtask,i::Int32)
   @MSK_getconnamelen(task.task,i-Int32(1),__tmp_225)
   __tmp_224 = __tmp_225[]
   sizename = Int32((1 + __tmp_224))
-  name_ = Array{UInt8}(undef,sizename)
+  name_ = Array{UInt8}(undef,(sizename,))
   @MSK_getconname(task.task,i-Int32(1),sizename,name_)
   name_len = findfirst(_c->_c==0,name_)
   name = if name_len === nothing
@@ -14089,7 +14112,7 @@ function getdjcname(task::MSKtask,djcidx::Int64)
   @MSK_getdjcnamelen(task.task,djcidx-Int64(1),__tmp_241)
   __tmp_240 = __tmp_241[]
   sizename = Int32((1 + __tmp_240))
-  name_ = Array{UInt8}(undef,sizename)
+  name_ = Array{UInt8}(undef,(sizename,))
   @MSK_getdjcname(task.task,djcidx-Int64(1),sizename,name_)
   name_len = findfirst(_c->_c==0,name_)
   name = if name_len === nothing
@@ -14249,7 +14272,7 @@ function getdomainname(task::MSKtask,domidx::Int64)
   @MSK_getdomainnamelen(task.task,domidx-Int64(1),__tmp_266)
   __tmp_265 = __tmp_266[]
   sizename = Int32((1 + __tmp_265))
-  name_ = Array{UInt8}(undef,sizename)
+  name_ = Array{UInt8}(undef,(sizename,))
   @MSK_getdomainname(task.task,domidx-Int64(1),sizename,name_)
   name_len = findfirst(_c->_c==0,name_)
   name = if name_len === nothing
@@ -14441,7 +14464,7 @@ end
 
 
 function getinfname(task::MSKtask,inftype::Inftype,whichinf::Int32)
-  infname_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  infname_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_getinfname(task.task,inftype.value,whichinf,infname_)
   infname_len = findfirst(_c->_c==0,infname_)
   infname = if infname_len === nothing
@@ -14482,7 +14505,7 @@ function getlasterror(task::MSKtask)
   __tmp_285 = __tmp_286[]
   sizelastmsg = Int64((__tmp_285 + Int64(1)))
   lastmsglen_ = Ref{Int64}()
-  lastmsg_ = Array{UInt8}(undef,sizelastmsg)
+  lastmsg_ = Array{UInt8}(undef,(sizelastmsg,))
   @MSK_getlasterror64(task.task,lastrescode_,sizelastmsg,lastmsglen_,lastmsg_)
   lastrescode = Rescode(lastrescode_[])
   lastmsglen = lastmsglen_[]
@@ -14630,7 +14653,7 @@ end
 function getnastrparam(task::MSKtask,paramname::AbstractString,sizeparamname::Int32)
   paramname_ = Vector{UInt8}(paramname); push!(paramname_,UInt8(0))
   len_ = Ref{Int32}()
-  parvalue_ = Array{UInt8}(undef,sizeparamname)
+  parvalue_ = Array{UInt8}(undef,(sizeparamname,))
   @MSK_getnastrparam(task.task,paramname_,sizeparamname,len_,parvalue_)
   len = len_[]
   parvalue_len = findfirst(_c->_c==0,parvalue_)
@@ -14816,7 +14839,7 @@ function getobjname(task::MSKtask)
   @MSK_getobjnamelen(task.task,__tmp_324)
   __tmp_323 = __tmp_324[]
   sizeobjname = Int32((1 + __tmp_323))
-  objname_ = Array{UInt8}(undef,sizeobjname)
+  objname_ = Array{UInt8}(undef,(sizeobjname,))
   @MSK_getobjname(task.task,sizeobjname,objname_)
   objname_len = findfirst(_c->_c==0,objname_)
   objname = if objname_len === nothing
@@ -14845,7 +14868,7 @@ end
 
 
 function getparamname(task::MSKtask,partype::Parametertype,param::Int32)
-  parname_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  parname_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_getparamname(task.task,partype.value,param,parname_)
   parname_len = findfirst(_c->_c==0,parname_)
   parname = if parname_len === nothing
@@ -15527,7 +15550,7 @@ function getstrparam(task::MSKtask,param::Sparam)
   __tmp_439 = __tmp_440[]
   maxlen = Int32((1 + __tmp_439))
   len_ = Ref{Int32}()
-  parvalue_ = Array{UInt8}(undef,maxlen)
+  parvalue_ = Array{UInt8}(undef,(maxlen,))
   @MSK_getstrparam(task.task,param.value,maxlen,len_,parvalue_)
   len = len_[]
   parvalue_len = findfirst(_c->_c==0,parvalue_)
@@ -15622,7 +15645,7 @@ function gettaskname(task::MSKtask)
   @MSK_gettasknamelen(task.task,__tmp_453)
   __tmp_452 = __tmp_453[]
   sizetaskname = Int32((1 + __tmp_452))
-  taskname_ = Array{UInt8}(undef,sizetaskname)
+  taskname_ = Array{UInt8}(undef,(sizetaskname,))
   @MSK_gettaskname(task.task,sizetaskname,taskname_)
   taskname_len = findfirst(_c->_c==0,taskname_)
   taskname = if taskname_len === nothing
@@ -15682,7 +15705,7 @@ function getvarname(task::MSKtask,j::Int32)
   @MSK_getvarnamelen(task.task,j-Int32(1),__tmp_459)
   __tmp_458 = __tmp_459[]
   sizename = Int32((1 + __tmp_458))
-  name_ = Array{UInt8}(undef,sizename)
+  name_ = Array{UInt8}(undef,(sizename,))
   @MSK_getvarname(task.task,j-Int32(1),sizename,name_)
   name_len = findfirst(_c->_c==0,name_)
   name = if name_len === nothing
@@ -16047,7 +16070,7 @@ end
 
 
 function probtypetostr(task::MSKtask,probtype::Problemtype)
-  str_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  str_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_probtypetostr(task.task,probtype.value,str_)
   str_len = findfirst(_c->_c==0,str_)
   str = if str_len === nothing
@@ -16060,7 +16083,7 @@ end
 
 
 function prostatostr(task::MSKtask,problemsta::Prosta)
-  str_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  str_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_prostatostr(task.task,problemsta.value,str_)
   str_len = findfirst(_c->_c==0,str_)
   str = if str_len === nothing
@@ -18368,8 +18391,15 @@ function writetask(task::MSKtask,filename::AbstractString)
 end
 
 
+function writetermination(task::MSKtask,filename::AbstractString,termination::Rescode)
+  filename_ = Vector{UInt8}(filename); push!(filename_,UInt8(0))
+  @MSK_writetermination(task.task,filename_,termination.value)
+  nothing
+end
+
+
 function callbackcodetostr(code::Callbackcode)
-  callbackcodestr_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  callbackcodestr_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_callbackcodetostr(code.value,callbackcodestr_)
   callbackcodestr_len = findfirst(_c->_c==0,callbackcodestr_)
   callbackcodestr = if callbackcodestr_len === nothing
@@ -18431,27 +18461,27 @@ function computesparsecholesky(env::MSKenv,numthreads::Int32,ordermethod::Int32,
   lsubc_ = Ref{Ptr{Int32}}()
   lvalc_ = Ref{Ptr{Float64}}()
   @MSK_computesparsecholesky(env.env,numthreads,ordermethod,tolsingular,n,anzc_,aptrc_,asubc_,avalc_,perm_,diag_,lnzc_,lptrc_,lensubnval_,lsubc_,lvalc_)
-  __tmp_698 = n
-  perm = copy(unsafe_wrap(Array,perm_[],__tmp_698))
+  __tmp_699 = n
+  perm = copy(unsafe_wrap(Array,perm_[],__tmp_699))
   @MSK_freeenv(env.env,perm_[])
   perm .+= 1
-  __tmp_699 = n
-  diag = copy(unsafe_wrap(Array,diag_[],__tmp_699))
-  @MSK_freeenv(env.env,diag_[])
   __tmp_700 = n
-  lnzc = copy(unsafe_wrap(Array,lnzc_[],__tmp_700))
-  @MSK_freeenv(env.env,lnzc_[])
+  diag = copy(unsafe_wrap(Array,diag_[],__tmp_700))
+  @MSK_freeenv(env.env,diag_[])
   __tmp_701 = n
-  lptrc = copy(unsafe_wrap(Array,lptrc_[],__tmp_701))
+  lnzc = copy(unsafe_wrap(Array,lnzc_[],__tmp_701))
+  @MSK_freeenv(env.env,lnzc_[])
+  __tmp_702 = n
+  lptrc = copy(unsafe_wrap(Array,lptrc_[],__tmp_702))
   @MSK_freeenv(env.env,lptrc_[])
   lptrc .+= 1
   lensubnval = lensubnval_[]
-  __tmp_702 = lensubnval
-  lsubc = copy(unsafe_wrap(Array,lsubc_[],__tmp_702))
+  __tmp_703 = lensubnval
+  lsubc = copy(unsafe_wrap(Array,lsubc_[],__tmp_703))
   @MSK_freeenv(env.env,lsubc_[])
   lsubc .+= 1
-  __tmp_703 = lensubnval
-  lvalc = copy(unsafe_wrap(Array,lvalc_[],__tmp_703))
+  __tmp_704 = lensubnval
+  lvalc = copy(unsafe_wrap(Array,lvalc_[],__tmp_704))
   @MSK_freeenv(env.env,lvalc_[])
   perm,diag,lnzc,lptrc,lensubnval,lsubc,lvalc
 end
@@ -18482,27 +18512,27 @@ function computesparsecholesky(numthreads::Int32,ordermethod::Int32,tolsingular:
   lsubc_ = Ref{Ptr{Int32}}()
   lvalc_ = Ref{Ptr{Float64}}()
   @MSK_computesparsecholesky(C_NULL,numthreads,ordermethod,tolsingular,n,anzc_,aptrc_,asubc_,avalc_,perm_,diag_,lnzc_,lptrc_,lensubnval_,lsubc_,lvalc_)
-  __tmp_705 = n
-  perm = copy(unsafe_wrap(Array,perm_[],__tmp_705))
+  __tmp_706 = n
+  perm = copy(unsafe_wrap(Array,perm_[],__tmp_706))
   @MSK_freeenv(Ptr{Nothing}(),perm_[])
   perm .+= 1
-  __tmp_706 = n
-  diag = copy(unsafe_wrap(Array,diag_[],__tmp_706))
-  @MSK_freeenv(Ptr{Nothing}(),diag_[])
   __tmp_707 = n
-  lnzc = copy(unsafe_wrap(Array,lnzc_[],__tmp_707))
-  @MSK_freeenv(Ptr{Nothing}(),lnzc_[])
+  diag = copy(unsafe_wrap(Array,diag_[],__tmp_707))
+  @MSK_freeenv(Ptr{Nothing}(),diag_[])
   __tmp_708 = n
-  lptrc = copy(unsafe_wrap(Array,lptrc_[],__tmp_708))
+  lnzc = copy(unsafe_wrap(Array,lnzc_[],__tmp_708))
+  @MSK_freeenv(Ptr{Nothing}(),lnzc_[])
+  __tmp_709 = n
+  lptrc = copy(unsafe_wrap(Array,lptrc_[],__tmp_709))
   @MSK_freeenv(Ptr{Nothing}(),lptrc_[])
   lptrc .+= 1
   lensubnval = lensubnval_[]
-  __tmp_709 = lensubnval
-  lsubc = copy(unsafe_wrap(Array,lsubc_[],__tmp_709))
+  __tmp_710 = lensubnval
+  lsubc = copy(unsafe_wrap(Array,lsubc_[],__tmp_710))
   @MSK_freeenv(Ptr{Nothing}(),lsubc_[])
   lsubc .+= 1
-  __tmp_710 = lensubnval
-  lvalc = copy(unsafe_wrap(Array,lvalc_[],__tmp_710))
+  __tmp_711 = lensubnval
+  lvalc = copy(unsafe_wrap(Array,lvalc_[],__tmp_711))
   @MSK_freeenv(Ptr{Nothing}(),lvalc_[])
   perm,diag,lnzc,lptrc,lensubnval,lsubc,lvalc
 end
@@ -18519,7 +18549,7 @@ end
 
 
 function dinfitemtostr(item::Dinfitem)
-  str_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  str_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_dinfitemtostr(item.value,str_)
   str_len = findfirst(_c->_c==0,str_)
   str = if str_len === nothing
@@ -18568,8 +18598,8 @@ end
 
 
 function getcodedesc(code::Rescode)
-  symname_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
-  str_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  symname_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
+  str_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_getcodedesc(code.value,symname_,str_)
   symname_len = findfirst(_c->_c==0,symname_)
   symname = if symname_len === nothing
@@ -18600,7 +18630,7 @@ end
 
 
 function iinfitemtostr(item::Iinfitem)
-  str_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  str_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_iinfitemtostr(item.value,str_)
   str_len = findfirst(_c->_c==0,str_)
   str = if str_len === nothing
@@ -18619,7 +18649,7 @@ end
 
 
 function liinfitemtostr(item::Liinfitem)
-  str_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  str_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_liinfitemtostr(item.value,str_)
   str_len = findfirst(_c->_c==0,str_)
   str = if str_len === nothing
@@ -18794,7 +18824,7 @@ end
 
 
 function rescodetostr(res::Rescode)
-  str_ = Array{UInt8}(undef,MSK_MAX_STR_LEN)
+  str_ = Array{UInt8}(undef,(MSK_MAX_STR_LEN,))
   @MSK_rescodetostr(res.value,str_)
   str_len = findfirst(_c->_c==0,str_)
   str = if str_len === nothing

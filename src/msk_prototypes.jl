@@ -1,5 +1,5 @@
 # Contents of this file is generated. Do not edit by hand
-# Target: Mosek 12.0.0
+# Target: Mosek 12.0.1
 macro MSK_analyzenames(task,whichstream,nametype)
   quote
      local res = disable_sigint(()->ccall((:MSK_analyzenames,libmosek),Int32,(Ptr{Nothing},Int32,Int32,),$(esc(task)),$(esc(whichstream)),$(esc(nametype))))
@@ -4252,6 +4252,15 @@ end
 macro MSK_writetasksolverresult_file(task,filename,compress)
   quote
      local res = disable_sigint(()->ccall((:MSK_writetasksolverresult_file,libmosek),Int32,(Ptr{Nothing},Ptr{UInt8},Int32,),$(esc(task)),$(esc(filename)),$(esc(compress))))
+     if res != 0
+       throw(MosekError(res,getlasterrormsg($(esc(task)))))
+     end
+     nothing
+  end
+end
+macro MSK_writetermination(task,filename,termination)
+  quote
+     local res = disable_sigint(()->ccall((:MSK_writetermination,libmosek),Int32,(Ptr{Nothing},Ptr{UInt8},Int32,),$(esc(task)),$(esc(filename)),$(esc(termination))))
      if res != 0
        throw(MosekError(res,getlasterrormsg($(esc(task)))))
      end
